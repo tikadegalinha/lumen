@@ -1,3 +1,4 @@
+[hidden] { display: none !important; }
 :root {
   --fundo: #14161b;
   --fundo-2: #1b1e25;
@@ -229,4 +230,39 @@ button:disabled { opacity: .45; cursor: default; }
 @media (max-width: 900px) {
   .opcoes-modo { right: 12px; }
   .painel-flutuante { top: auto; bottom: 40px; }
+}
+.lista img.mini { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; object-position: 50% 20%; }
+.janela textarea { width: 100%; resize: vertical; }
+.janela .rot input, .janela .rot textarea { width: 100%; }
+
+/* ---------- Celular: o mapa ocupa a tela e o painel sobe de baixo ---------- */
+.btn-painel { display: none; }
+@media (max-width: 760px) {
+  .topo { gap: 10px; padding: 6px 10px; flex-wrap: wrap; }
+  .topo-info, .campo-inline span { display: none; }
+  .campo-inline input { width: 110px; }
+  .vez { order: 5; width: 100%; justify-content: space-between; }
+  .layout { grid-template-columns: 1fr; grid-template-rows: 1fr auto; position: relative; }
+  .ferramentas {
+    grid-row: 2; flex-direction: row; overflow-x: auto; padding: 6px; border-right: 0; border-top: 1px solid var(--borda);
+    padding-bottom: calc(6px + env(safe-area-inset-bottom));
+  }
+  .ferramentas button { min-width: 52px; padding: 6px 4px; }
+  .ferramentas button span { display: block; }
+  .ferramentas hr { display: none; }
+  .mesa { grid-row: 1; }
+  .lateral {
+    position: fixed; left: 0; right: 0; bottom: 0; height: 72vh; z-index: 15; border-left: 0; border-top: 1px solid var(--borda);
+    border-radius: 14px 14px 0 0; transform: translateY(100%); transition: transform .2s ease; box-shadow: 0 -10px 30px rgba(0,0,0,.5);
+  }
+  body.painel-aberto .lateral { transform: none; }
+  .btn-painel {
+    display: block; position: absolute; right: 10px; bottom: 10px; z-index: 16; background: var(--luz); color: #1a1405;
+    font-weight: 600; border: 0; border-radius: 999px; padding: 10px 16px; box-shadow: 0 4px 14px rgba(0,0,0,.4);
+  }
+  body.painel-aberto .btn-painel { position: fixed; bottom: calc(72vh + 8px); }
+  .dica-mesa { display: none; }
+  .opcoes-modo { right: 10px; left: 10px; }
+  .painel-flutuante { left: 10px; right: 10px; width: auto; top: auto; bottom: 60px; max-height: 55%; }
+  .ficha { left: 6px; right: 6px; top: 50px; width: auto; max-height: calc(100vh - 60px); }
 }

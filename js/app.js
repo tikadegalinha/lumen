@@ -4,6 +4,7 @@ import { rolar, avaliar, descrever, ErroDeRolagem } from './dice.js';
 import { validarPacote, novoPersonagem, calcularFicha } from './pack.js';
 import { iniciarMapa } from './mapaui.js';
 import { escolherImagem } from './biblioteca.js';
+import { iniciarMestre } from './mestre.js';
 
 const PACOTES_EMBUTIDOS = ['packs/exemplo-d20.json'];
 const $ = (s, el = document) => el.querySelector(s);
@@ -393,6 +394,12 @@ $$('.abas [data-aba]').forEach(b => b.addEventListener('click', () => {
   $$('.aba-conteudo').forEach(x => { x.hidden = x.id !== `aba-${b.dataset.aba}`; });
 }));
 
+$('#btn-painel').addEventListener('click', (e) => {
+  const aberto = document.body.classList.toggle('painel-aberto');
+  e.currentTarget.setAttribute('aria-expanded', aberto);
+  e.currentTarget.textContent = aberto ? '✕ Fechar painel' : '💬 Painel';
+});
+
 $('#nome-jogador').value = estado.jogador;
 $('#nome-jogador').addEventListener('change', (e) => { estado.jogador = e.target.value.trim(); mudou('jogador'); });
 
@@ -403,11 +410,13 @@ ouvir((ev) => {
   if (ev.tipo === 'personagens') { renderPersonagens(); renderFalarComo(); renderFicha(); }
   if (ev.tipo === 'jogador') renderFalarComo();
   mapa.aoMudar(ev.tipo);
+  mestre.aoMudar(ev.tipo);
 });
 
 await carregarPacotes();
 const mapa = iniciarMapa({ pacoteAtivo, pacoteDe, postar, rolarNoChat, abrirFicha, avisar, nomeJogador });
 const mesa = mapa.mesa;
+const mestre = iniciarMestre({ postar, avisar, pacoteAtivo, mapa });
 renderPacotes();
 renderChat();
 renderPersonagens();
