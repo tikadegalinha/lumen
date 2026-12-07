@@ -1,0 +1,48 @@
+// Lumen: estado salvo no navegador (localStorage).
+// Na etapa 2 o mesmo estado passa a ser sincronizado online.
+
+const CHAVE = 'lumen.v1';
+const ouvintes = new Set();
+
+const inicial = () => ({
+  jogador: '',
+  pacoteAtivo: 'exemplo-d20',
+  pacotesImportados: [],
+  personagens: [],
+  mesa: { mostrarGrade: true, tamanhoCasa: 70, fundo: null, fundoLargura: 0, fundoAltura: 0, tokens: [] },
+  chat: [],
+});
+
+function carregar() {
+  try {
+    const salvo = JSON.parse(localStorage.getItem(CHAVE));
+    if (salvo && typeof salvo === 'object') {
+      const base = inicial();
+      return { ...base, ...salvo, mesa: { ...base.mesa, ...(salvo.mesa || {}) } };
+    }
+  } catch { /* estado corrompido: começa de novo */ }
+  return inicial();
+}
+
+export const estado = carregar();
+
+let agendado = null;
+export function salvar() {
+  clearTimeout(agendado);
+  agendado = setTimeout(() => {
+    try {
+      localStorage.setItem(CHAVE, JSON.stringify(estado));
+    } catch (e) {
+      ouvintes.forEach(f => f({ tipo: 'erro-salvar', erro: e }));
+    }
+  }, 150);
+}
+
+export function mudou(oque) {
+  salvar();
+  ouvintes.forEach(f => f({ tipo: oque }));
+}
+
+export function ouvir(f) { ouvintes.add(f); return () => ouvintes.delete(f); }
+
+export function novoId(prefixo) { return prefixo + '_' + Math.random().toString(36).slice(2, 10); }

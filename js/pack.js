@@ -1,0 +1,164 @@
+// Lumen: pacotes de sistema.
+// O app não conhece nenhum sistema: tudo vem de um pacote JSON.
+import { analisar, avaliar, variaveis, ErroDeRolagem } from './dice.js';
+
+export const VERSAO_FORMATO = 1;
+
+const RE_ID = /^[a-z_][a-z0-9_]*$/;
+const TIPOS_ATRIBUTO = ['numero', 'texto', 'caixa', 'lista'];
+
+// Valida um pacote. Devolve { ok, erros: [texto], avisos: [texto] }.
+export function validarPacote(p) {
+  const erros = [], avisos = [];
+  const err = (m) => erros.push(m);
+  if (!p || typeof p !== 'object' || Array.isArray(p)) return { ok: false, erros: ['O pacote precisa ser um objeto JSON'], avisos };
+
+  for (const campo of ['id', 'nome', 'versao']) {
+    if (typeof p[campo] !== 'string' || !p[campo].trim()) err(`Falta "${campo}" (texto)`);
+  }
+  if (p.id && !/^[a-z0-9-]+$/.test(p.id)) err('"id" só pode ter letras minúsculas, números e hífen');
+  if (!p.licenca) avisos.push('Sem "licenca": diga de onde vem o conteúdo');
+
+  const ficha = p.ficha;
+  if (!ficha || typeof ficha !== 'object') { err('Falta "ficha"'); return { ok: false, erros, avisos }; }
+
+  const ids = new Set();
+  const registrar = (id, onde) => {
+    if (typeof id !== 'string' || !RE_ID.test(id)) err(`${onde}: id "${id}" inválido (use minúsculas, números e _)`);
+    else if (ids.has(id)) err(`${onde}: id "${id}" repetido`);
+    else ids.add(id);
+  };
+
+  const atributos = Array.isArray(ficha.atributos) ? ficha.atributos : (err('"ficha.atributos" precisa ser uma lista'), []);
+  atributos.forEach((a, i) => {
+    registrar(a.id, `atributo ${i + 1}`);
+    if (!a.nome) err(`atributo "${a.id}": falta "nome"`);
+    if (a.tipo && !TIPOS_ATRIBUTO.includes(a.tipo)) err(`atributo "${a.id}": tipo "${a.tipo}" não existe (${TIPOS_ATRIBUTO.join(', ')})`);
+    if (a.tipo === 'lista' && !Array.isArray(a.opcoes)) err(`atributo "${a.id}": tipo lista precisa de "opcoes"`);
+  });
+
+  const campos = Array.isArray(ficha.campos) ? ficha.campos : [];
+  campos.forEach((c, i) => {
+    registrar(c.id, `campo ${i + 1}`);
+    if (!c.nome) err(`campo "${c.id}": falta "nome"`);
+    if (c.tipo === 'recurso') {
+      if (!c.max) err(`campo "${c.id}": recurso precisa de "max"`);
+      // o valor atual do recurso fica disponível como <id>_atual
+      if (c.id) { ids.add(`${c.id}_atual`); ids.add(`${c.id}_max`); }
+    } else if (!c.formula) err(`campo "${c.id}": falta "formula"`);
+  });
+
+  // Fórmulas: sintaxe, variáveis conhecidas e ciclos
+  const deps = {};
+  for (const c of campos) {
+    for (const chave of ['formula', 'max']) {
+      if (!c[chave]) continue;
+      try {
+        const vs = variaveis(c[chave]);
+        if (contemDado(c[chave])) err(`campo "${c.id}": fórmula da ficha não pode rolar dados`);
+        for (const v of vs) if (!ids.has(v)) err(`campo "${c.id}": "${v}" não existe na ficha`);
+        deps[c.id] = [...(deps[c.id] || []), ...vs];
+      } catch (e) { err(`campo "${c.id}": ${e.message}`); }
+    }
+  }
+  const ciclo = acharCiclo(deps);
+  if (ciclo) err(`Fórmulas em círculo: ${ciclo.join(' → ')}`);
+
+  // Rolagens prontas da ficha
+  (ficha.rolagens || []).forEach((r, i) => {
+    if (!r.nome || !r.formula) { err(`rolagem ${i + 1}: precisa de "nome" e "formula"`); return; }
+    try { for (const v of variaveis(r.formula)) if (!ids.has(v)) err(`rolagem "${r.nome}": "${v}" não existe na ficha`); }
+    catch (e) { err(`rolagem "${r.nome}": ${e.message}`); }
+  });
+
+  if (p.dados?.padrao) { try { analisar(p.dados.padrao); } catch (e) { err(`dados.padrao: ${e.message}`); } }
+  if (p.combate?.iniciativa) {
+    try { for (const v of variaveis(p.combate.iniciativa)) if (!ids.has(v)) err(`combate.iniciativa: "${v}" não existe na ficha`); }
+    catch (e) { err(`combate.iniciativa: ${e.message}`); }
+  }
+
+  (p.condicoes || []).forEach((c, i) => { if (!c.id || !c.nome) err(`condição ${i + 1}: precisa de "id" e "nome"`); });
+
+  if (p.compendio) {
+    for (const k of Object.keys(p.compendio)) {
+      if (!Array.isArray(p.compendio[k])) err(`compendio.${k} precisa ser uma lista`);
+    }
+  }
+  return { ok: erros.length === 0, erros, avisos };
+}
+
+function contemDado(texto) {
+  let achou = false;
+  (function andar(n) {
+    if (!n || achou) return;
+    if (n.k === 'dado') achou = true;
+    andar(n.a); andar(n.b); (n.args || []).forEach(andar);
+  })(analisar(texto));
+  return achou;
+}
+
+function acharCiclo(deps) {
+  const estado = {};
+  const pilha = [];
+  function visitar(n) {
+    if (estado[n] === 2) return null;
+    if (estado[n] === 1) return [...pilha.slice(pilha.indexOf(n)), n];
+    estado[n] = 1; pilha.push(n);
+    for (const d of deps[n] || []) { const c = visitar(d); if (c) return c; }
+    pilha.pop(); estado[n] = 2;
+    return null;
+  }
+  for (const n of Object.keys(deps)) { const c = visitar(n); if (c) return c; }
+  return null;
+}
+
+// ---------- Personagens ----------
+
+export function novoPersonagem(pacote, nome = 'Novo personagem') {
+  const valores = {};
+  for (const a of pacote.ficha.atributos) {
+    valores[a.id] = a.padrao ?? (a.tipo === 'texto' ? '' : a.tipo === 'caixa' ? false : a.tipo === 'lista' ? (a.opcoes?.[0] ?? '') : 0);
+  }
+  const p = {
+    id: 'p_' + Math.random().toString(36).slice(2, 10),
+    nome, pacote: pacote.id, valores, recursos: {}, condicoes: [], notas: '',
+  };
+  const calc = calcularFicha(pacote, p);
+  for (const c of pacote.ficha.campos || []) if (c.tipo === 'recurso') p.recursos[c.id] = calc[`${c.id}_max`] ?? 0;
+  return p;
+}
+
+// Calcula todos os campos. Devolve um mapa id -> valor (recursos: id, id_max, id_atual).
+export function calcularFicha(pacote, personagem) {
+  const vals = {};
+  for (const a of pacote.ficha.atributos) {
+    const v = personagem.valores[a.id];
+    vals[a.id] = a.tipo === 'caixa' ? (v ? 1 : 0) : (a.tipo === 'numero' ? Number(v) || 0 : v);
+  }
+  const campos = pacote.ficha.campos || [];
+  for (const c of campos) if (c.tipo === 'recurso') vals[`${c.id}_atual`] = Number(personagem.recursos?.[c.id] ?? 0);
+  const pendentes = new Map(campos.map(c => [c.id, c]));
+  let progresso = true;
+  while (pendentes.size && progresso) {
+    progresso = false;
+    for (const [id, c] of pendentes) {
+      const formula = c.tipo === 'recurso' ? c.max : c.formula;
+      const precisa = variaveis(formula);
+      if (precisa.every(v => v in vals)) {
+        let total;
+        try { total = avaliar(formula, vals).total; } catch (e) { total = 0; }
+        if (c.tipo === 'recurso') { vals[`${id}_max`] = total; vals[id] = vals[`${id}_atual`]; }
+        else vals[id] = total;
+        pendentes.delete(id); progresso = true;
+      }
+    }
+  }
+  return vals;
+}
+
+// Rola uma expressão no contexto de um personagem.
+export function variaveisDoPersonagem(pacote, personagem) {
+  return personagem && pacote ? calcularFicha(pacote, personagem) : {};
+}
+
+export { ErroDeRolagem };

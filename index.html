@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lumen: mesa virtual</title>
+  <meta name="description" content="Lumen: mesa virtual de RPG para qualquer sistema.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='9' fill='%23f2b84b'/><circle cx='16' cy='16' r='14' fill='none' stroke='%23f2b84b' stroke-width='2' opacity='.5'/></svg>">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="marca"><span class="marca-luz" aria-hidden="true"></span>Lumen</div>
+    <div class="topo-info">
+      <span>Sistema:</span> <strong id="nome-sistema">…</strong>
+    </div>
+    <div class="topo-acoes">
+      <label class="campo-inline">Seu nome
+        <input id="nome-jogador" maxlength="30" autocomplete="off">
+      </label>
+    </div>
+  </header>
+
+  <main class="layout">
+    <nav class="ferramentas" aria-label="Ferramentas da mesa">
+      <button data-ferramenta="mover" class="ativo" title="Mover e selecionar (V)">✥<span>Mover</span></button>
+      <button data-ferramenta="regua" title="Medir distância (R)">📏<span>Régua</span></button>
+      <button data-ferramenta="token" title="Colocar token (T)">◉<span>Token</span></button>
+      <hr>
+      <button id="btn-fundo" title="Imagem de fundo do mapa">🖼<span>Fundo</span></button>
+      <button id="btn-grade" title="Mostrar ou esconder a grade">#<span>Grade</span></button>
+      <button id="btn-centro" title="Voltar ao centro">⌖<span>Centro</span></button>
+      <input type="file" id="arquivo-fundo" accept="image/*" hidden>
+    </nav>
+
+    <section class="mesa" aria-label="Mapa">
+      <canvas id="mapa"></canvas>
+      <div id="painel-token" class="painel-flutuante" hidden></div>
+      <div class="dica-mesa" id="dica-mesa"></div>
+    </section>
+
+    <aside class="lateral">
+      <div class="abas" role="tablist">
+        <button role="tab" data-aba="chat" class="ativo">Chat</button>
+        <button role="tab" data-aba="personagens">Personagens</button>
+        <button role="tab" data-aba="compendio">Compêndio</button>
+        <button role="tab" data-aba="pacotes">Pacotes</button>
+      </div>
+
+      <div class="aba-conteudo" id="aba-chat">
+        <div class="chat-mensagens" id="chat-mensagens" aria-live="polite"></div>
+        <div class="dados-rapidos" id="dados-rapidos"></div>
+        <form class="chat-form" id="chat-form" autocomplete="off">
+          <select id="falar-como" title="Falar como"></select>
+          <input id="chat-texto" placeholder="Mensagem ou /r 1d20+3">
+          <button type="submit">Enviar</button>
+        </form>
+      </div>
+
+      <div class="aba-conteudo" id="aba-personagens" hidden>
+        <div class="linha-acoes"><button id="btn-novo-personagem" class="primario">+ Novo personagem</button></div>
+        <ul class="lista" id="lista-personagens"></ul>
+      </div>
+
+      <div class="aba-conteudo" id="aba-compendio" hidden>
+        <input id="busca-compendio" class="busca" placeholder="Buscar no compêndio">
+        <div id="lista-compendio"></div>
+      </div>
+
+      <div class="aba-conteudo" id="aba-pacotes" hidden>
+        <p class="ajuda">Cada sistema é um pacote JSON. Escolha qual usar na mesa, importe um pacote seu ou exporte o atual para editar.</p>
+        <ul class="lista" id="lista-pacotes"></ul>
+        <div class="linha-acoes">
+          <button id="btn-importar-pacote" class="primario">Importar pacote</button>
+          <button id="btn-exportar-pacote">Exportar o atual</button>
+          <input type="file" id="arquivo-pacote" accept=".json,application/json" hidden>
+        </div>
+        <div id="resultado-pacote"></div>
+      </div>
+    </aside>
+  </main>
+
+  <div id="ficha" class="ficha" hidden role="dialog" aria-modal="false" aria-labelledby="ficha-nome"></div>
+  <div id="aviso" class="aviso" role="status" hidden></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
