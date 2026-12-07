@@ -23,6 +23,7 @@ export function normalizarMapa(m) {
     id: t.id || novoId('t'), nome: t.nome || 'Token', x: t.x ?? t.c ?? 0, y: t.y ?? t.l ?? 0,
     tam: t.tam ?? t.tamanho ?? 1, img: t.img || '', cor: t.cor || CORES[0], cid: t.cid ?? t.personagemId ?? null,
     lado: t.lado || 'neutro', oculto: !!t.oculto, aura: t.aura || null, condicoes: t.condicoes || [],
+    ...(t.pvMax ? { pv: t.pv, pvMax: t.pvMax } : {}), ...(t.ataque ? { ataque: t.ataque, dano: t.dano, defesa: t.defesa, armadura: t.armadura } : {}),
   }));
   if (!Array.isArray(n.des)) n.des = [];
   delete n.tamanhoCasa; delete n.mostrarGrade; delete n.fundoLargura; delete n.fundoAltura;
@@ -339,6 +340,7 @@ export function criarMesa(canvas, op) {
       st.arr = { tipo: 'pan', px, py, cx: cam.x, cy: cam.y }; return;
     }
     const M = st.modo;
+    if (M === 'alvo') { const t = tokenEm(f); if (t) op.aoEscolherAlvo?.(t); else op.avisar?.('Toque num token para escolher o alvo'); return; }
     if (M === 'sinal') { sinal(p.x, p.y); return; }
     if (M === 'regua' || M === 'area') { st.med = { tipo: M, forma: st.forma, x0: p.x, y0: p.y, x1: p.x, y1: p.y }; st.arr = { tipo: 'med' }; desenhar(); return; }
     if (M === 'desenho') { desenhoInicio(f, p); return; }

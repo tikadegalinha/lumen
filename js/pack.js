@@ -71,6 +71,19 @@ export function validarPacote(p) {
     catch (e) { err(`rolagem "${r.nome}": ${e.message}`); }
   });
 
+  // Ataques da ficha (usados pelo mapa)
+  const municoes = new Set((ficha.municoes || []).map(m => m.id));
+  (ficha.ataques || []).forEach((a, i) => {
+    if (!a.nome || !a.ataque) { err(`ataque ${i + 1}: precisa de "nome" e "ataque"`); return; }
+    for (const k of ['ataque', 'dano']) {
+      if (!a[k]) continue;
+      try { for (const v of variaveis(a[k])) if (!ids.has(v)) err(`ataque "${a.nome}": "${v}" não existe na ficha`); }
+      catch (e) { err(`ataque "${a.nome}": ${e.message}`); }
+    }
+    if (a.municao && !municoes.has(a.municao)) err(`ataque "${a.nome}": munição "${a.municao}" não está em ficha.municoes`);
+    for (const r of Object.keys(a.custo || {})) if (!campos.some(c => c.id === r && c.tipo === 'recurso')) err(`ataque "${a.nome}": custo em "${r}", que não é recurso`);
+  });
+
   if (p.dados?.padrao) { try { analisar(p.dados.padrao); } catch (e) { err(`dados.padrao: ${e.message}`); } }
   if (p.combate?.iniciativa) {
     try { for (const v of variaveis(p.combate.iniciativa)) if (!ids.has(v)) err(`combate.iniciativa: "${v}" não existe na ficha`); }
@@ -122,6 +135,7 @@ export function novoPersonagem(pacote, nome = 'Novo personagem') {
   const p = {
     id: 'p_' + Math.random().toString(36).slice(2, 10),
     nome, pacote: pacote.id, valores, recursos: {}, condicoes: [], notas: '',
+    municao: Object.fromEntries((pacote.ficha.municoes || []).map(m => [m.id, m.padrao ?? 0])),
   };
   const calc = calcularFicha(pacote, p);
   for (const c of pacote.ficha.campos || []) if (c.tipo === 'recurso') p.recursos[c.id] = calc[`${c.id}_max`] ?? 0;

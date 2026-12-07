@@ -3,7 +3,7 @@ import { estado, mudou, novoId } from './store.js';
 import { criarMesa, normalizarMapa, CORES, CHAOS, FORMAS, DESENHO } from './mesa.js';
 import { escolherMapa, escolherImagem, reduzirImagem } from './biblioteca.js';
 import { calcularFicha } from './pack.js';
-import { rolar, avaliar } from './dice.js';
+import { rolar, avaliar, descrever } from './dice.js';
 import { cobertura, paredesDe } from './visao.js';
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -49,7 +49,9 @@ export function iniciarMapa(D) {
     abrirToken(t) { if (t.cid) D.abrirFicha(t.cid); },
     aoSelecionar: renderPainelToken,
     avisar: D.avisar,
+    aoEscolherAlvo: (alvo) => { const a = atacando; atacando = null; usarModo('mover'); if (a) atacar(a.tid, a.ataque, alvo); },
   });
+  let atacando = null;
 
   // ---------- opções da ferramenta ----------
   const DICAS = {
@@ -60,6 +62,7 @@ export function iniciarMapa(D) {
     desenho: '',
     nevoa: 'Pinte para revelar ou esconder partes do mapa. O mestre vê através da névoa.',
     sinal: 'Toque para mostrar um sinal para a mesa.',
+    alvo: 'Toque no alvo. Esc cancela.',
   };
   const DICAS_DES = {
     caneta: 'Arraste para desenhar à mão.', parede: 'Arraste de um canto da casa até outro: a parede encaixa nas linhas.',
@@ -126,7 +129,7 @@ export function iniciarMapa(D) {
     const setas = { arrowleft: [-1, 0], arrowright: [1, 0], arrowup: [0, -1], arrowdown: [0, 1] };
     if (setas[k] && mesa.selecionados.length) { e.preventDefault(); mesa.moverSelecionados(...setas[k]); return; }
     if ((e.key === 'Delete' || e.key === 'Backspace') && mesa.selecionados.length) mesa.removerTokens(mesa.selecionados.map(t => t.id));
-    if (e.key === 'Escape') mesa.selecionar([]);
+    if (e.key === 'Escape') { if (atacando) { atacando = null; usarModo('mover'); return; } mesa.selecionar([]); }
   });
 
   // ---------- montar o mapa ----------
@@ -254,6 +257,7 @@ export function iniciarMapa(D) {
         <input type="color" data-tk-aura-cor value="${esc(t.aura.cor || '#ffd34d')}" aria-label="Cor da aura"></div>` : ''}
       <label class="caixa"><input type="checkbox" data-tkc="oculto" ${t.oculto ? 'checked' : ''}> Esconder dos jogadores</label>
       ${outro ? `<p class="ajuda">Cobertura até ${esc(outro.nome)}: <b>${({ nenhuma: 'nenhuma', meia: 'meia', tres_quartos: 'três quartos', total: 'total' })[cobertura(t, outro, paredesDe(estado.mesa.des))]}</b></p>` : ''}
+      ${ataquesDe(t).length ? `<label>Atacar<div class="chips">${ataquesDe(t).map((a, i) => `<button class="chip" data-tk-atk="${i}" title="${esc(a.ataque)}${a.dano ? ' · dano ' + esc(a.dano) : ''}${a.alcance ? ' · ' + a.alcance + ' m' : ''}">${esc(a.nome)}${a.municao && p ? ` (${p.municao?.[a.municao] ?? 0})` : ''}</button>`).join('')}</div></label>` : ''}
       <div class="linha">${p ? '<button data-tk="ficha">Abrir ficha</button>' : ''}<button data-tk="combate">Pôr no combate</button><button class="perigo" data-tk="remover">Tirar</button></div>`;
   }
 
@@ -291,6 +295,7 @@ export function iniciarMapa(D) {
     if (d.tkAura !== undefined) { const r = Number(d.tkAura); t.aura = r ? { r, cor: t.aura?.cor || '#ffd34d', luz: !!t.aura?.luz } : null; mudou('mesa'); }
     if (d.tk === 'esconder' || d.tk === 'mostrar') { L.forEach(x => { x.oculto = d.tk === 'esconder'; }); mudou('mesa'); }
     if (d.tk === 'ficha') D.abrirFicha(t.cid);
+    if (d.tkAtk !== undefined) { atacando = { tid: t.id, ataque: ataquesDe(t)[Number(d.tkAtk)] }; usarModo('alvo'); $('#dica-mesa').textContent = `Toque no alvo de ${atacando.ataque.nome}. Esc cancela.`; return; }
     if (d.tk === 'combate') { L.forEach(entrarNoCombate); $('[data-aba="combate"]').click(); }
     if (d.tk === 'remover') mesa.removerTokens(L.map(x => x.id));
     renderPainelToken();
@@ -309,6 +314,68 @@ export function iniciarMapa(D) {
     mudou('mesa');
     renderPainelToken();
   });
+
+  // ---------- ataques pelo mapa ----------
+  const ZERO = new Proxy({}, { has: () => true, get: () => 0 });
+  function ataquesDe(t) {
+    const p = t.cid && personagem(t.cid);
+    if (p) return D.pacoteDe(p).ficha.ataques || [];
+    if (t.ataque) return [{ nome: 'Ataque', ataque: t.ataque, dano: t.dano || '' }];
+    return [];
+  }
+  function varsDe(t) { const p = t?.cid && personagem(t.cid); return p ? calcularFicha(D.pacoteDe(p), p) : null; }
+  function distanciaCasasEntre(a, b) {
+    const sa = a.tam || 1, sb = b.tam || 1;
+    const dx = Math.max(0, b.x - (a.x + sa - 1), a.x - (b.x + sb - 1));
+    const dy = Math.max(0, b.y - (a.y + sa - 1), a.y - (b.y + sb - 1));
+    return Math.max(dx, dy);
+  }
+  function atacar(tid, atk, alvo) {
+    const a = estado.mesa.tokens.find(x => x.id === tid); if (!a || !atk) return;
+    if (alvo.id === a.id) { D.avisar('Escolha outro token como alvo'); return; }
+    const p = a.cid && personagem(a.cid), pac = p ? D.pacoteDe(p) : D.pacoteAtivo(), cb = pac?.combate || {};
+    const va = varsDe(a) || ZERO, vb = varsDe(alvo);
+    // alcance
+    const casas = distanciaCasasEntre(a, alvo), metros = casas * (Number(estado.mesa.m) || 1.5);
+    if (atk.alcance && metros > Number(atk.alcance) + 1e-6) { D.avisar(`${alvo.nome} está a ${metros.toLocaleString('pt-BR')} m. ${atk.nome} alcança ${atk.alcance} m.`); return; }
+    // cobertura
+    const cob = cobertura(a, alvo, paredesDe(estado.mesa.des)), bonus = cb.cobertura?.[cob];
+    if (bonus === 'impede') { D.avisar(`${alvo.nome} está atrás de uma parede: sem linha de tiro.`); return; }
+    // munição e custo
+    if (atk.municao && p) {
+      if (!((p.municao?.[atk.municao] ?? 0) > 0)) { D.avisar(`Sem munição: ${atk.municao}`); return; }
+    }
+    for (const [r, n] of Object.entries(atk.custo || {})) if (p && (Number(p.recursos[r]) || 0) < n) { D.avisar(`Falta ${r} para ${atk.nome}`); return; }
+    if (atk.municao && p) p.municao[atk.municao]--;
+    for (const [r, n] of Object.entries(atk.custo || {})) if (p) p.recursos[r] = (Number(p.recursos[r]) || 0) - n;
+
+    let ra;
+    try { ra = rolar(atk.ataque, va); } catch (e) { D.avisar(e.message); return; }
+    const natural = ra.rolagens[0]?.dados.find(x => x.mantido)?.v;
+    const defBase = vb ? vb[cb.defesa] : alvo.defesa;
+    const defesa = defBase === undefined ? null : Number(defBase) + (Number(bonus) || 0);
+    const ev = (f, ctx, padrao) => { try { return f ? avaliar(f, ctx).total : padrao; } catch { return padrao; } };
+    const critico = !!ev(cb.critico, { natural, ataque: ra.total }, 0);
+    const acertou = defesa === null ? true : !!ev(cb.acerto || 'ataque >= defesa', { ataque: ra.total, defesa, natural }, ra.total >= defesa);
+    const detalhes = ra.rolagens.map(descrever);
+    let resultado = '', danoFinal = null;
+    if (acertou && atk.dano) {
+      try {
+        const rd = rolar(atk.dano, va);
+        detalhes.push('dano: ' + rd.rolagens.map(descrever).join(' + ') + ` = ${rd.total}`);
+        let dano = rd.total;
+        if (critico && cb.dano_critico) dano = ev(cb.dano_critico, { dano }, dano);
+        const armadura = vb ? Number(vb[cb.armadura]) || 0 : Number(alvo.armadura) || 0;
+        const final = Math.max(0, Math.round(ev(cb.dano || 'dano', { dano, armadura }, dano)));
+        resultado = `Acertou${critico ? ' (crítico!)' : ''}: ${final} de dano${armadura ? ` (armadura ${armadura})` : ''}.`;
+        danoFinal = final;
+      } catch (e) { resultado = 'Acertou, mas o dano não rolou: ' + e.message; }
+    } else resultado = acertou ? 'Acertou.' : `Errou${defesa !== null ? ` (defesa ${defesa})` : ''}.`;
+    D.postar({ tipo: 'rolagem', autor: a.nome, rotulo: `${atk.nome} em ${alvo.nome}${cob !== 'nenhuma' ? ' · cobertura ' + ({ meia: 'meia', tres_quartos: 'três quartos' })[cob] : ''}`,
+      expressao: atk.ataque, total: ra.total, detalhes: [...detalhes, resultado], marca: critico ? 'critico' : acertou ? '' : 'falha' });
+    if (danoFinal !== null && vidaDoToken(alvo)) aplicarVida(alvo, -danoFinal);
+    mudou('personagens'); mudou('mesa');
+  }
 
   // ---------- combate (iniciativa e vez) ----------
   const CB = () => estado.combate;
@@ -381,7 +448,7 @@ export function iniciarMapa(D) {
   // monstro do manual vai para o mapa como inimigo, com vida
   function colocarMonstro(m) {
     escolherImagem((src) => {
-      const t = mesa.adicionarToken({ nome: m.nome, lado: 'inimigo', img: src, pvMax: Number(m.vida) || 0, pv: Number(m.vida) || 0 });
+      const t = mesa.adicionarToken({ nome: m.nome, lado: 'inimigo', img: src, pvMax: Number(m.vida) || 0, pv: Number(m.vida) || 0, defesa: m.defesa, armadura: m.armadura || 0, ataque: m.ataque || '', dano: m.dano || '' });
       mesa.selecionar([t.id]);
     }, { busca: m.nome.split(' ')[0] });
   }

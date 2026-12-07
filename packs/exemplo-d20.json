@@ -6,73 +6,344 @@
   "autor": "Lumen",
   "licenca": "Conteúdo original do Lumen, livre para copiar e modificar (CC0)",
   "descricao": "Sistema simples de exemplo: role 1d20 + modificador contra uma dificuldade.",
-  "dados": { "padrao": "1d20+{mod}", "critico": "natural == 20", "falha_critica": "natural == 1" },
-  "grade": { "tipo": "quadrada", "tamanho": 1.5, "unidade": "m" },
+  "dados": {
+    "padrao": "1d20+{mod}",
+    "critico": "natural == 20",
+    "falha_critica": "natural == 1"
+  },
+  "grade": {
+    "tipo": "quadrada",
+    "tamanho": 1.5,
+    "unidade": "m"
+  },
   "ficha": {
     "atributos": [
-      { "id": "nivel", "nome": "Nível", "tipo": "numero", "padrao": 1, "min": 1, "max": 20 },
-      { "id": "forca", "nome": "Força", "tipo": "numero", "padrao": 10, "grupo": "Atributos" },
-      { "id": "agilidade", "nome": "Agilidade", "tipo": "numero", "padrao": 10, "grupo": "Atributos" },
-      { "id": "vigor", "nome": "Vigor", "tipo": "numero", "padrao": 10, "grupo": "Atributos" },
-      { "id": "mente", "nome": "Mente", "tipo": "numero", "padrao": 10, "grupo": "Atributos" },
-      { "id": "presenca", "nome": "Presença", "tipo": "numero", "padrao": 10, "grupo": "Atributos" },
-      { "id": "armadura", "nome": "Armadura", "tipo": "numero", "padrao": 0, "grupo": "Combate" },
-      { "id": "escudo", "nome": "Usa escudo", "tipo": "caixa", "padrao": false, "grupo": "Combate" },
-      { "id": "origem", "nome": "Origem", "tipo": "lista", "opcoes": ["Cidade", "Campo", "Fronteira", "Mar"], "grupo": "Detalhes" },
-      { "id": "objetivo", "nome": "Objetivo", "tipo": "texto", "grupo": "Detalhes" }
+      {
+        "id": "nivel",
+        "nome": "Nível",
+        "tipo": "numero",
+        "padrao": 1,
+        "min": 1,
+        "max": 20
+      },
+      {
+        "id": "forca",
+        "nome": "Força",
+        "tipo": "numero",
+        "padrao": 10,
+        "grupo": "Atributos"
+      },
+      {
+        "id": "agilidade",
+        "nome": "Agilidade",
+        "tipo": "numero",
+        "padrao": 10,
+        "grupo": "Atributos"
+      },
+      {
+        "id": "vigor",
+        "nome": "Vigor",
+        "tipo": "numero",
+        "padrao": 10,
+        "grupo": "Atributos"
+      },
+      {
+        "id": "mente",
+        "nome": "Mente",
+        "tipo": "numero",
+        "padrao": 10,
+        "grupo": "Atributos"
+      },
+      {
+        "id": "presenca",
+        "nome": "Presença",
+        "tipo": "numero",
+        "padrao": 10,
+        "grupo": "Atributos"
+      },
+      {
+        "id": "armadura",
+        "nome": "Armadura",
+        "tipo": "numero",
+        "padrao": 0,
+        "grupo": "Combate"
+      },
+      {
+        "id": "escudo",
+        "nome": "Usa escudo",
+        "tipo": "caixa",
+        "padrao": false,
+        "grupo": "Combate"
+      },
+      {
+        "id": "origem",
+        "nome": "Origem",
+        "tipo": "lista",
+        "opcoes": [
+          "Cidade",
+          "Campo",
+          "Fronteira",
+          "Mar"
+        ],
+        "grupo": "Detalhes"
+      },
+      {
+        "id": "objetivo",
+        "nome": "Objetivo",
+        "tipo": "texto",
+        "grupo": "Detalhes"
+      }
     ],
     "campos": [
-      { "id": "mod_forca", "nome": "Mod. Força", "formula": "floor((forca-10)/2)", "grupo": "Modificadores" },
-      { "id": "mod_agilidade", "nome": "Mod. Agilidade", "formula": "floor((agilidade-10)/2)", "grupo": "Modificadores" },
-      { "id": "mod_vigor", "nome": "Mod. Vigor", "formula": "floor((vigor-10)/2)", "grupo": "Modificadores" },
-      { "id": "mod_mente", "nome": "Mod. Mente", "formula": "floor((mente-10)/2)", "grupo": "Modificadores" },
-      { "id": "mod_presenca", "nome": "Mod. Presença", "formula": "floor((presenca-10)/2)", "grupo": "Modificadores" },
-      { "id": "treino", "nome": "Treino", "formula": "2 + floor((nivel-1)/4)", "grupo": "Combate" },
-      { "id": "defesa", "nome": "Defesa", "formula": "10 + mod_agilidade + armadura + if(escudo, 2, 0)", "grupo": "Combate" },
-      { "id": "vida", "nome": "Vida", "tipo": "recurso", "max": "8 + mod_vigor + (nivel-1) * (5 + mod_vigor)", "grupo": "Recursos" },
-      { "id": "foco", "nome": "Foco", "tipo": "recurso", "max": "max(1, 2 + mod_mente + floor(nivel/2))", "grupo": "Recursos" }
+      {
+        "id": "mod_forca",
+        "nome": "Mod. Força",
+        "formula": "floor((forca-10)/2)",
+        "grupo": "Modificadores"
+      },
+      {
+        "id": "mod_agilidade",
+        "nome": "Mod. Agilidade",
+        "formula": "floor((agilidade-10)/2)",
+        "grupo": "Modificadores"
+      },
+      {
+        "id": "mod_vigor",
+        "nome": "Mod. Vigor",
+        "formula": "floor((vigor-10)/2)",
+        "grupo": "Modificadores"
+      },
+      {
+        "id": "mod_mente",
+        "nome": "Mod. Mente",
+        "formula": "floor((mente-10)/2)",
+        "grupo": "Modificadores"
+      },
+      {
+        "id": "mod_presenca",
+        "nome": "Mod. Presença",
+        "formula": "floor((presenca-10)/2)",
+        "grupo": "Modificadores"
+      },
+      {
+        "id": "treino",
+        "nome": "Treino",
+        "formula": "2 + floor((nivel-1)/4)",
+        "grupo": "Combate"
+      },
+      {
+        "id": "defesa",
+        "nome": "Defesa",
+        "formula": "10 + mod_agilidade + armadura + if(escudo, 2, 0)",
+        "grupo": "Combate"
+      },
+      {
+        "id": "vida",
+        "nome": "Vida",
+        "tipo": "recurso",
+        "max": "8 + mod_vigor + (nivel-1) * (5 + mod_vigor)",
+        "grupo": "Recursos"
+      },
+      {
+        "id": "foco",
+        "nome": "Foco",
+        "tipo": "recurso",
+        "max": "max(1, 2 + mod_mente + floor(nivel/2))",
+        "grupo": "Recursos"
+      }
     ],
     "rolagens": [
-      { "nome": "Ataque corpo a corpo", "formula": "1d20 + mod_forca + treino" },
-      { "nome": "Ataque à distância", "formula": "1d20 + mod_agilidade + treino" },
-      { "nome": "Teste de Força", "formula": "1d20 + mod_forca" },
-      { "nome": "Teste de Agilidade", "formula": "1d20 + mod_agilidade" },
-      { "nome": "Teste de Vigor", "formula": "1d20 + mod_vigor" },
-      { "nome": "Teste de Mente", "formula": "1d20 + mod_mente" },
-      { "nome": "Teste de Presença", "formula": "1d20 + mod_presenca" },
-      { "nome": "Vantagem", "formula": "2d20kh1" },
-      { "nome": "Desvantagem", "formula": "2d20kl1" }
+      {
+        "nome": "Ataque corpo a corpo",
+        "formula": "1d20 + mod_forca + treino"
+      },
+      {
+        "nome": "Ataque à distância",
+        "formula": "1d20 + mod_agilidade + treino"
+      },
+      {
+        "nome": "Teste de Força",
+        "formula": "1d20 + mod_forca"
+      },
+      {
+        "nome": "Teste de Agilidade",
+        "formula": "1d20 + mod_agilidade"
+      },
+      {
+        "nome": "Teste de Vigor",
+        "formula": "1d20 + mod_vigor"
+      },
+      {
+        "nome": "Teste de Mente",
+        "formula": "1d20 + mod_mente"
+      },
+      {
+        "nome": "Teste de Presença",
+        "formula": "1d20 + mod_presenca"
+      },
+      {
+        "nome": "Vantagem",
+        "formula": "2d20kh1"
+      },
+      {
+        "nome": "Desvantagem",
+        "formula": "2d20kl1"
+      }
+    ],
+    "ataques": [
+      {
+        "nome": "Lança curta",
+        "ataque": "1d20 + mod_forca + treino",
+        "dano": "1d6 + mod_forca",
+        "alcance": 1.5
+      },
+      {
+        "nome": "Funda",
+        "ataque": "1d20 + mod_agilidade + treino",
+        "dano": "1d4 + mod_agilidade",
+        "alcance": 15,
+        "municao": "pedras"
+      },
+      {
+        "nome": "Faísca",
+        "ataque": "1d20 + mod_mente + treino",
+        "dano": "1d8",
+        "alcance": 9,
+        "custo": {
+          "foco": 1
+        }
+      }
+    ],
+    "municoes": [
+      {
+        "id": "pedras",
+        "nome": "Pedras",
+        "padrao": 10
+      },
+      {
+        "id": "flechas",
+        "nome": "Flechas",
+        "padrao": 0
+      }
     ]
   },
   "condicoes": [
-    { "id": "caido", "nome": "Caído", "efeito": "-2 em ataques; ataques corpo a corpo contra você têm vantagem", "cor": "#a0785a" },
-    { "id": "atordoado", "nome": "Atordoado", "efeito": "Perde a próxima ação", "cor": "#d6b84a" },
-    { "id": "sangrando", "nome": "Sangrando", "efeito": "Perde 1d4 de Vida no início do turno", "cor": "#c0392b" },
-    { "id": "oculto", "nome": "Oculto", "efeito": "Ataques contra você têm desvantagem", "cor": "#5d6d7e" }
+    {
+      "id": "caido",
+      "nome": "Caído",
+      "efeito": "-2 em ataques; ataques corpo a corpo contra você têm vantagem",
+      "cor": "#a0785a"
+    },
+    {
+      "id": "atordoado",
+      "nome": "Atordoado",
+      "efeito": "Perde a próxima ação",
+      "cor": "#d6b84a"
+    },
+    {
+      "id": "sangrando",
+      "nome": "Sangrando",
+      "efeito": "Perde 1d4 de Vida no início do turno",
+      "cor": "#c0392b"
+    },
+    {
+      "id": "oculto",
+      "nome": "Oculto",
+      "efeito": "Ataques contra você têm desvantagem",
+      "cor": "#5d6d7e"
+    }
   ],
   "combate": {
     "iniciativa": "1d20 + mod_agilidade",
     "ordem": "maior_primeiro",
-    "turno": { "acoes": 1, "movimento": 6, "reacoes": 1 },
-    "acerto": "rolagem >= defesa",
-    "dano": "max(0, rolagem - armadura)",
-    "cobertura": { "meia": 2, "tres_quartos": 5, "total": "impede" },
-    "municao": true
+    "turno": {
+      "acoes": 1,
+      "movimento": 6,
+      "reacoes": 1
+    },
+    "acerto": "ataque >= defesa",
+    "dano": "max(0, dano - armadura)",
+    "cobertura": {
+      "meia": 2,
+      "tres_quartos": 5,
+      "total": "impede"
+    },
+    "municao": true,
+    "vida": "vida",
+    "defesa": "defesa",
+    "armadura": "armadura",
+    "critico": "natural == 20",
+    "dano_critico": "dano * 2"
   },
   "compendio": {
     "itens": [
-      { "id": "lanterna_ferro", "nome": "Lanterna de ferro", "tipo": "equipamento", "texto": "Ilumina 6 m. Dura 6 horas por frasco de óleo." },
-      { "id": "lanca_curta", "nome": "Lança curta", "tipo": "arma", "dano": "1d6 + mod_forca", "alcance": 1.5 },
-      { "id": "funda", "nome": "Funda", "tipo": "arma", "dano": "1d4 + mod_agilidade", "alcance": 15, "municao": "pedras" },
-      { "id": "gibao", "nome": "Gibão acolchoado", "tipo": "armadura", "armadura": 1 }
+      {
+        "id": "lanterna_ferro",
+        "nome": "Lanterna de ferro",
+        "tipo": "equipamento",
+        "texto": "Ilumina 6 m. Dura 6 horas por frasco de óleo."
+      },
+      {
+        "id": "lanca_curta",
+        "nome": "Lança curta",
+        "tipo": "arma",
+        "dano": "1d6 + mod_forca",
+        "alcance": 1.5
+      },
+      {
+        "id": "funda",
+        "nome": "Funda",
+        "tipo": "arma",
+        "dano": "1d4 + mod_agilidade",
+        "alcance": 15,
+        "municao": "pedras"
+      },
+      {
+        "id": "gibao",
+        "nome": "Gibão acolchoado",
+        "tipo": "armadura",
+        "armadura": 1
+      }
     ],
     "magias": [
-      { "id": "faisca", "nome": "Faísca", "custo": "1 Foco", "alcance": 9, "dano": "1d8", "texto": "Uma centelha salta da sua mão até um alvo que você vê." },
-      { "id": "veu", "nome": "Véu de névoa", "custo": "2 Foco", "area": { "forma": "circulo", "raio": 3 }, "texto": "Uma névoa densa deixa a área Oculta até o fim do próximo turno." }
+      {
+        "id": "faisca",
+        "nome": "Faísca",
+        "custo": "1 Foco",
+        "alcance": 9,
+        "dano": "1d8",
+        "texto": "Uma centelha salta da sua mão até um alvo que você vê."
+      },
+      {
+        "id": "veu",
+        "nome": "Véu de névoa",
+        "custo": "2 Foco",
+        "area": {
+          "forma": "circulo",
+          "raio": 3
+        },
+        "texto": "Uma névoa densa deixa a área Oculta até o fim do próximo turno."
+      }
     ],
     "monstros": [
-      { "id": "rato_tunel", "nome": "Rato de túnel", "defesa": 11, "vida": 5, "ataque": "1d20+3", "dano": "1d4", "texto": "Anda em bandos de 4 a 8." },
-      { "id": "guardiao_musgo", "nome": "Guardião de musgo", "defesa": 14, "vida": 30, "ataque": "1d20+5", "dano": "2d6+2", "texto": "Fica parado até que alguém pise nas pedras da ruína." }
+      {
+        "id": "rato_tunel",
+        "nome": "Rato de túnel",
+        "defesa": 11,
+        "vida": 5,
+        "ataque": "1d20+3",
+        "dano": "1d4",
+        "texto": "Anda em bandos de 4 a 8."
+      },
+      {
+        "id": "guardiao_musgo",
+        "nome": "Guardião de musgo",
+        "defesa": 14,
+        "vida": 30,
+        "ataque": "1d20+5",
+        "dano": "2d6+2",
+        "texto": "Fica parado até que alguém pise nas pedras da ruína."
+      }
     ]
   }
 }

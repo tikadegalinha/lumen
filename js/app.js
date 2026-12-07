@@ -260,6 +260,11 @@ function renderFicha() {
     </div>
     ${[...grupos].map(([g, itens]) => `<section><h3>${esc(g)}</h3><div class="ficha-grade">${itens.join('')}</div></section>`).join('')}
     ${recursos.length ? `<section><h3>Recursos</h3><div style="display:grid;gap:6px">${recursos.join('')}</div></section>` : ''}
+    ${pac.ficha.municoes?.length ? `<section><h3>Munição</h3><div class="ficha-grade">${pac.ficha.municoes.map(m =>
+      `<label class="ficha-campo">${esc(m.nome)}<input type="number" min="0" data-municao="${esc(m.id)}" value="${esc(p.municao?.[m.id] ?? 0)}"></label>`).join('')}</div></section>` : ''}
+    ${pac.ficha.ataques?.length ? `<section><h3>Ataques</h3><div class="rolagens">${pac.ficha.ataques.map((a, i) =>
+      `<button data-atk-ficha="${i}" title="${esc(a.ataque)}${a.dano ? ' · dano ' + esc(a.dano) : ''}">${esc(a.nome)}${a.alcance ? ` · ${a.alcance} m` : ''}</button>`).join('')}</div>
+      <p class="ajuda">Para atacar alguém no mapa, selecione o token e escolha o ataque.</p></section>` : ''}
     ${pac.ficha.rolagens?.length ? `<section><h3>Rolagens</h3><div class="rolagens">${pac.ficha.rolagens.map((r, i) =>
       `<button data-rolar="${i}" title="${esc(r.formula)}">${esc(r.nome)}</button>`).join('')}</div></section>` : ''}
     ${pac.condicoes?.length ? `<section><h3>Condições</h3><div class="condicoes">${pac.condicoes.map(c =>
@@ -286,6 +291,10 @@ $('#ficha').addEventListener('click', (e) => {
   else if (d.rec) {
     p.recursos[d.rec] = (Number(p.recursos[d.rec]) || 0) + Number(d.delta);
     mudou('personagens');
+  } else if (d.atkFicha !== undefined) {
+    const a = pacoteDe(p).ficha.ataques[Number(d.atkFicha)];
+    rolarNoChat(a.ataque, a.nome, p);
+    if (a.dano) rolarNoChat(a.dano, a.nome + ': dano', p);
   } else if (d.rolar !== undefined) {
     const r = pacoteDe(p).ficha.rolagens[Number(d.rolar)];
     rolarNoChat(r.formula, r.nome, p);
@@ -317,6 +326,10 @@ $('#ficha').addEventListener('change', (e) => {
   const t = e.target;
   if (t.dataset.campo) {
     p.valores[t.dataset.campo] = t.type === 'checkbox' ? t.checked : t.type === 'number' ? Number(t.value) : t.value;
+    mudou('personagens');
+  } else if (t.dataset.municao) {
+    p.municao = p.municao || {};
+    p.municao[t.dataset.municao] = Math.max(0, Number(t.value) || 0);
     mudou('personagens');
   } else if (t.dataset.recurso) {
     p.recursos[t.dataset.recurso] = Number(t.value) || 0;
