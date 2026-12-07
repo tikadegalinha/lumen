@@ -1,0 +1,81 @@
+name: Apps (Windows e Android)
+
+# Gera o instalador .exe e o .apk e coloca os dois na página de downloads
+# (Releases > "Última versão"). Os apps abrem o site publicado, então o
+# conteúdo se atualiza sozinho; só é preciso gerar de novo quando a "casca"
+# dos apps muda.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'electron/**'
+      - 'capacitor.config.json'
+      - 'android-recursos/**'
+      - 'icones/**'
+      - 'package.json'
+      - '.github/workflows/apps.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --no-audit --no-fund
+      - run: npm run app:windows
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Lumen-Windows
+          path: dist/Lumen-Setup.exe
+
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: npm install --no-audit --no-fund
+      - run: npm run web
+      - run: npx cap add android
+      - name: Ícones do Lumen
+        run: cp -r android-recursos/res/. android/app/src/main/res/
+      - run: npx cap sync android
+      - name: Gerar APK
+        working-directory: android
+        run: ./gradlew assembleDebug --no-daemon
+      - run: cp android/app/build/outputs/apk/debug/app-debug.apk Lumen.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Lumen-Android
+          path: Lumen.apk
+
+  publicar:
+    needs: [windows, android]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          merge-multiple: true
+      - name: Atualizar a página "Última versão"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release delete ultima-versao --yes --cleanup-tag || true
+          gh release create ultima-versao Lumen-Setup.exe Lumen.apk \
+            --title "Última versão" \
+            --target "${{ github.sha }}" \
+            --notes "Instalador do Windows (Lumen-Setup.exe) e app do Android (Lumen.apk). Os dois abrem o site do Lumen e se atualizam sozinhos. No iPhone, abra https://tikadegalinha.github.io/lumen/ no Safari e use Compartilhar > Adicionar à Tela de Início."

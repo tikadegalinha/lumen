@@ -1,12 +1,49 @@
 {
   "name": "lumen",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Lumen: mesa virtual de RPG agnóstica de sistema",
   "type": "module",
   "private": true,
   "scripts": {
     "test": "node --test \"tests/*.test.mjs\"",
-    "start": "npx --yes http-server -c-1 -p 8080 ."
+    "start": "npx --yes http-server -c-1 -p 8080 .",
+    "web": "node scripts/copiar-web.mjs",
+    "app:windows": "node scripts/copiar-web.mjs && electron-builder --win nsis --publish never",
+    "app:abrir": "node scripts/copiar-web.mjs && electron ."
   },
-  "license": "MIT"
+  "license": "MIT",
+  "main": "electron/main.cjs",
+  "author": "Lumen",
+  "devDependencies": {
+    "@capacitor/android": "^9.1.0",
+    "@capacitor/cli": "^9.1.0",
+    "@capacitor/core": "^9.1.0",
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "io.github.tikadegalinha.lumen",
+    "productName": "Lumen",
+    "files": [
+      "electron/**",
+      "www/**",
+      "icones/icone-512.png",
+      "package.json"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "icon": "icones/icone.ico",
+      "target": [
+        "nsis"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "Lumen-Setup.${ext}",
+      "shortcutName": "Lumen"
+    }
+  }
 }

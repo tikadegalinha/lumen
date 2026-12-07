@@ -1,0 +1,13 @@
+{
+  "appId": "io.github.tikadegalinha.lumen",
+  "appName": "Lumen",
+  "webDir": "www",
+  "server": {
+    "url": "https://tikadegalinha.github.io/lumen/",
+    "errorPath": "offline.html",
+    "androidScheme": "https"
+  },
+  "android": {
+    "backgroundColor": "#14161b"
+  }
+}

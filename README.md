@@ -2,6 +2,14 @@
 
 Mesa virtual de RPG que funciona com qualquer sistema. O Lumen não conhece nenhum sistema: cada um entra como um **pacote JSON** que diz como é a ficha, como os dados funcionam, quais são as condições, como é o combate e o que tem no compêndio.
 
+## Onde usar
+
+* **Site:** https://tikadegalinha.github.io/lumen/
+* **Windows (.exe) e Android (.apk):** baixe em [Releases > Última versão](https://github.com/tikadegalinha/lumen/releases/tag/ultima-versao). Os dois abrem o site publicado, então se atualizam sozinhos. Sem internet, usam a última versão baixada.
+* **iPhone e iPad:** abra o site no Safari, toque em Compartilhar e depois em **Adicionar à Tela de Início**.
+
+Os apps são gerados pelo GitHub Actions (workflow *Apps*). Ele roda sozinho quando a parte nativa muda, ou pelo botão *Run workflow*.
+
 ## Como usar
 
 Abra o site, escolha o pacote na aba **Pacotes** e crie personagens na aba **Personagens**.
@@ -43,6 +51,7 @@ Não precisa instalar nada além do Node.js 22 para os testes.
 ```
 npm test          # testes do motor de dados, pacotes e grade
 npm start         # abre um servidor em http://localhost:8080
+npm run app:abrir # abre a versão Windows (Electron) no PC
 ```
 
 ## Licença do conteúdo

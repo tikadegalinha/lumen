@@ -491,3 +491,8 @@ renderFalarComo();
 renderCompendio();
 usarFerramenta('mover');
 if (!estado.chat.length) postar({ tipo: 'sistema', texto: 'Bem-vindo ao Lumen. Digite /ajuda para ver como rolar dados.' });
+
+// App instalável: registra o service worker quando o site é servido por http(s).
+if ('serviceWorker' in navigator && location.protocol.startsWith('http') && !window.lumenNativo) {
+  navigator.serviceWorker.register('sw.js').catch(e => console.warn('Service worker não registrado', e));
+}
