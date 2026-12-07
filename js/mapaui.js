@@ -1,0 +1,408 @@
+// Lumen: painéis do mapa (montar o mapa, token selecionado, combate e opções das ferramentas).
+import { estado, mudou, novoId } from './store.js';
+import { criarMesa, normalizarMapa, CORES, CHAOS, FORMAS, DESENHO } from './mesa.js';
+import { escolherMapa, escolherImagem, reduzirImagem } from './biblioteca.js';
+import { calcularFicha } from './pack.js';
+import { rolar, avaliar } from './dice.js';
+import { cobertura, paredesDe } from './visao.js';
+
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+export function iniciarMapa(D) {
+  // D: { pacoteAtivo, pacoteDe, postar, rolarNoChat, abrirFicha, avisar, nomeJogador }
+  estado.mesa = normalizarMapa(estado.mesa || {});
+  if (!estado.combate) estado.combate = { ativo: false, rodada: 1, vez: 0, parts: [] };
+  if (!Array.isArray(estado.cenas)) estado.cenas = [];
+  if (typeof estado.notas !== 'string') estado.notas = '';
+
+  const personagem = (id) => estado.personagens.find(p => p.id === id);
+
+  // recurso de vida: o pacote pode dizer qual é (combate.vida); senão, o primeiro recurso da ficha
+  function recursoVida(pac) {
+    const campos = pac?.ficha?.campos || [];
+    return campos.find(c => c.id === pac?.combate?.vida) || campos.find(c => c.tipo === 'recurso');
+  }
+  function vidaDoToken(t) {
+    const p = t.cid && personagem(t.cid);
+    if (p) {
+      const pac = D.pacoteDe(p), rec = recursoVida(pac);
+      if (!rec) return null;
+      const v = calcularFicha(pac, p);
+      return { atual: Number(p.recursos[rec.id] ?? 0), max: Number(v[`${rec.id}_max`] ?? 0), nome: rec.nome };
+    }
+    if (t.pvMax > 0) return { atual: Number(t.pv ?? t.pvMax), max: Number(t.pvMax), nome: 'Vida' };
+    return null;
+  }
+  function condicoesDoToken(t) {
+    const pac = D.pacoteAtivo(), lista = pac?.condicoes || [];
+    const p = t.cid && personagem(t.cid);
+    const ids = p ? p.condicoes : t.condicoes || [];
+    return ids.map(id => lista.find(c => c.id === id) || { id, nome: id }).filter(Boolean);
+  }
+
+  const mesa = criarMesa($('#mapa'), {
+    grade: () => D.pacoteAtivo()?.grade || {},
+    barraDoToken: vidaDoToken,
+    condicoesDoToken,
+    abrirToken(t) { if (t.cid) D.abrirFicha(t.cid); },
+    aoSelecionar: renderPainelToken,
+    avisar: D.avisar,
+  });
+
+  // ---------- opções da ferramenta ----------
+  const DICAS = {
+    mover: 'Arraste tokens para mover (as setas do teclado também). Arraste o vazio para andar. Roda do mouse ou pinça: zoom. Duplo clique abre a ficha. Shift+clique junta vários.',
+    selec: 'Arraste uma caixa para selecionar vários tokens. O grupo anda junto.',
+    regua: 'Arraste para medir a distância.',
+    area: 'Arraste do centro (ou da origem) até o alcance. A área mostra quem é atingido.',
+    desenho: '',
+    nevoa: 'Pinte para revelar ou esconder partes do mapa. O mestre vê através da névoa.',
+    sinal: 'Toque para mostrar um sinal para a mesa.',
+  };
+  const DICAS_DES = {
+    caneta: 'Arraste para desenhar à mão.', parede: 'Arraste de um canto da casa até outro: a parede encaixa nas linhas.',
+    porta: 'Arraste sobre a linha onde fica a porta.', abrir: 'Toque numa porta para abrir ou fechar. Porta aberta deixa ver através.',
+    arm: 'Toque numa casa para pôr uma armadilha. Toque de novo para tirar.', borracha: 'Toque num desenho para apagar.',
+  };
+  function renderOpcoes() {
+    const st = mesa.st, el = $('#opcoes-modo');
+    let html = '';
+    if (st.modo === 'area') html = `<div class="chips">${Object.entries(FORMAS).map(([k, l]) => `<button class="chip ${st.forma === k ? 'ligado' : ''}" data-forma="${k}">${l}</button>`).join('')}</div>`;
+    if (st.modo === 'desenho') html = `<div class="chips">${Object.entries(DESENHO).map(([k, l]) => `<button class="chip ${st.des.f === k ? 'ligado' : ''}" data-des="${k}">${l}</button>`).join('')}</div>
+      ${st.des.f === 'caneta' ? `<div class="cores">${CORES.map(c => `<button class="cor ${st.des.cor === c ? 'ligado' : ''}" style="background:${c}" data-cor-caneta="${c}" aria-label="Cor ${c}"></button>`).join('')}</div>` : ''}
+      ${st.des.f === 'arm' ? `<div class="chips"><button class="chip ${st.des.oc ? 'ligado' : ''}" data-arm-oc="1">Escondida dos jogadores</button><button class="chip ${!st.des.oc ? 'ligado' : ''}" data-arm-oc="0">Visível</button></div>` : ''}
+      <div class="chips"><button class="chip" data-des-acao="desfazer">Desfazer desenho</button><button class="chip" data-des-acao="limpar">Apagar todos</button></div>`;
+    if (st.modo === 'nevoa') html = `<div class="chips"><button class="chip ${st.pincel === '1' ? 'ligado' : ''}" data-pincel="1">Revelar</button><button class="chip ${st.pincel === '0' ? 'ligado' : ''}" data-pincel="0">Esconder</button>
+      ${[1, 3, 5].map(n => `<button class="chip ${st.pTam === n ? 'ligado' : ''}" data-ptam="${n}">Pincel ${n}×${n}</button>`).join('')}
+      <button class="chip" data-nv="tudo">Revelar tudo</button><button class="chip" data-nv="nada">Cobrir tudo</button></div>
+      ${estado.mesa.nevoa ? '' : '<p class="ajuda">A névoa está desligada. <button class="chip" data-nv="ligar">Ligar névoa</button></p>'}`;
+    const dica = st.modo === 'desenho' ? DICAS_DES[st.des.f] : DICAS[st.modo];
+    el.innerHTML = html;
+    el.hidden = !html;
+    $('#dica-mesa').textContent = dica;
+  }
+  $('#opcoes-modo').addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    const st = mesa.st, d = b.dataset;
+    if (d.forma) st.forma = d.forma;
+    if (d.des) st.des.f = d.des;
+    if (d.corCaneta) st.des.cor = d.corCaneta;
+    if (d.armOc) st.des.oc = d.armOc === '1';
+    if (d.desAcao === 'desfazer') { estado.mesa.des.pop(); mudou('mesa'); }
+    if (d.desAcao === 'limpar') { if (!confirmar(b)) return; estado.mesa.des = []; mudou('mesa'); }
+    if (d.pincel) st.pincel = d.pincel;
+    if (d.ptam) st.pTam = Number(d.ptam);
+    if (d.nv === 'ligar') { estado.mesa.nevoa = true; mudou('mesa'); }
+    if (d.nv === 'tudo' || d.nv === 'nada') { estado.mesa.nevoa = true; estado.mesa.nv = (d.nv === 'tudo' ? '1' : '0').repeat(estado.mesa.cols * estado.mesa.rows); mudou('mesa'); }
+    renderOpcoes();
+  });
+
+  function usarModo(m) {
+    mesa.setModo(m);
+    $$('[data-modo]').forEach(b => b.classList.toggle('ativo', b.dataset.modo === m));
+    renderOpcoes();
+  }
+  $$('[data-modo]').forEach(b => b.addEventListener('click', () => usarModo(b.dataset.modo)));
+  $('#btn-desfazer').addEventListener('click', () => { if (!mesa.desfazer()) D.avisar('Nada para desfazer'); });
+  $('#btn-zoom-mais').addEventListener('click', () => mesa.zoom(1));
+  $('#btn-zoom-menos').addEventListener('click', () => mesa.zoom(-1));
+  $('#btn-enquadrar').addEventListener('click', () => mesa.enquadrar());
+  $('#btn-como-jogador').addEventListener('click', (e) => {
+    mesa.st.comoJogador = !mesa.st.comoJogador;
+    e.currentTarget.classList.toggle('ativo', mesa.st.comoJogador);
+    D.avisar(mesa.st.comoJogador ? 'Vendo como os jogadores' : 'Vendo como mestre');
+    mesa.desenhar();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.target.closest('input, textarea, select, .janela')) return;
+    const k = e.key.toLowerCase();
+    if ((e.ctrlKey || e.metaKey) && k === 'z') { e.preventDefault(); mesa.desfazer(); return; }
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const atalhos = { v: 'mover', s: 'selec', r: 'regua', a: 'area', d: 'desenho', n: 'nevoa', p: 'sinal' };
+    if (atalhos[k]) { usarModo(atalhos[k]); return; }
+    const setas = { arrowleft: [-1, 0], arrowright: [1, 0], arrowup: [0, -1], arrowdown: [0, 1] };
+    if (setas[k] && mesa.selecionados.length) { e.preventDefault(); mesa.moverSelecionados(...setas[k]); return; }
+    if ((e.key === 'Delete' || e.key === 'Backspace') && mesa.selecionados.length) mesa.removerTokens(mesa.selecionados.map(t => t.id));
+    if (e.key === 'Escape') mesa.selecionar([]);
+  });
+
+  // ---------- montar o mapa ----------
+  function renderMontar() {
+    const C = estado.mesa, R = Number(C.visR) || 0, met = (n) => (n * C.m).toLocaleString('pt-BR');
+    const naoNoMapa = estado.personagens.filter(p => !C.tokens.some(t => t.cid === p.id));
+    $('#aba-montar').innerHTML = `
+      <section class="bloco"><h3>Colocar no mapa</h3>
+        <div class="linha-acoes">
+          <button data-m="herois" ${naoNoMapa.length ? '' : 'disabled'}>Personagens (${naoNoMapa.length})</button>
+          <button data-m="avulso">Token avulso</button>
+          <button data-m="manual">Do manual</button>
+        </div>
+        <p class="ajuda">Heróis entram pela esquerda e inimigos pela direita.</p></section>
+
+      <section class="bloco"><h3>Cenário</h3>
+        <div class="linha-acoes"><button class="primario" data-m="mapa-pronto">Escolher mapa pronto</button><button data-m="mapa-meu">Usar imagem minha</button>
+        ${C.fundo ? '<button data-m="tirar-fundo">Tirar imagem</button>' : ''}</div>
+        ${C.fundoNome ? `<p class="ajuda">Agora: ${esc(C.fundoNome)}</p>` : ''}
+        <label class="rot">Chão sem imagem</label>
+        <div class="chips">${Object.entries(CHAOS).map(([k, [l]]) => `<button class="chip ${C.tex === k ? 'ligado' : ''}" data-tex="${k}">${l}</button>`).join('')}</div>
+        <div class="tres">
+          <label class="rot">Colunas<input type="number" min="5" max="60" data-cfg="cols" value="${C.cols}"></label>
+          <label class="rot">Linhas<input type="number" min="5" max="60" data-cfg="rows" value="${C.rows}"></label>
+          <label class="rot">Metros por casa<input type="number" min="0.1" step="0.5" data-cfg="m" value="${C.m}"></label>
+        </div></section>
+
+      <section class="bloco"><h3>Visão e luz</h3>
+        <p class="ajuda">Com a visão ligada, os jogadores só veem o que os heróis enxergam. Paredes e portas fechadas (ferramenta Desenhar) bloqueiam a visão.</p>
+        <div class="chips">
+          <button class="chip ${!C.vis ? 'ligado' : ''}" data-vis="off">Desligada</button>
+          <button class="chip ${C.vis && !R ? 'ligado' : ''}" data-vis="claro">Lugar claro</button>
+          <button class="chip ${C.vis && R ? 'ligado' : ''}" data-vis="escuro">Lugar escuro</button></div>
+        ${C.vis && R ? `<label class="rot">No escuro, cada herói enxerga até</label><div class="chips">${[1, 2, 3, 4, 6, 8].map(n => `<button class="chip ${R === n ? 'ligado' : ''}" data-visr="${n}">${n} ${n === 1 ? 'casa' : 'casas'} · ${met(n)} m</button>`).join('')}</div>
+          <p class="ajuda">Tochas e lanternas: selecione o token, ligue a aura e marque "É luz".</p>` : ''}
+        <div class="chips"><button class="chip ${C.nevoa ? 'ligado' : ''}" data-nevoa="1">Névoa de guerra ${C.nevoa ? 'ligada' : 'desligada'}</button></div></section>
+
+      <section class="bloco"><h3>Cenas preparadas</h3>
+        <p class="ajuda">Guarde o mapa com os tokens para usar depois, como a próxima sala da masmorra.</p>
+        <div class="linha-acoes"><input id="cena-nome" placeholder="Nome da cena" maxlength="40" style="flex:1"><button data-m="cena-salvar">Guardar a atual</button></div>
+        <ul class="lista">${estado.cenas.map(c => `<li><span class="nome">${esc(c.nome)}<span class="sub">${c.cfg.cols}×${c.cfg.rows} · ${c.cfg.tokens.length} tokens</span></span>
+          <button data-cena-usar="${esc(c.id)}">Usar</button><button class="perigo" data-cena-apagar="${esc(c.id)}">✕</button></li>`).join('') || '<li class="ajuda">Nenhuma cena guardada.</li>'}</ul></section>
+
+      <section class="bloco"><h3>Anotações do mestre</h3>
+        <textarea id="notas-mestre" placeholder="Só aparecem para você">${esc(estado.notas)}</textarea></section>
+
+      <div class="linha-acoes"><button class="perigo" data-m="limpar-tokens">Tirar todos os tokens</button></div>`;
+  }
+
+  $('#aba-montar').addEventListener('click', async (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    const C = estado.mesa, d = b.dataset;
+    if (d.m === 'herois') {
+      const novos = estado.personagens.filter(p => !C.tokens.some(t => t.cid === p.id)).map(p => mesa.adicionarToken({ nome: p.nome, cid: p.id, lado: 'heroi', img: p.retrato || '' }));
+      mesa.selecionar(novos.map(t => t.id));
+    }
+    if (d.m === 'avulso') escolherImagem((src) => { const t = mesa.adicionarToken({ nome: 'Token', img: src }); mesa.selecionar([t.id]); });
+    if (d.m === 'manual') { $('[data-aba="compendio"]').click(); D.avisar('Use "Colocar no mapa" num monstro do manual'); }
+    if (d.m === 'mapa-pronto') escolherMapa((m) => { Object.assign(C, { fundo: m.arquivo, fundoNome: m.nome, cols: m.cols, rows: m.rows, nv: '' }); mudou('mesa'); mesa.enquadrar(); });
+    if (d.m === 'mapa-meu') $('#arquivo-fundo').click();
+    if (d.m === 'tirar-fundo') { C.fundo = ''; C.fundoNome = ''; mudou('mesa'); }
+    if (d.tex) { C.tex = d.tex; mudou('mesa'); }
+    if (d.vis) { C.vis = d.vis !== 'off'; C.visR = d.vis === 'escuro' ? (Number(C.visR) || 3) : 0; mudou('mesa'); }
+    if (d.visr) { C.visR = Number(d.visr); mudou('mesa'); }
+    if (d.nevoa) { C.nevoa = !C.nevoa; mudou('mesa'); }
+    if (d.m === 'cena-salvar') {
+      const nome = $('#cena-nome').value.trim() || `Cena ${estado.cenas.length + 1}`;
+      estado.cenas.push({ id: novoId('c'), nome, cfg: JSON.parse(JSON.stringify(C)) });
+      mudou('cenas'); D.avisar(`Cena "${nome}" guardada`);
+    }
+    if (d.cenaUsar) { const c = estado.cenas.find(x => x.id === d.cenaUsar); estado.mesa = normalizarMapa(JSON.parse(JSON.stringify(c.cfg))); mesa.selecionar([]); mudou('mesa'); mesa.enquadrar(); D.avisar(`Cena "${c.nome}" no mapa`); }
+    if (d.cenaApagar) { if (!confirmar(b)) return; estado.cenas = estado.cenas.filter(x => x.id !== d.cenaApagar); mudou('cenas'); }
+    if (d.m === 'limpar-tokens') { if (!confirmar(b)) return; C.tokens = []; mesa.selecionar([]); mudou('mesa'); }
+  });
+  $('#aba-montar').addEventListener('change', (e) => {
+    const k = e.target.dataset.cfg; if (!k) return;
+    const C = estado.mesa;
+    let v = Number(e.target.value);
+    if (k === 'm') v = Math.max(0.1, v || 1.5); else v = Math.max(5, Math.min(60, Math.round(v) || 20));
+    C[k] = v;
+    if (k !== 'm') { C.nv = ''; C.tokens.forEach(t => { t.x = Math.min(t.x, C.cols - (t.tam || 1)); t.y = Math.min(t.y, C.rows - (t.tam || 1)); }); mesa.enquadrar(); }
+    mudou('mesa');
+  });
+  $('#aba-montar').addEventListener('input', (e) => { if (e.target.id === 'notas-mestre') { estado.notas = e.target.value; mudou('notas'); } });
+  $('#arquivo-fundo').addEventListener('change', async (e) => {
+    const arq = e.target.files[0]; e.target.value = '';
+    if (!arq) return;
+    const src = await reduzirImagem(arq, 2000, 'image/jpeg', 0.8);
+    Object.assign(estado.mesa, { fundo: src, fundoNome: arq.name, nv: '' });
+    mudou('mesa'); mesa.enquadrar();
+  });
+
+  // ---------- token selecionado ----------
+  function renderPainelToken() {
+    const el = $('#painel-token'), L = mesa.selecionados;
+    if (!L.length) { el.hidden = true; return; }
+    el.hidden = false;
+    const pac = D.pacoteAtivo(), conds = pac?.condicoes || [];
+    if (L.length > 1) {
+      el.innerHTML = `<div class="linha-topo"><h3>${L.length} tokens</h3><button data-tk="fechar" aria-label="Fechar">✕</button></div>
+        <p class="ajuda">${L.map(t => esc(t.nome)).join(', ')}</p>
+        <div class="linha"><input type="number" id="tk-valor" placeholder="Valor" style="width:80px"><button data-tk="dano">Dano em todos</button><button data-tk="cura">Curar todos</button></div>
+        ${conds.length ? `<label>Condição em todos<div class="chips">${conds.map(c => `<button class="chip" data-tk-cond-todos="${esc(c.id)}">${esc(c.nome)}</button>`).join('')}</div></label>` : ''}
+        <div class="linha"><button data-tk="esconder">Esconder</button><button data-tk="mostrar">Mostrar</button><button class="perigo" data-tk="remover">Tirar do mapa</button></div>`;
+      return;
+    }
+    const t = L[0], p = t.cid && personagem(t.cid), vida = vidaDoToken(t), ativos = condicoesDoToken(t).map(c => c.id);
+    const outro = mesa.selecionados.length === 1 && estado.mesa.tokens.find(x => x.id !== t.id && x.lado !== t.lado && x.lado !== 'neutro');
+    el.innerHTML = `<div class="linha-topo">
+        <button class="retrato-token" data-tk="img" title="Trocar imagem">${t.img ? `<img src="${esc(t.img)}" alt="">` : '◉'}</button>
+        <input data-tkc="nome" value="${esc(t.nome)}" aria-label="Nome do token">
+        <button data-tk="fechar" aria-label="Fechar">✕</button></div>
+      ${vida ? `<div class="vida-token"><span>${esc(vida.nome)} <b>${vida.atual}</b> / ${vida.max}</span>
+        <div class="linha"><input type="number" id="tk-valor" placeholder="Valor" style="width:72px"><button data-tk="dano">Dano</button><button data-tk="cura">Cura</button></div></div>`
+        : `<div class="linha"><input type="number" id="tk-pvmax" placeholder="Vida máxima" style="flex:1"><button data-tk="dar-vida">Dar vida</button></div>`}
+      ${conds.length ? `<label>Condições<div class="chips">${conds.map(c => `<button class="chip ${ativos.includes(c.id) ? 'ligado' : ''}" data-tk-cond="${esc(c.id)}" title="${esc(c.efeito || '')}">${esc(c.nome)}</button>`).join('')}</div></label>` : ''}
+      <div class="linha">
+        <label>Lado<select data-tkc="lado">${[['heroi', 'Herói'], ['inimigo', 'Inimigo'], ['neutro', 'Neutro']].map(([v, l]) => `<option value="${v}" ${t.lado === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
+        <label>Tamanho<select data-tkc="tam">${[1, 2, 3, 4].map(n => `<option ${n === t.tam ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
+      </div>
+      <label>Borda<div class="cores">${CORES.map(c => `<button class="cor ${t.cor === c ? 'ligado' : ''}" style="background:${c}" data-tk-cor="${c}" aria-label="Cor ${c}"></button>`).join('')}</div></label>
+      <label>Personagem<select data-tkc="cid"><option value="">nenhum</option>${estado.personagens.map(q => `<option value="${esc(q.id)}" ${q.id === t.cid ? 'selected' : ''}>${esc(q.nome)}</option>`).join('')}</select></label>
+      <label>Aura<div class="chips">${[0, 1, 2, 3, 4, 6].map(n => `<button class="chip ${(t.aura?.r || 0) === n ? 'ligado' : ''}" data-tk-aura="${n}">${n ? n + (n === 1 ? ' casa' : ' casas') : 'Sem aura'}</button>`).join('')}</div></label>
+      ${t.aura?.r ? `<div class="linha"><label class="caixa"><input type="checkbox" data-tk-luz ${t.aura.luz ? 'checked' : ''}> É luz (tocha, lanterna)</label>
+        <input type="color" data-tk-aura-cor value="${esc(t.aura.cor || '#ffd34d')}" aria-label="Cor da aura"></div>` : ''}
+      <label class="caixa"><input type="checkbox" data-tkc="oculto" ${t.oculto ? 'checked' : ''}> Esconder dos jogadores</label>
+      ${outro ? `<p class="ajuda">Cobertura até ${esc(outro.nome)}: <b>${({ nenhuma: 'nenhuma', meia: 'meia', tres_quartos: 'três quartos', total: 'total' })[cobertura(t, outro, paredesDe(estado.mesa.des))]}</b></p>` : ''}
+      <div class="linha">${p ? '<button data-tk="ficha">Abrir ficha</button>' : ''}<button data-tk="combate">Pôr no combate</button><button class="perigo" data-tk="remover">Tirar</button></div>`;
+  }
+
+  function aplicarVida(t, delta) {
+    const p = t.cid && personagem(t.cid);
+    const v = vidaDoToken(t);
+    if (!v) return;
+    const novo = Math.max(0, Math.min(v.max, v.atual + delta));
+    if (p) { const rec = recursoVida(D.pacoteDe(p)); p.recursos[rec.id] = novo; mudou('personagens'); }
+    else { t.pv = novo; mudou('mesa'); }
+    D.postar({ tipo: 'sistema', texto: `${t.nome} ${delta < 0 ? 'levou ' + -delta + ' de dano' : 'recuperou ' + delta} (${novo}/${v.max})${novo === 0 ? ' e caiu!' : ''}` });
+  }
+  function alternarCond(t, id, forcar) {
+    const p = t.cid && personagem(t.cid), alvo = p || t;
+    alvo.condicoes = alvo.condicoes || [];
+    const tem = alvo.condicoes.includes(id), quer = forcar ?? !tem;
+    if (quer && !tem) alvo.condicoes.push(id);
+    if (!quer && tem) alvo.condicoes = alvo.condicoes.filter(c => c !== id);
+    mudou(p ? 'personagens' : 'mesa');
+  }
+
+  $('#painel-token').addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    const L = mesa.selecionados, t = L[0], d = b.dataset;
+    if (!t) return;
+    const valor = Math.abs(Number($('#tk-valor')?.value) || 0);
+    if (d.tk === 'fechar') mesa.selecionar([]);
+    if (d.tk === 'img') escolherImagem((src) => { t.img = src; const p = t.cid && personagem(t.cid); if (p) { p.retrato = src; mudou('personagens'); } mudou('mesa'); renderPainelToken(); }, { busca: t.nome });
+    if (d.tk === 'dano' && valor) L.forEach(x => aplicarVida(x, -valor));
+    if (d.tk === 'cura' && valor) L.forEach(x => aplicarVida(x, valor));
+    if (d.tk === 'dar-vida') { const n = Math.abs(Number($('#tk-pvmax').value) || 0); if (n) { t.pvMax = n; t.pv = n; mudou('mesa'); } }
+    if (d.tkCond) alternarCond(t, d.tkCond);
+    if (d.tkCondTodos) { const algumSem = L.some(x => !condicoesDoToken(x).some(c => c.id === d.tkCondTodos)); L.forEach(x => alternarCond(x, d.tkCondTodos, algumSem)); }
+    if (d.tkCor) { t.cor = d.tkCor; mudou('mesa'); }
+    if (d.tkAura !== undefined) { const r = Number(d.tkAura); t.aura = r ? { r, cor: t.aura?.cor || '#ffd34d', luz: !!t.aura?.luz } : null; mudou('mesa'); }
+    if (d.tk === 'esconder' || d.tk === 'mostrar') { L.forEach(x => { x.oculto = d.tk === 'esconder'; }); mudou('mesa'); }
+    if (d.tk === 'ficha') D.abrirFicha(t.cid);
+    if (d.tk === 'combate') { L.forEach(entrarNoCombate); $('[data-aba="combate"]').click(); }
+    if (d.tk === 'remover') mesa.removerTokens(L.map(x => x.id));
+    renderPainelToken();
+  });
+  $('#painel-token').addEventListener('change', (e) => {
+    const t = mesa.selecionados[0]; if (!t) return;
+    const el = e.target, k = el.dataset.tkc;
+    if (k === 'nome') { t.nome = el.value.trim() || t.nome; }
+    else if (k === 'tam') { t.tam = Number(el.value); t.x = Math.min(t.x, estado.mesa.cols - t.tam); t.y = Math.min(t.y, estado.mesa.rows - t.tam); }
+    else if (k === 'cid') { t.cid = el.value || null; const p = t.cid && personagem(t.cid); if (p) { t.nome = p.nome; t.lado = 'heroi'; if (p.retrato) t.img = p.retrato; } }
+    else if (k === 'oculto') t.oculto = el.checked;
+    else if (k === 'lado') t.lado = el.value;
+    else if ('tkLuz' in el.dataset) t.aura.luz = el.checked;
+    else if ('tkAuraCor' in el.dataset) t.aura.cor = el.value;
+    else return;
+    mudou('mesa');
+    renderPainelToken();
+  });
+
+  // ---------- combate (iniciativa e vez) ----------
+  const CB = () => estado.combate;
+  function entrarNoCombate(t) {
+    if (CB().parts.some(p => p.tid === t.id)) return;
+    CB().parts.push({ id: novoId('p'), tid: t.id, nome: t.nome, ini: null });
+  }
+  function rolarIniciativa(part) {
+    const t = estado.mesa.tokens.find(x => x.id === part.tid);
+    const p = t?.cid && personagem(t.cid), pac = p ? D.pacoteDe(p) : D.pacoteAtivo();
+    const formula = pac?.combate?.iniciativa || '1d20';
+    try {
+      const r = rolar(formula, p ? calcularFicha(pac, p) : new Proxy({}, { has: () => true, get: () => 0 }));
+      part.ini = r.total;
+    } catch { part.ini = rolar('1d20').total; }
+  }
+  function ordenar() {
+    const menor = D.pacoteAtivo()?.combate?.ordem === 'menor_primeiro';
+    CB().parts.sort((a, b) => menor ? (a.ini ?? 99) - (b.ini ?? 99) : (b.ini ?? -99) - (a.ini ?? -99));
+  }
+  function renderCombate() {
+    const cb = CB(), atual = cb.parts[cb.vez];
+    $('#aba-combate').innerHTML = `
+      <section class="bloco"><h3>Iniciativa${cb.ativo ? ` · rodada ${cb.rodada}` : ''}</h3>
+        <div class="linha-acoes">
+          <button data-c="todos">Pôr todos do mapa</button>
+          <button data-c="rolar" ${cb.parts.length ? '' : 'disabled'}>Rolar iniciativa</button>
+          ${cb.ativo ? '<button class="primario" data-c="proximo">Próximo ▶</button><button data-c="fim">Encerrar</button>'
+            : `<button class="primario" data-c="comecar" ${cb.parts.length ? '' : 'disabled'}>Começar combate</button>`}
+        </div>
+        <ol class="iniciativa">${cb.parts.map((p, i) => {
+          const t = estado.mesa.tokens.find(x => x.id === p.tid), v = t && vidaDoToken(t);
+          return `<li class="${cb.ativo && i === cb.vez ? 'vez' : ''} ${v && v.atual <= 0 ? 'caido' : ''}">
+            <input type="number" data-ini="${esc(p.id)}" value="${p.ini ?? ''}" placeholder="–" aria-label="Iniciativa de ${esc(p.nome)}">
+            <span class="nome">${esc(t?.nome || p.nome)}${v ? `<span class="sub">${esc(v.nome)} ${v.atual}/${v.max}</span>` : ''}</span>
+            <button data-c-sel="${esc(p.tid)}" title="Mostrar no mapa">◎</button>
+            <button class="perigo" data-c-tirar="${esc(p.id)}" aria-label="Tirar do combate">✕</button></li>`;
+        }).join('') || '<li class="ajuda">Selecione tokens e use "Pôr no combate", ou "Pôr todos do mapa".</li>'}</ol>
+      </section>`;
+    const vez = $('#vez');
+    vez.hidden = !(cb.ativo && atual);
+    if (cb.ativo && atual) vez.innerHTML = `Rodada ${cb.rodada} · Vez de <b>${esc(atual.nome)}</b> <button data-c="proximo">Próximo ▶</button>`;
+  }
+  async function acaoCombate(e) {
+    const b = e.target.closest('button'); if (!b) return;
+    const cb = CB(), d = b.dataset;
+    if (d.c === 'todos') estado.mesa.tokens.filter(t => !t.oculto || true).forEach(entrarNoCombate);
+    if (d.c === 'rolar') { cb.parts.forEach(p => { if (p.ini == null) rolarIniciativa(p); }); ordenar(); D.postar({ tipo: 'sistema', texto: 'Iniciativa: ' + cb.parts.map(p => `${p.nome} ${p.ini}`).join(', ') }); }
+    if (d.c === 'comecar') { cb.parts.forEach(p => { if (p.ini == null) rolarIniciativa(p); }); ordenar(); cb.ativo = true; cb.rodada = 1; cb.vez = 0; anunciarVez(); }
+    if (d.c === 'proximo' && cb.parts.length) { cb.vez++; if (cb.vez >= cb.parts.length) { cb.vez = 0; cb.rodada++; } anunciarVez(); }
+    if (d.c === 'fim') { cb.ativo = false; cb.parts = []; cb.vez = 0; cb.rodada = 1; D.postar({ tipo: 'sistema', texto: 'Fim do combate.' }); }
+    if (d.cTirar) { const i = cb.parts.findIndex(p => p.id === d.cTirar); cb.parts.splice(i, 1); if (cb.vez >= cb.parts.length) cb.vez = 0; }
+    if (d.cSel) { mesa.selecionar([d.cSel]); return; }
+    mudou('combate');
+  }
+  function anunciarVez() {
+    const p = CB().parts[CB().vez]; if (!p) return;
+    D.postar({ tipo: 'sistema', texto: `Rodada ${CB().rodada}: vez de ${p.nome}.` });
+    if (p.tid) mesa.selecionar([p.tid]);
+  }
+  $('#aba-combate').addEventListener('click', acaoCombate);
+  $('#vez').addEventListener('click', acaoCombate);
+  $('#aba-combate').addEventListener('change', (e) => {
+    const id = e.target.dataset.ini; if (!id) return;
+    const p = CB().parts.find(x => x.id === id); p.ini = e.target.value === '' ? null : Number(e.target.value);
+    const atual = CB().parts[CB().vez]; ordenar(); CB().vez = Math.max(0, CB().parts.indexOf(atual));
+    mudou('combate');
+  });
+
+  // monstro do manual vai para o mapa como inimigo, com vida
+  function colocarMonstro(m) {
+    escolherImagem((src) => {
+      const t = mesa.adicionarToken({ nome: m.nome, lado: 'inimigo', img: src, pvMax: Number(m.vida) || 0, pv: Number(m.vida) || 0 });
+      mesa.selecionar([t.id]);
+    }, { busca: m.nome.split(' ')[0] });
+  }
+
+  function confirmar(botao) {
+    if (botao.dataset.confirmando) return true;
+    botao.dataset.confirmando = '1';
+    const texto = botao.textContent;
+    botao.textContent = 'Clique de novo para confirmar';
+    setTimeout(() => { delete botao.dataset.confirmando; botao.textContent = texto; }, 3000);
+    return false;
+  }
+
+  const digitando = (el) => { const a = document.activeElement; return a && el.contains(a) && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && a.type !== 'checkbox'; };
+  function aoMudar(tipo) {
+    if (tipo === 'mesa' || tipo === 'personagens' || tipo === 'pacote') { mesa.desenhar(); if (!digitando($('#painel-token'))) renderPainelToken(); }
+    if (['mesa', 'personagens', 'cenas'].includes(tipo) && !digitando($('#aba-montar'))) renderMontar();
+    if (['combate', 'mesa', 'personagens'].includes(tipo)) renderCombate();
+    if (tipo === 'mesa') renderOpcoes();
+  }
+
+  renderMontar(); renderCombate(); usarModo('mover');
+  return { mesa, aoMudar, colocarMonstro, entrarNoCombate };
+}

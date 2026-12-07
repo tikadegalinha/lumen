@@ -170,3 +170,63 @@ input:focus, select:focus, textarea:focus, button:focus-visible { outline: 2px s
   .layout { grid-template-columns: 48px 1fr var(--lateral); }
   .ficha { right: 8px; left: 56px; width: auto; }
 }
+
+/* ---------- Mapa: ferramentas, painéis, biblioteca ---------- */
+.opcoes-modo {
+  position: absolute; top: 10px; left: 12px; right: 270px; z-index: 2; display: flex; flex-wrap: wrap; gap: 8px;
+  background: rgba(27,30,37,.94); border: 1px solid var(--borda); border-radius: var(--raio); padding: 8px;
+}
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.cores { display: flex; gap: 6px; flex-wrap: wrap; }
+.cor { width: 24px; height: 24px; border-radius: 50%; padding: 0; border: 2px solid rgba(255,255,255,.25); }
+.cor.ligado { border-color: #fff; box-shadow: 0 0 0 2px var(--luz); }
+.bloco { background: var(--fundo-3); border: 1px solid var(--borda); border-radius: var(--raio); padding: 10px 12px; display: grid; gap: 8px; }
+.bloco h3 { margin: 0; font-size: 12px; text-transform: uppercase; letter-spacing: .6px; color: var(--texto-2); }
+.bloco textarea { width: 100%; min-height: 90px; resize: vertical; }
+.rot { display: grid; gap: 4px; color: var(--texto-2); font-size: 12px; }
+.tres { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.tres input { width: 100%; }
+.painel-flutuante { width: 270px; max-height: calc(100% - 24px); overflow: auto; z-index: 3; }
+.painel-flutuante .chips .chip { padding: 2px 8px; }
+.linha-topo { display: flex; align-items: center; gap: 8px; }
+.linha-topo input { flex: 1; min-width: 0; font-weight: 600; }
+.linha-topo h3 { flex: 1; }
+.retrato-token, .ficha .retrato {
+  width: 44px; height: 44px; border-radius: 50%; padding: 0; overflow: hidden; flex: none; display: grid; place-items: center; font-size: 18px;
+}
+.ficha .retrato { width: 56px; height: 56px; }
+.retrato-token img, .ficha .retrato img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+.vida-token { display: grid; gap: 6px; background: var(--fundo-3); border-radius: 6px; padding: 6px 8px; }
+.caixa { display: flex !important; align-items: center; gap: 6px; grid-template-columns: none !important; }
+.iniciativa { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.iniciativa li { display: flex; align-items: center; gap: 8px; background: var(--fundo); border: 1px solid var(--borda); border-radius: var(--raio); padding: 6px 8px; }
+.iniciativa li.vez { border-color: var(--luz); background: #2e2a1f; }
+.iniciativa li.caido .nome { text-decoration: line-through; opacity: .6; }
+.iniciativa input { width: 52px; text-align: center; }
+.iniciativa .nome { flex: 1; min-width: 0; }
+.iniciativa .sub { display: block; font-size: 12px; color: var(--texto-2); }
+.vez { background: #2e2a1f; border: 1px solid var(--luz); border-radius: 999px; padding: 4px 6px 4px 14px; display: flex; align-items: center; gap: 10px; }
+.vez[hidden] { display: none; }
+.vez button { padding: 2px 10px; border-radius: 999px; }
+.abas { flex-wrap: wrap; }
+.abas button { flex: 1 0 auto; padding: 9px 6px; font-size: 13px; }
+button:disabled { opacity: .45; cursor: default; }
+
+.janela-fundo { position: fixed; inset: 0; background: rgba(0,0,0,.6); z-index: 30; display: grid; place-items: center; padding: 16px; }
+.janela {
+  width: 100%; max-height: calc(100vh - 32px); overflow: auto; background: var(--fundo-2); border: 1px solid var(--borda);
+  border-radius: 12px; padding: 16px; display: grid; gap: 10px; box-shadow: 0 20px 60px rgba(0,0,0,.6);
+}
+.janela-topo { display: flex; align-items: center; justify-content: space-between; }
+.janela-topo h2 { margin: 0; font-size: 18px; }
+.janela a { color: var(--luz-2); }
+.bib-grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px; }
+.bib-grade.mapas { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+.bib-item { display: grid; gap: 4px; padding: 4px; text-align: center; font-size: 12px; background: var(--fundo-3); }
+.bib-item img { width: 100%; aspect-ratio: 3/2; object-fit: cover; border-radius: 6px; background: #f3ede3; }
+.bib-item.retrato img { aspect-ratio: 1; object-position: 50% 20%; }
+
+@media (max-width: 900px) {
+  .opcoes-modo { right: 12px; }
+  .painel-flutuante { top: auto; bottom: 40px; }
+}

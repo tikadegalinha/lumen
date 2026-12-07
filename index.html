@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Lumen</title>
   <meta name="description" content="Lumen: mesa virtual de RPG para qualquer sistema.">
   <meta name="theme-color" content="#1b1e25">
@@ -21,6 +21,7 @@
     <div class="topo-info">
       <span>Sistema:</span> <strong id="nome-sistema">…</strong>
     </div>
+    <div id="vez" class="vez" hidden></div>
     <div class="topo-acoes">
       <label class="campo-inline">Seu nome
         <input id="nome-jogador" maxlength="30" autocomplete="off">
@@ -30,17 +31,23 @@
 
   <main class="layout">
     <nav class="ferramentas" aria-label="Ferramentas da mesa">
-      <button data-ferramenta="mover" class="ativo" title="Mover e selecionar (V)">✥<span>Mover</span></button>
-      <button data-ferramenta="regua" title="Medir distância (R)">📏<span>Régua</span></button>
-      <button data-ferramenta="token" title="Colocar token (T)">◉<span>Token</span></button>
+      <button data-modo="mover" class="ativo" title="Mover e selecionar (V). Shift+arrastar seleciona vários.">✥<span>Mover</span></button>
+      <button data-modo="selec" title="Selecionar vários (S)">⬚<span>Grupo</span></button>
+      <button data-modo="regua" title="Medir distância (R)">📏<span>Régua</span></button>
+      <button data-modo="area" title="Área de efeito (A)">◎<span>Área</span></button>
+      <button data-modo="desenho" title="Desenhar, paredes e portas (D)">✎<span>Desenhar</span></button>
+      <button data-modo="nevoa" title="Névoa de guerra (N)">☁<span>Névoa</span></button>
+      <button data-modo="sinal" title="Sinal no mapa (P). Também: botão direito ou segurar o dedo.">✺<span>Sinal</span></button>
       <hr>
-      <button id="btn-fundo" title="Imagem de fundo do mapa">🖼<span>Fundo</span></button>
-      <button id="btn-grade" title="Mostrar ou esconder a grade">#<span>Grade</span></button>
-      <button id="btn-centro" title="Voltar ao centro">⌖<span>Centro</span></button>
-      <input type="file" id="arquivo-fundo" accept="image/*" hidden>
+      <button id="btn-desfazer" title="Desfazer movimento (Ctrl+Z)">↶<span>Desfazer</span></button>
+      <button id="btn-zoom-mais" title="Aproximar">＋<span>Zoom</span></button>
+      <button id="btn-zoom-menos" title="Afastar">－<span>Zoom</span></button>
+      <button id="btn-enquadrar" title="Ver o mapa inteiro">⌖<span>Inteiro</span></button>
+      <button id="btn-como-jogador" title="Ver como os jogadores veem">👁<span>Jogador</span></button>
     </nav>
 
     <section class="mesa" aria-label="Mapa">
+      <div id="opcoes-modo" class="opcoes-modo" hidden></div>
       <canvas id="mapa"></canvas>
       <div id="painel-token" class="painel-flutuante" hidden></div>
       <div class="dica-mesa" id="dica-mesa"></div>
@@ -49,7 +56,9 @@
     <aside class="lateral">
       <div class="abas" role="tablist">
         <button role="tab" data-aba="chat" class="ativo">Chat</button>
-        <button role="tab" data-aba="personagens">Personagens</button>
+        <button role="tab" data-aba="montar">Mapa</button>
+        <button role="tab" data-aba="combate">Combate</button>
+        <button role="tab" data-aba="personagens">Fichas</button>
         <button role="tab" data-aba="compendio">Manual</button>
         <button role="tab" data-aba="pacotes">Pacotes</button>
       </div>
@@ -63,6 +72,9 @@
           <button type="submit">Enviar</button>
         </form>
       </div>
+
+      <div class="aba-conteudo" id="aba-montar" hidden></div>
+      <div class="aba-conteudo" id="aba-combate" hidden></div>
 
       <div class="aba-conteudo" id="aba-personagens" hidden>
         <div class="linha-acoes"><button id="btn-novo-personagem" class="primario">+ Novo personagem</button></div>
@@ -89,6 +101,8 @@
 
   <div id="ficha" class="ficha" hidden role="dialog" aria-modal="false" aria-labelledby="ficha-nome"></div>
   <div id="aviso" class="aviso" role="status" hidden></div>
+
+  <input type="file" id="arquivo-fundo" accept="image/*" hidden>
 
   <script type="module" src="js/app.js"></script>
 </body>

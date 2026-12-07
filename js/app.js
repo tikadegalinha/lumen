@@ -2,7 +2,8 @@
 import { estado, mudou, ouvir, novoId } from './store.js';
 import { rolar, avaliar, descrever, ErroDeRolagem } from './dice.js';
 import { validarPacote, novoPersonagem, calcularFicha } from './pack.js';
-import { criarMesa } from './mesa.js';
+import { iniciarMapa } from './mapaui.js';
+import { escolherImagem } from './biblioteca.js';
 
 const PACOTES_EMBUTIDOS = ['packs/exemplo-d20.json'];
 const $ = (s, el = document) => el.querySelector(s);
@@ -203,9 +204,10 @@ $('#lista-personagens').addEventListener('click', (e) => {
   if (abrir) abrirFicha(abrir);
   if (naMesa) {
     const p = estado.personagens.find(x => x.id === naMesa);
-    const casa = mesa.casaNoCentro();
-    const tk = mesa.adicionarToken({ nome: p.nome, personagemId: p.id, c: casa.c, l: casa.l });
-    mesa.selecionar(tk.id);
+    const ja = estado.mesa.tokens.find(t => t.cid === p.id);
+    if (ja) { mesa.selecionar([ja.id]); return; }
+    const tk = mesa.adicionarToken({ nome: p.nome, cid: p.id, lado: 'heroi', img: p.retrato || '' });
+    mesa.selecionar([tk.id]);
   }
 });
 
@@ -252,6 +254,7 @@ function renderFicha() {
   el.hidden = false;
   el.innerHTML = `
     <div class="ficha-topo">
+      <button class="retrato" data-retrato title="Escolher retrato">${p.retrato ? `<img src="${esc(p.retrato)}" alt="">` : '🖼'}</button>
       <input id="ficha-nome" value="${esc(p.nome)}" aria-label="Nome do personagem">
       <button data-fechar title="Fechar">✕</button>
     </div>
@@ -273,6 +276,13 @@ $('#ficha').addEventListener('click', (e) => {
   if (!p) return;
   const d = e.target.dataset;
   if ('fechar' in d) fecharFicha();
+  else if (e.target.closest('[data-retrato]')) {
+    escolherImagem((src) => {
+      p.retrato = src;
+      estado.mesa.tokens.forEach(t => { if (t.cid === p.id) t.img = src; });
+      mudou('personagens'); mudou('mesa');
+    }, { busca: '' });
+  }
   else if (d.rec) {
     p.recursos[d.rec] = (Number(p.recursos[d.rec]) || 0) + Number(d.delta);
     mudou('personagens');
@@ -285,7 +295,7 @@ $('#ficha').addEventListener('click', (e) => {
   } else if ('apagar' in d) {
     if (!confirmarDuasVezes(e.target)) return;
     estado.personagens = estado.personagens.filter(x => x.id !== p.id);
-    estado.mesa.tokens.forEach(t => { if (t.personagemId === p.id) t.personagemId = null; });
+    estado.mesa.tokens.forEach(t => { if (t.cid === p.id) t.cid = null; });
     fecharFicha();
     mudou('personagens');
   }
@@ -313,7 +323,7 @@ $('#ficha').addEventListener('change', (e) => {
     mudou('personagens');
   } else if (t.id === 'ficha-nome') {
     p.nome = t.value.trim() || p.nome;
-    estado.mesa.tokens.forEach(tk => { if (tk.personagemId === p.id) tk.nome = p.nome; });
+    estado.mesa.tokens.forEach(tk => { if (tk.cid === p.id) tk.nome = p.nome; });
     mudou('personagens');
   } else if ('notas' in t.dataset) {
     p.notas = t.value; mudou('notas');
@@ -340,7 +350,7 @@ function renderCompendio() {
         <div class="linha-acoes">
           ${i.dano ? `<button data-comp-rolar="${esc(i.dano)}" data-rotulo="${esc(i.nome)}">Rolar dano</button>` : ''}
           ${i.ataque ? `<button data-comp-rolar="${esc(i.ataque)}" data-rotulo="${esc(i.nome)}: ataque">Rolar ataque</button>` : ''}
-          ${secao === 'monstros' ? `<button data-comp-token="${esc(i.nome)}">Colocar na mesa</button>` : ''}
+          ${secao === 'monstros' ? `<button data-comp-token="${esc(i.id || i.nome)}">Colocar no mapa</button>` : ''}
         </div></details>`).join('')}</div>`;
   }).join('');
   $('#lista-compendio').innerHTML = html || '<p class="ajuda">Nada no manual deste pacote.</p>';
@@ -350,110 +360,9 @@ $('#lista-compendio').addEventListener('click', (e) => {
   const d = e.target.dataset;
   if (d.compRolar) rolarNoChat(d.compRolar, d.rotulo, personagemFalando());
   if (d.compToken) {
-    const casa = mesa.casaNoCentro();
-    const tk = mesa.adicionarToken({ nome: d.compToken, c: casa.c, l: casa.l, cor: '#8b5a5a' });
-    mesa.selecionar(tk.id);
+    const m = (pacoteAtivo()?.compendio?.monstros || []).find(x => x.id === d.compToken || x.nome === d.compToken);
+    if (m) mapa.colocarMonstro(m);
   }
-});
-
-// ---------- Mesa ----------
-
-const mesa = criarMesa($('#mapa'), {
-  grade: () => pacoteAtivo()?.grade || {},
-  barraDoToken(tk) {
-    const p = estado.personagens.find(x => x.id === tk.personagemId);
-    if (!p) return null;
-    const pac = pacoteDe(p);
-    const rec = (pac?.ficha.campos || []).find(c => c.tipo === 'recurso');
-    if (!rec) return null;
-    const v = calcularFicha(pac, p);
-    return { atual: p.recursos[rec.id] ?? 0, max: v[`${rec.id}_max`] ?? 0 };
-  },
-  abrirToken(tk) { if (tk.personagemId) abrirFicha(tk.personagemId); },
-  aoSelecionar: renderPainelToken,
-});
-
-function renderPainelToken(tk) {
-  const el = $('#painel-token');
-  if (!tk) { el.hidden = true; return; }
-  el.hidden = false;
-  el.dataset.token = tk.id;
-  el.innerHTML = `
-    <h3>Token</h3>
-    <label>Nome<input data-tk="nome" value="${esc(tk.nome)}"></label>
-    <div class="linha">
-      <label>Cor<input type="color" data-tk="cor" value="${esc(tk.cor)}"></label>
-      <label>Tamanho<select data-tk="tamanho">${[1, 2, 3, 4].map(n => `<option ${n === tk.tamanho ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
-    </div>
-    <label>Personagem<select data-tk="personagemId"><option value="">nenhum</option>${estado.personagens.map(p =>
-      `<option value="${esc(p.id)}" ${p.id === tk.personagemId ? 'selected' : ''}>${esc(p.nome)}</option>`).join('')}</select></label>
-    <div class="linha">
-      ${tk.personagemId ? '<button data-tk-acao="ficha">Abrir ficha</button>' : ''}
-      <button class="perigo" data-tk-acao="remover">Remover</button>
-    </div>`;
-}
-
-$('#painel-token').addEventListener('change', (e) => {
-  const tk = estado.mesa.tokens.find(x => x.id === $('#painel-token').dataset.token);
-  const campo = e.target.dataset.tk;
-  if (!tk || !campo) return;
-  let v = e.target.value;
-  if (campo === 'tamanho') v = Number(v);
-  if (campo === 'personagemId') {
-    v = v || null;
-    const p = estado.personagens.find(x => x.id === v);
-    if (p) tk.nome = p.nome;
-  }
-  tk[campo] = v;
-  mudou('mesa');
-  renderPainelToken(tk);
-});
-$('#painel-token').addEventListener('click', (e) => {
-  const tk = estado.mesa.tokens.find(x => x.id === $('#painel-token').dataset.token);
-  const acao = e.target.dataset.tkAcao;
-  if (!tk || !acao) return;
-  if (acao === 'remover') mesa.removerToken(tk.id);
-  if (acao === 'ficha') abrirFicha(tk.personagemId);
-});
-
-const DICAS = {
-  mover: 'Arraste tokens para mover. Arraste o vazio para andar pelo mapa. Roda do mouse dá zoom. Duplo clique abre a ficha.',
-  regua: 'Arraste para medir a distância.',
-  token: 'Clique numa casa para colocar um token.',
-};
-function usarFerramenta(f) {
-  mesa.setFerramenta(f);
-  $$('[data-ferramenta]').forEach(b => b.classList.toggle('ativo', b.dataset.ferramenta === f));
-  $('#dica-mesa').textContent = DICAS[f];
-}
-$$('[data-ferramenta]').forEach(b => b.addEventListener('click', () => usarFerramenta(b.dataset.ferramenta)));
-
-$('#btn-grade').addEventListener('click', () => { estado.mesa.mostrarGrade = !estado.mesa.mostrarGrade; mudou('mesa'); });
-$('#btn-centro').addEventListener('click', () => mesa.centralizar());
-$('#btn-fundo').addEventListener('click', () => $('#arquivo-fundo').click());
-$('#arquivo-fundo').addEventListener('change', async (e) => {
-  const arq = e.target.files[0];
-  e.target.value = '';
-  if (!arq) return;
-  // Reduz a imagem para caber no armazenamento do navegador.
-  const img = await new Promise((ok, erro) => { const i = new Image(); i.onload = () => ok(i); i.onerror = erro; i.src = URL.createObjectURL(arq); });
-  const maior = 2400, esc_ = Math.min(1, maior / Math.max(img.width, img.height));
-  const c = document.createElement('canvas');
-  c.width = Math.round(img.width * esc_); c.height = Math.round(img.height * esc_);
-  c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-  estado.mesa.fundo = c.toDataURL('image/jpeg', 0.82);
-  estado.mesa.fundoLargura = c.width;
-  estado.mesa.fundoAltura = c.height;
-  mesa.carregarFundo();
-  mudou('mesa');
-});
-
-document.addEventListener('keydown', (e) => {
-  if (e.target.closest('input, textarea, select')) return;
-  const atalhos = { v: 'mover', r: 'regua', t: 'token' };
-  if (atalhos[e.key.toLowerCase()]) usarFerramenta(atalhos[e.key.toLowerCase()]);
-  if ((e.key === 'Delete' || e.key === 'Backspace') && mesa.selecionado) mesa.removerToken(mesa.selecionado);
-  if (e.key === 'Escape') { fecharFicha(); mesa.selecionar(null); }
 });
 
 // ---------- Geral ----------
@@ -477,19 +386,20 @@ $('#nome-jogador').addEventListener('change', (e) => { estado.jogador = e.target
 ouvir((ev) => {
   if (ev.tipo === 'erro-salvar') { avisar('O navegador ficou sem espaço. Tente uma imagem de fundo menor.'); return; }
   if (ev.tipo === 'chat') renderChat();
-  if (ev.tipo === 'pacote') { renderPacotes(); renderCompendio(); renderFicha(); mesa.desenhar(); }
-  if (ev.tipo === 'personagens') { renderPersonagens(); renderFalarComo(); renderFicha(); mesa.desenhar(); renderPainelToken(estado.mesa.tokens.find(t => t.id === mesa.selecionado)); }
+  if (ev.tipo === 'pacote') { renderPacotes(); renderCompendio(); renderFicha(); }
+  if (ev.tipo === 'personagens') { renderPersonagens(); renderFalarComo(); renderFicha(); }
   if (ev.tipo === 'jogador') renderFalarComo();
-  if (ev.tipo === 'mesa') mesa.desenhar();
+  mapa.aoMudar(ev.tipo);
 });
 
 await carregarPacotes();
+const mapa = iniciarMapa({ pacoteAtivo, pacoteDe, postar, rolarNoChat, abrirFicha, avisar, nomeJogador });
+const mesa = mapa.mesa;
 renderPacotes();
 renderChat();
 renderPersonagens();
 renderFalarComo();
 renderCompendio();
-usarFerramenta('mover');
 if (!estado.chat.length) postar({ tipo: 'sistema', texto: 'Bem-vindo ao Lumen. Digite /ajuda para ver como rolar dados.' });
 
 // App instalável: registra o service worker quando o site é servido por http(s).
