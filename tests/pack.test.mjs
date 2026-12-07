@@ -49,7 +49,7 @@ test('acusa erros comuns', () => {
   assert.match(t, /não pode rolar dados/);
 });
 
-for (const arq of ['dnd5e-srd', 'fate-core', 'cairn', 'ironsworn', 'forged-dark']) {
+for (const arq of ['dnd5e-srd', 'fate-core', 'cairn', 'ironsworn', 'forged-dark', 'orc-3acoes', 'd100-orc']) {
   test(`pacote ${arq} é válido e calcula a ficha`, () => {
     const p = JSON.parse(readFileSync(new URL(`../packs/${arq}.json`, import.meta.url)));
     assert.deepEqual(validarPacote(p).erros, []);
