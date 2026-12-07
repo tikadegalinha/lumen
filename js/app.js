@@ -343,7 +343,7 @@ function renderCompendio() {
           ${secao === 'monstros' ? `<button data-comp-token="${esc(i.nome)}">Colocar na mesa</button>` : ''}
         </div></details>`).join('')}</div>`;
   }).join('');
-  $('#lista-compendio').innerHTML = html || '<p class="ajuda">Nada no compêndio deste pacote.</p>';
+  $('#lista-compendio').innerHTML = html || '<p class="ajuda">Nada no manual deste pacote.</p>';
 }
 $('#busca-compendio').addEventListener('input', renderCompendio);
 $('#lista-compendio').addEventListener('click', (e) => {
