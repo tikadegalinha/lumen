@@ -32,7 +32,7 @@ export function rngPadrao(lados) {
 
 // ---------- Tokenizador ----------
 
-const RE_DADO = /^(\d*)d(%|F|\d+|\[[^\]]*\])/;
+const RE_DADO = /^(\d*|\{[^}]+\})d(%|F|\d+|\[[^\]]*\])/;
 const RE_NUM = /^\d+(\.\d+)?/;
 const RE_ID = /^[A-Za-zÀ-ÿ_][A-Za-zÀ-ÿ0-9_]*/;
 const RE_COMP = /^(>=|<=|=|>|<)?(-?\d+)/;
@@ -53,7 +53,8 @@ function tokenizar(texto) {
     const resto = s.slice(i);
     let m;
     if ((m = resto.match(RE_DADO))) {
-      const tok = { t: 'dado', qtd: m[1] === '' ? 1 : Number(m[1]), texto: m[0] };
+      const tok = { t: 'dado', qtd: m[1] === '' ? 1 : m[1].startsWith('{') ? 0 : Number(m[1]), texto: m[0] };
+      if (m[1].startsWith('{')) tok.qtdVar = m[1].slice(1, -1).trim();
       const lados = m[2];
       if (lados === '%') tok.faces = intervalo(1, 100);
       else if (lados === 'F') tok.faces = [-1, 0, 1];
@@ -180,6 +181,7 @@ export function variaveis(texto) {
   (function andar(n) {
     if (!n) return;
     if (n.k === 'var') out.add(n.nome);
+    if (n.k === 'dado' && n.d.qtdVar) out.add(n.d.qtdVar);
     if (n.a) andar(n.a);
     if (n.b) andar(n.b);
     if (n.args) n.args.forEach(andar);
@@ -199,7 +201,11 @@ function testa(cond, v) {
   }
 }
 
-function rolarDado(d, rng) {
+function rolarDado(d, rng, vars = {}) {
+  if (d.qtdVar !== undefined) {
+    if (!(d.qtdVar in vars)) throw new ErroDeRolagem(`Valor desconhecido: ${d.qtdVar}`);
+    d = { ...d, qtd: Math.max(0, Math.floor(Number(vars[d.qtdVar]) || 0)) };
+  }
   if (d.qtd > MAX_DADOS) throw new ErroDeRolagem(`Dados demais (máximo ${MAX_DADOS})`);
   const rolaUm = () => d.faces[rng(d.faces.length) - 1];
   if (d.explode && d.faces.every(f => testa(d.explode, f)))
@@ -237,6 +243,7 @@ function rolarDado(d, rng) {
       else if (d.falha && testa(d.falha, x.v)) { x.falha = true; total--; }
     }
   } else total = mantidos.reduce((s, x) => s + x.v, 0);
+  if (!dados.length) total = 0;
   return { notacao: d.texto, dados, total, sucessos: !!d.sucesso, fate: d.faces.length === 3 && d.faces[0] === -1 };
 }
 
@@ -257,7 +264,7 @@ export function avaliar(arvoreOuTexto, vars = {}, rng = rngPadrao) {
         const v = Number(vars[n.nome]);
         return Number.isFinite(v) ? v : 0;
       }
-      case 'dado': { const r = rolarDado(n.d, rng); rolagens.push(r); return r.total; }
+      case 'dado': { const r = rolarDado(n.d, rng, vars); rolagens.push(r); return r.total; }
       case 'neg': return -ev(n.a);
       case 'nao': return ev(n.a) ? 0 : 1;
       case 'fn': {

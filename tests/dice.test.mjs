@@ -91,3 +91,9 @@ test('RNG real fica dentro do intervalo', () => {
     assert.ok(t >= 1 && t <= 6);
   }
 });
+
+test('quantidade de dados vinda da ficha: {caçar}d6kh1', () => {
+  assert.equal(rolar('{acao}d6kh1', { acao: 3 }, seq(2, 6, 4)).total, 6);
+  assert.equal(rolar('{acao}d6', { acao: 0 }, seq(5)).total, 0);
+  assert.deepEqual(variaveis('{acao}d6kh1 + bonus').sort(), ['acao', 'bonus']);
+});

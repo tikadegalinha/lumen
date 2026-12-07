@@ -1,0 +1,373 @@
+{
+  "formato": 1,
+  "id": "forged-dark",
+  "nome": "Forged in the Dark",
+  "versao": "1.0.0",
+  "autor": "John Harper / One Seven Design, adaptado pelo Lumen",
+  "licenca": "CC BY 3.0. Este trabalho é baseado em Blades in the Dark (www.bladesinthedark.com), produto da One Seven Design, desenvolvido e escrito por John Harper, licenciado sob a Creative Commons Attribution 3.0 Unported.",
+  "descricao": "Role tantos d6 quanto o valor da ação e fique com o maior: 6 é sucesso total, 4 ou 5 é sucesso com custo, 1 a 3 é falha. Dois 6 são crítico.",
+  "dados": {
+    "padrao": "{acao}d6kh1"
+  },
+  "grade": {
+    "tipo": "quadrada",
+    "tamanho": 1,
+    "unidade": "casa",
+    "diagonal": "1"
+  },
+  "ficha": {
+    "atributos": [
+      {
+        "id": "cacar",
+        "nome": "Caçar",
+        "tipo": "numero",
+        "padrao": 0,
+        "min": 0,
+        "max": 4,
+        "grupo": "Ações"
+      },
+      {
+        "id": "estudar",
+        "nome": "Estudar",
+        "tipo": "numero",
+        "padrao": 0,
+        "min": 0,
+        "max": 4,
+        "grupo": "Ações"
+      },
+      {
+        "id": "sondar",
+        "nome": "Sondar",
+        "tipo": "numero",
+        "padrao": 0,
+        "min": 0,
+        "max": 4,
+        "grupo": "Ações"
+      },
+      {
+        "id": "ajustar",
+        "nome": "Ajustar",
+        "tipo": "numero",
+        "padrao": 0,
+        "min": 0,
+        "max": 4,
+        "grupo": "Ações"
+      },
+      {
+        "id": "finesse",
+        "nome": "Finesse",
+        "tipo": "numero",
+        "padrao": 0,
+        "min": 0,
+        "max": 4,
+        "grupo": "Ações"
+      },
+      {
+        "id": "rondar",
+        "nome": "Rondar",
+        "tipo": "numero",
+        "padrao": 0,
+        "min": 0,
+        "max": 4,
+        "grupo": "Ações"
+      },
+      {
+        "id": "escaramuca",
+        "nome": "Escaramuça",
+        "tipo": "numero",
+        "padrao": 0,
+        "min": 0,
+        "max": 4,
+        "grupo": "Ações"
+      },
+      {
+        "id": "destruir",
+        "nome": "Destruir",
+        "tipo": "numero",
+        "padrao": 0,
+        "min": 0,
+        "max": 4,
+        "grupo": "Ações"
+      },
+      {
+        "id": "sintonizar",
+        "nome": "Sintonizar",
+        "tipo": "numero",
+        "padrao": 0,
+        "min": 0,
+        "max": 4,
+        "grupo": "Ações"
+      },
+      {
+        "id": "comandar",
+        "nome": "Comandar",
+        "tipo": "numero",
+        "padrao": 0,
+        "min": 0,
+        "max": 4,
+        "grupo": "Ações"
+      },
+      {
+        "id": "conviver",
+        "nome": "Conviver",
+        "tipo": "numero",
+        "padrao": 0,
+        "min": 0,
+        "max": 4,
+        "grupo": "Ações"
+      },
+      {
+        "id": "persuadir",
+        "nome": "Persuadir",
+        "tipo": "numero",
+        "padrao": 0,
+        "min": 0,
+        "max": 4,
+        "grupo": "Ações"
+      },
+      {
+        "id": "cartilha",
+        "nome": "Cartilha",
+        "tipo": "lista",
+        "opcoes": [
+          "Ladino",
+          "Assassino",
+          "Batedor",
+          "Espião",
+          "Tecelão de sussurros",
+          "Mão leve",
+          "Bruto"
+        ],
+        "grupo": "Personagem"
+      },
+      {
+        "id": "vicio",
+        "nome": "Vício",
+        "tipo": "texto",
+        "grupo": "Personagem"
+      },
+      {
+        "id": "armadura_usada",
+        "nome": "Usando armadura",
+        "tipo": "caixa",
+        "grupo": "Combate"
+      }
+    ],
+    "campos": [
+      {
+        "id": "perspicacia",
+        "nome": "Perspicácia",
+        "formula": "min(1,cacar)+min(1,estudar)+min(1,sondar)+min(1,ajustar)",
+        "grupo": "Atributos"
+      },
+      {
+        "id": "prontidao",
+        "nome": "Prontidão",
+        "formula": "min(1,finesse)+min(1,rondar)+min(1,escaramuca)+min(1,destruir)",
+        "grupo": "Atributos"
+      },
+      {
+        "id": "determinacao",
+        "nome": "Determinação",
+        "formula": "min(1,sintonizar)+min(1,comandar)+min(1,conviver)+min(1,persuadir)",
+        "grupo": "Atributos"
+      },
+      {
+        "id": "estresse",
+        "nome": "Estresse",
+        "tipo": "recurso",
+        "max": "9",
+        "grupo": "Recursos"
+      },
+      {
+        "id": "trauma",
+        "nome": "Trauma",
+        "tipo": "recurso",
+        "max": "4",
+        "grupo": "Recursos"
+      },
+      {
+        "id": "armadura_marcas",
+        "nome": "Armadura",
+        "tipo": "recurso",
+        "max": "if(armadura_usada, 1, 0)",
+        "grupo": "Recursos"
+      },
+      {
+        "id": "saude",
+        "nome": "Ferimentos que aguenta",
+        "tipo": "recurso",
+        "max": "4",
+        "grupo": "Recursos"
+      },
+      {
+        "id": "defesa_zero",
+        "nome": "Defesa",
+        "formula": "0",
+        "grupo": "Combate"
+      }
+    ],
+    "rolagens": [
+      {
+        "nome": "Caçar",
+        "formula": "{cacar}d6kh1"
+      },
+      {
+        "nome": "Estudar",
+        "formula": "{estudar}d6kh1"
+      },
+      {
+        "nome": "Sondar",
+        "formula": "{sondar}d6kh1"
+      },
+      {
+        "nome": "Ajustar",
+        "formula": "{ajustar}d6kh1"
+      },
+      {
+        "nome": "Finesse",
+        "formula": "{finesse}d6kh1"
+      },
+      {
+        "nome": "Rondar",
+        "formula": "{rondar}d6kh1"
+      },
+      {
+        "nome": "Escaramuça",
+        "formula": "{escaramuca}d6kh1"
+      },
+      {
+        "nome": "Destruir",
+        "formula": "{destruir}d6kh1"
+      },
+      {
+        "nome": "Sintonizar",
+        "formula": "{sintonizar}d6kh1"
+      },
+      {
+        "nome": "Comandar",
+        "formula": "{comandar}d6kh1"
+      },
+      {
+        "nome": "Conviver",
+        "formula": "{conviver}d6kh1"
+      },
+      {
+        "nome": "Persuadir",
+        "formula": "{persuadir}d6kh1"
+      },
+      {
+        "nome": "Resistir (Perspicácia)",
+        "formula": "{perspicacia}d6kh1"
+      },
+      {
+        "nome": "Resistir (Prontidão)",
+        "formula": "{prontidao}d6kh1"
+      },
+      {
+        "nome": "Resistir (Determinação)",
+        "formula": "{determinacao}d6kh1"
+      },
+      {
+        "nome": "Sem pontos (2d6, menor)",
+        "formula": "2d6kl1"
+      },
+      {
+        "nome": "Fortuna (1d6)",
+        "formula": "1d6"
+      }
+    ],
+    "ataques": [
+      {
+        "nome": "Escaramuça",
+        "ataque": "{escaramuca}d6kh1",
+        "dano": "1",
+        "alcance": 1
+      },
+      {
+        "nome": "Caçar (à distância)",
+        "ataque": "{cacar}d6kh1",
+        "dano": "1",
+        "alcance": 10
+      }
+    ]
+  },
+  "condicoes": [
+    {
+      "id": "controlada",
+      "nome": "Posição controlada",
+      "efeito": "Falha leve; consequências pequenas.",
+      "cor": "#5cc28a"
+    },
+    {
+      "id": "arriscada",
+      "nome": "Posição arriscada",
+      "efeito": "O padrão: consequências moderadas.",
+      "cor": "#e2b05c"
+    },
+    {
+      "id": "desesperada",
+      "nome": "Posição desesperada",
+      "efeito": "Consequências graves; marca XP.",
+      "cor": "#e26d5c"
+    },
+    {
+      "id": "ferimento1",
+      "nome": "Ferimento leve",
+      "efeito": "Efeito reduzido em ações afetadas.",
+      "cor": "#d6b84a"
+    },
+    {
+      "id": "ferimento2",
+      "nome": "Ferimento grave",
+      "efeito": "-1d em ações afetadas.",
+      "cor": "#c0392b"
+    },
+    {
+      "id": "ferimento3",
+      "nome": "Ferimento grave (incapacitado)",
+      "efeito": "Precisa de ajuda para agir.",
+      "cor": "#2c3e50"
+    }
+  ],
+  "combate": {
+    "iniciativa": "0",
+    "ordem": "maior_primeiro",
+    "vida": "saude",
+    "defesa": "defesa_zero",
+    "armadura": "defesa_zero",
+    "acerto": "ataque >= 4",
+    "dano": "dano",
+    "cobertura": {
+      "meia": 0,
+      "tres_quartos": 0,
+      "total": "impede"
+    },
+    "municao": false,
+    "nota": "Não há iniciativa: o grupo age na ordem que a cena pedir."
+  },
+  "compendio": {
+    "itens": [],
+    "magias": [],
+    "monstros": [
+      {
+        "id": "capanga",
+        "nome": "Capangas",
+        "vida": 2,
+        "defesa": 0,
+        "ataque": "2d6kh1",
+        "dano": "1",
+        "texto": "Escala 1 (pequena gangue)."
+      },
+      {
+        "id": "guarda",
+        "nome": "Guarda da cidade",
+        "vida": 3,
+        "defesa": 0,
+        "ataque": "2d6kh1",
+        "dano": "2",
+        "texto": "Armadura leve, apito para chamar reforços."
+      }
+    ]
+  }
+}

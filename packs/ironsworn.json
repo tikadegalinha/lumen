@@ -1,0 +1,253 @@
+{
+  "formato": 1,
+  "id": "ironsworn",
+  "nome": "Ironsworn",
+  "versao": "1.0.0",
+  "autor": "Shawn Tomkin, adaptado pelo Lumen",
+  "licenca": "CC BY 4.0. Este trabalho é baseado em Ironsworn (www.ironswornrpg.com), criado por Shawn Tomkin, licenciado sob a Creative Commons Attribution 4.0 International.",
+  "descricao": "Rolagem de ação: 1d6 + atributo contra os dois dados de desafio (2d10). Vence os dois: sucesso forte. Vence um: sucesso fraco. Nenhum: falha.",
+  "dados": {
+    "padrao": "1d6+{atributo}"
+  },
+  "grade": {
+    "tipo": "quadrada",
+    "tamanho": 1,
+    "unidade": "passo",
+    "diagonal": "1"
+  },
+  "ficha": {
+    "atributos": [
+      {
+        "id": "agilidade",
+        "nome": "Agilidade (Edge)",
+        "tipo": "numero",
+        "padrao": 1,
+        "min": 1,
+        "max": 3,
+        "grupo": "Atributos"
+      },
+      {
+        "id": "coracao",
+        "nome": "Coração (Heart)",
+        "tipo": "numero",
+        "padrao": 1,
+        "min": 1,
+        "max": 3,
+        "grupo": "Atributos"
+      },
+      {
+        "id": "ferro",
+        "nome": "Ferro (Iron)",
+        "tipo": "numero",
+        "padrao": 1,
+        "min": 1,
+        "max": 3,
+        "grupo": "Atributos"
+      },
+      {
+        "id": "sombra",
+        "nome": "Sombra (Shadow)",
+        "tipo": "numero",
+        "padrao": 1,
+        "min": 1,
+        "max": 3,
+        "grupo": "Atributos"
+      },
+      {
+        "id": "astucia",
+        "nome": "Astúcia (Wits)",
+        "tipo": "numero",
+        "padrao": 1,
+        "min": 1,
+        "max": 3,
+        "grupo": "Atributos"
+      },
+      {
+        "id": "juramento",
+        "nome": "Juramento de ferro",
+        "tipo": "texto",
+        "grupo": "Juramentos"
+      },
+      {
+        "id": "vinculos",
+        "nome": "Vínculos",
+        "tipo": "numero",
+        "padrao": 0,
+        "min": 0,
+        "max": 40,
+        "grupo": "Juramentos"
+      },
+      {
+        "id": "xp",
+        "nome": "Experiência",
+        "tipo": "numero",
+        "padrao": 0,
+        "grupo": "Juramentos"
+      }
+    ],
+    "campos": [
+      {
+        "id": "saude",
+        "nome": "Saúde",
+        "tipo": "recurso",
+        "max": "5",
+        "grupo": "Recursos"
+      },
+      {
+        "id": "espirito",
+        "nome": "Espírito",
+        "tipo": "recurso",
+        "max": "5",
+        "grupo": "Recursos"
+      },
+      {
+        "id": "suprimentos",
+        "nome": "Suprimentos",
+        "tipo": "recurso",
+        "max": "5",
+        "grupo": "Recursos"
+      },
+      {
+        "id": "momento",
+        "nome": "Momento",
+        "tipo": "recurso",
+        "max": "10",
+        "grupo": "Recursos"
+      },
+      {
+        "id": "defesa_zero",
+        "nome": "Defesa",
+        "formula": "0",
+        "grupo": "Combate"
+      }
+    ],
+    "rolagens": [
+      {
+        "nome": "Ação: Agilidade",
+        "formula": "1d6 + agilidade"
+      },
+      {
+        "nome": "Ação: Coração",
+        "formula": "1d6 + coracao"
+      },
+      {
+        "nome": "Ação: Ferro",
+        "formula": "1d6 + ferro"
+      },
+      {
+        "nome": "Ação: Sombra",
+        "formula": "1d6 + sombra"
+      },
+      {
+        "nome": "Ação: Astúcia",
+        "formula": "1d6 + astucia"
+      },
+      {
+        "nome": "Dados de desafio",
+        "formula": "2d10"
+      },
+      {
+        "nome": "Oráculo (1d100)",
+        "formula": "d%"
+      },
+      {
+        "nome": "Sim ou não (1d100)",
+        "formula": "d%"
+      }
+    ],
+    "ataques": [
+      {
+        "nome": "Golpear (Ferro)",
+        "ataque": "1d6 + ferro",
+        "dano": "2"
+      },
+      {
+        "nome": "Golpear (Agilidade)",
+        "ataque": "1d6 + agilidade",
+        "dano": "2",
+        "alcance": 20
+      }
+    ]
+  },
+  "condicoes": [
+    {
+      "id": "ferido",
+      "nome": "Ferido",
+      "efeito": "Saúde não passa de 4 até se recuperar.",
+      "cor": "#c0392b"
+    },
+    {
+      "id": "abalado",
+      "nome": "Abalado",
+      "efeito": "Espírito não passa de 4.",
+      "cor": "#8e44ad"
+    },
+    {
+      "id": "sem_suprimentos",
+      "nome": "Sem suprimentos",
+      "efeito": "Suprimentos em 0.",
+      "cor": "#a0785a"
+    },
+    {
+      "id": "envenenado",
+      "nome": "Envenenado",
+      "efeito": "Momento máximo cai.",
+      "cor": "#27ae60"
+    },
+    {
+      "id": "amaldicoado",
+      "nome": "Amaldiçoado",
+      "efeito": "Por um juramento quebrado.",
+      "cor": "#2c3e50"
+    }
+  ],
+  "combate": {
+    "iniciativa": "1d6 + agilidade",
+    "ordem": "maior_primeiro",
+    "vida": "saude",
+    "defesa": "defesa_zero",
+    "armadura": "defesa_zero",
+    "acerto": "1",
+    "dano": "dano",
+    "cobertura": {
+      "meia": 0,
+      "tres_quartos": 0,
+      "total": "impede"
+    },
+    "municao": false,
+    "nota": "Compare a ação com os dados de desafio (2d10) e marque progresso no inimigo."
+  },
+  "compendio": {
+    "itens": [],
+    "magias": [],
+    "monstros": [
+      {
+        "id": "bandido",
+        "nome": "Bandido (perigoso)",
+        "vida": 8,
+        "defesa": 0,
+        "ataque": "0",
+        "dano": "2",
+        "texto": "Nível perigoso: marque 2 de progresso por dano."
+      },
+      {
+        "id": "lobo",
+        "nome": "Lobo (perigoso)",
+        "vida": 8,
+        "defesa": 0,
+        "ataque": "0",
+        "dano": "2",
+        "texto": "Caça em matilha."
+      },
+      {
+        "id": "troll",
+        "nome": "Troll (formidável)",
+        "vida": 10,
+        "defesa": 0,
+        "ataque": "0",
+        "dano": "3",
+        "texto": "Nível formidável: 1 de progresso por dano."
+      }
+    ]
+  }
+}
