@@ -1,0 +1,926 @@
+{
+  "formato": 1,
+  "id": "dnd5e-srd",
+  "nome": "D&D 5e (SRD 5.2)",
+  "versao": "1.0.0",
+  "autor": "Wizards of the Coast (SRD 5.2), adaptado pelo Lumen",
+  "licenca": "CC BY 4.0. Este trabalho inclui material do System Reference Document 5.2 (\"SRD 5.2\") da Wizards of the Coast LLC, disponível em https://www.dndbeyond.com/srd. O SRD 5.2 é licenciado sob a Creative Commons Attribution 4.0 International License.",
+  "descricao": "Regras básicas do SRD 5.2: d20 + modificador + proficiência contra CA ou CD.",
+  "dados": {
+    "padrao": "1d20+{mod}",
+    "critico": "natural == 20",
+    "falha_critica": "natural == 1"
+  },
+  "grade": {
+    "tipo": "quadrada",
+    "tamanho": 1.5,
+    "unidade": "m",
+    "diagonal": "1"
+  },
+  "ficha": {
+    "atributos": [
+      {
+        "id": "nivel",
+        "nome": "Nível",
+        "tipo": "numero",
+        "padrao": 1,
+        "min": 1,
+        "max": 20,
+        "grupo": "Personagem"
+      },
+      {
+        "id": "classe",
+        "nome": "Classe",
+        "tipo": "lista",
+        "opcoes": [
+          "Bárbaro",
+          "Bardo",
+          "Bruxo",
+          "Clérigo",
+          "Druida",
+          "Feiticeiro",
+          "Guardião",
+          "Guerreiro",
+          "Ladino",
+          "Mago",
+          "Monge",
+          "Paladino"
+        ],
+        "grupo": "Personagem"
+      },
+      {
+        "id": "especie",
+        "nome": "Espécie",
+        "tipo": "lista",
+        "opcoes": [
+          "Humano",
+          "Anão",
+          "Elfo",
+          "Halfling",
+          "Draconato",
+          "Gnomo",
+          "Golias",
+          "Orc",
+          "Tiferino"
+        ],
+        "grupo": "Personagem"
+      },
+      {
+        "id": "antecedente",
+        "nome": "Antecedente",
+        "tipo": "texto",
+        "grupo": "Personagem"
+      },
+      {
+        "id": "forca",
+        "nome": "Força",
+        "tipo": "numero",
+        "padrao": 10,
+        "min": 1,
+        "max": 30,
+        "grupo": "Atributos"
+      },
+      {
+        "id": "destreza",
+        "nome": "Destreza",
+        "tipo": "numero",
+        "padrao": 10,
+        "min": 1,
+        "max": 30,
+        "grupo": "Atributos"
+      },
+      {
+        "id": "constituicao",
+        "nome": "Constituição",
+        "tipo": "numero",
+        "padrao": 10,
+        "min": 1,
+        "max": 30,
+        "grupo": "Atributos"
+      },
+      {
+        "id": "inteligencia",
+        "nome": "Inteligência",
+        "tipo": "numero",
+        "padrao": 10,
+        "min": 1,
+        "max": 30,
+        "grupo": "Atributos"
+      },
+      {
+        "id": "sabedoria",
+        "nome": "Sabedoria",
+        "tipo": "numero",
+        "padrao": 10,
+        "min": 1,
+        "max": 30,
+        "grupo": "Atributos"
+      },
+      {
+        "id": "carisma",
+        "nome": "Carisma",
+        "tipo": "numero",
+        "padrao": 10,
+        "min": 1,
+        "max": 30,
+        "grupo": "Atributos"
+      },
+      {
+        "id": "vida_maxima",
+        "nome": "Pontos de Vida máximos",
+        "tipo": "numero",
+        "padrao": 10,
+        "grupo": "Combate"
+      },
+      {
+        "id": "ca_base",
+        "nome": "CA da armadura (sem Destreza)",
+        "tipo": "numero",
+        "padrao": 10,
+        "grupo": "Combate"
+      },
+      {
+        "id": "des_max",
+        "nome": "Destreza máxima na CA (99 = sem limite)",
+        "tipo": "numero",
+        "padrao": 99,
+        "grupo": "Combate"
+      },
+      {
+        "id": "escudo",
+        "nome": "Usa escudo (+2)",
+        "tipo": "caixa",
+        "grupo": "Combate"
+      },
+      {
+        "id": "deslocamento",
+        "nome": "Deslocamento (m)",
+        "tipo": "numero",
+        "padrao": 9,
+        "grupo": "Combate"
+      },
+      {
+        "id": "prof_res_forca",
+        "nome": "Salvaguarda de Força",
+        "tipo": "caixa",
+        "grupo": "Salvaguardas proficientes"
+      },
+      {
+        "id": "prof_res_destreza",
+        "nome": "Salvaguarda de Destreza",
+        "tipo": "caixa",
+        "grupo": "Salvaguardas proficientes"
+      },
+      {
+        "id": "prof_res_constituicao",
+        "nome": "Salvaguarda de Constituição",
+        "tipo": "caixa",
+        "grupo": "Salvaguardas proficientes"
+      },
+      {
+        "id": "prof_res_inteligencia",
+        "nome": "Salvaguarda de Inteligência",
+        "tipo": "caixa",
+        "grupo": "Salvaguardas proficientes"
+      },
+      {
+        "id": "prof_res_sabedoria",
+        "nome": "Salvaguarda de Sabedoria",
+        "tipo": "caixa",
+        "grupo": "Salvaguardas proficientes"
+      },
+      {
+        "id": "prof_res_carisma",
+        "nome": "Salvaguarda de Carisma",
+        "tipo": "caixa",
+        "grupo": "Salvaguardas proficientes"
+      },
+      {
+        "id": "prof_acrobacia",
+        "nome": "Acrobacia",
+        "tipo": "caixa",
+        "grupo": "Perícias proficientes"
+      },
+      {
+        "id": "prof_adestrar",
+        "nome": "Adestrar Animais",
+        "tipo": "caixa",
+        "grupo": "Perícias proficientes"
+      },
+      {
+        "id": "prof_arcanismo",
+        "nome": "Arcanismo",
+        "tipo": "caixa",
+        "grupo": "Perícias proficientes"
+      },
+      {
+        "id": "prof_atletismo",
+        "nome": "Atletismo",
+        "tipo": "caixa",
+        "grupo": "Perícias proficientes"
+      },
+      {
+        "id": "prof_atuacao",
+        "nome": "Atuação",
+        "tipo": "caixa",
+        "grupo": "Perícias proficientes"
+      },
+      {
+        "id": "prof_enganacao",
+        "nome": "Enganação",
+        "tipo": "caixa",
+        "grupo": "Perícias proficientes"
+      },
+      {
+        "id": "prof_furtividade",
+        "nome": "Furtividade",
+        "tipo": "caixa",
+        "grupo": "Perícias proficientes"
+      },
+      {
+        "id": "prof_historia",
+        "nome": "História",
+        "tipo": "caixa",
+        "grupo": "Perícias proficientes"
+      },
+      {
+        "id": "prof_intimidacao",
+        "nome": "Intimidação",
+        "tipo": "caixa",
+        "grupo": "Perícias proficientes"
+      },
+      {
+        "id": "prof_intuicao",
+        "nome": "Intuição",
+        "tipo": "caixa",
+        "grupo": "Perícias proficientes"
+      },
+      {
+        "id": "prof_investigacao",
+        "nome": "Investigação",
+        "tipo": "caixa",
+        "grupo": "Perícias proficientes"
+      },
+      {
+        "id": "prof_medicina",
+        "nome": "Medicina",
+        "tipo": "caixa",
+        "grupo": "Perícias proficientes"
+      },
+      {
+        "id": "prof_natureza",
+        "nome": "Natureza",
+        "tipo": "caixa",
+        "grupo": "Perícias proficientes"
+      },
+      {
+        "id": "prof_percepcao",
+        "nome": "Percepção",
+        "tipo": "caixa",
+        "grupo": "Perícias proficientes"
+      },
+      {
+        "id": "prof_persuasao",
+        "nome": "Persuasão",
+        "tipo": "caixa",
+        "grupo": "Perícias proficientes"
+      },
+      {
+        "id": "prof_prestidigitacao",
+        "nome": "Prestidigitação",
+        "tipo": "caixa",
+        "grupo": "Perícias proficientes"
+      },
+      {
+        "id": "prof_religiao",
+        "nome": "Religião",
+        "tipo": "caixa",
+        "grupo": "Perícias proficientes"
+      },
+      {
+        "id": "prof_sobrevivencia",
+        "nome": "Sobrevivência",
+        "tipo": "caixa",
+        "grupo": "Perícias proficientes"
+      }
+    ],
+    "campos": [
+      {
+        "id": "mod_forca",
+        "nome": "Mod. Força",
+        "formula": "floor((forca-10)/2)",
+        "grupo": "Modificadores"
+      },
+      {
+        "id": "mod_destreza",
+        "nome": "Mod. Destreza",
+        "formula": "floor((destreza-10)/2)",
+        "grupo": "Modificadores"
+      },
+      {
+        "id": "mod_constituicao",
+        "nome": "Mod. Constituição",
+        "formula": "floor((constituicao-10)/2)",
+        "grupo": "Modificadores"
+      },
+      {
+        "id": "mod_inteligencia",
+        "nome": "Mod. Inteligência",
+        "formula": "floor((inteligencia-10)/2)",
+        "grupo": "Modificadores"
+      },
+      {
+        "id": "mod_sabedoria",
+        "nome": "Mod. Sabedoria",
+        "formula": "floor((sabedoria-10)/2)",
+        "grupo": "Modificadores"
+      },
+      {
+        "id": "mod_carisma",
+        "nome": "Mod. Carisma",
+        "formula": "floor((carisma-10)/2)",
+        "grupo": "Modificadores"
+      },
+      {
+        "id": "proficiencia",
+        "nome": "Bônus de proficiência",
+        "formula": "2 + floor((nivel-1)/4)",
+        "grupo": "Combate"
+      },
+      {
+        "id": "ca",
+        "nome": "Classe de Armadura",
+        "formula": "ca_base + min(mod_destreza, des_max) + if(escudo, 2, 0)",
+        "grupo": "Combate"
+      },
+      {
+        "id": "iniciativa",
+        "nome": "Iniciativa",
+        "formula": "mod_destreza",
+        "grupo": "Combate"
+      },
+      {
+        "id": "percepcao_passiva",
+        "nome": "Percepção passiva",
+        "formula": "10 + mod_sabedoria + if(prof_percepcao, proficiencia, 0)",
+        "grupo": "Combate"
+      },
+      {
+        "id": "armadura_reducao",
+        "nome": "Redução de dano",
+        "formula": "0",
+        "grupo": "Combate"
+      },
+      {
+        "id": "vida",
+        "nome": "Pontos de Vida",
+        "tipo": "recurso",
+        "max": "vida_maxima",
+        "grupo": "Recursos"
+      },
+      {
+        "id": "vida_temp",
+        "nome": "Vida temporária",
+        "tipo": "recurso",
+        "max": "vida_maxima",
+        "grupo": "Recursos"
+      },
+      {
+        "id": "dados_vida",
+        "nome": "Dados de Vida",
+        "tipo": "recurso",
+        "max": "nivel",
+        "grupo": "Recursos"
+      },
+      {
+        "id": "inspiracao",
+        "nome": "Inspiração heroica",
+        "tipo": "recurso",
+        "max": "1",
+        "grupo": "Recursos"
+      }
+    ],
+    "rolagens": [
+      {
+        "nome": "Iniciativa",
+        "formula": "1d20 + iniciativa"
+      },
+      {
+        "nome": "Teste de Força",
+        "formula": "1d20 + mod_forca"
+      },
+      {
+        "nome": "Teste de Destreza",
+        "formula": "1d20 + mod_destreza"
+      },
+      {
+        "nome": "Teste de Constituição",
+        "formula": "1d20 + mod_constituicao"
+      },
+      {
+        "nome": "Teste de Inteligência",
+        "formula": "1d20 + mod_inteligencia"
+      },
+      {
+        "nome": "Teste de Sabedoria",
+        "formula": "1d20 + mod_sabedoria"
+      },
+      {
+        "nome": "Teste de Carisma",
+        "formula": "1d20 + mod_carisma"
+      },
+      {
+        "nome": "Salvaguarda de Força",
+        "formula": "1d20 + mod_forca + if(prof_res_forca, proficiencia, 0)"
+      },
+      {
+        "nome": "Salvaguarda de Destreza",
+        "formula": "1d20 + mod_destreza + if(prof_res_destreza, proficiencia, 0)"
+      },
+      {
+        "nome": "Salvaguarda de Constituição",
+        "formula": "1d20 + mod_constituicao + if(prof_res_constituicao, proficiencia, 0)"
+      },
+      {
+        "nome": "Salvaguarda de Inteligência",
+        "formula": "1d20 + mod_inteligencia + if(prof_res_inteligencia, proficiencia, 0)"
+      },
+      {
+        "nome": "Salvaguarda de Sabedoria",
+        "formula": "1d20 + mod_sabedoria + if(prof_res_sabedoria, proficiencia, 0)"
+      },
+      {
+        "nome": "Salvaguarda de Carisma",
+        "formula": "1d20 + mod_carisma + if(prof_res_carisma, proficiencia, 0)"
+      },
+      {
+        "nome": "Acrobacia",
+        "formula": "1d20 + mod_destreza + if(prof_acrobacia, proficiencia, 0)"
+      },
+      {
+        "nome": "Adestrar Animais",
+        "formula": "1d20 + mod_sabedoria + if(prof_adestrar, proficiencia, 0)"
+      },
+      {
+        "nome": "Arcanismo",
+        "formula": "1d20 + mod_inteligencia + if(prof_arcanismo, proficiencia, 0)"
+      },
+      {
+        "nome": "Atletismo",
+        "formula": "1d20 + mod_forca + if(prof_atletismo, proficiencia, 0)"
+      },
+      {
+        "nome": "Atuação",
+        "formula": "1d20 + mod_carisma + if(prof_atuacao, proficiencia, 0)"
+      },
+      {
+        "nome": "Enganação",
+        "formula": "1d20 + mod_carisma + if(prof_enganacao, proficiencia, 0)"
+      },
+      {
+        "nome": "Furtividade",
+        "formula": "1d20 + mod_destreza + if(prof_furtividade, proficiencia, 0)"
+      },
+      {
+        "nome": "História",
+        "formula": "1d20 + mod_inteligencia + if(prof_historia, proficiencia, 0)"
+      },
+      {
+        "nome": "Intimidação",
+        "formula": "1d20 + mod_carisma + if(prof_intimidacao, proficiencia, 0)"
+      },
+      {
+        "nome": "Intuição",
+        "formula": "1d20 + mod_sabedoria + if(prof_intuicao, proficiencia, 0)"
+      },
+      {
+        "nome": "Investigação",
+        "formula": "1d20 + mod_inteligencia + if(prof_investigacao, proficiencia, 0)"
+      },
+      {
+        "nome": "Medicina",
+        "formula": "1d20 + mod_sabedoria + if(prof_medicina, proficiencia, 0)"
+      },
+      {
+        "nome": "Natureza",
+        "formula": "1d20 + mod_inteligencia + if(prof_natureza, proficiencia, 0)"
+      },
+      {
+        "nome": "Percepção",
+        "formula": "1d20 + mod_sabedoria + if(prof_percepcao, proficiencia, 0)"
+      },
+      {
+        "nome": "Persuasão",
+        "formula": "1d20 + mod_carisma + if(prof_persuasao, proficiencia, 0)"
+      },
+      {
+        "nome": "Prestidigitação",
+        "formula": "1d20 + mod_destreza + if(prof_prestidigitacao, proficiencia, 0)"
+      },
+      {
+        "nome": "Religião",
+        "formula": "1d20 + mod_inteligencia + if(prof_religiao, proficiencia, 0)"
+      },
+      {
+        "nome": "Sobrevivência",
+        "formula": "1d20 + mod_sabedoria + if(prof_sobrevivencia, proficiencia, 0)"
+      },
+      {
+        "nome": "Vantagem",
+        "formula": "2d20kh1"
+      },
+      {
+        "nome": "Desvantagem",
+        "formula": "2d20kl1"
+      },
+      {
+        "nome": "Teste contra a morte",
+        "formula": "1d20"
+      }
+    ],
+    "ataques": [
+      {
+        "nome": "Espada longa",
+        "ataque": "1d20 + mod_forca + proficiencia",
+        "dano": "1d8 + mod_forca",
+        "alcance": 1.5
+      },
+      {
+        "nome": "Machado grande",
+        "ataque": "1d20 + mod_forca + proficiencia",
+        "dano": "1d12 + mod_forca",
+        "alcance": 1.5
+      },
+      {
+        "nome": "Rapieira",
+        "ataque": "1d20 + mod_destreza + proficiencia",
+        "dano": "1d8 + mod_destreza",
+        "alcance": 1.5
+      },
+      {
+        "nome": "Adaga (arremesso)",
+        "ataque": "1d20 + mod_destreza + proficiencia",
+        "dano": "1d4 + mod_destreza",
+        "alcance": 6
+      },
+      {
+        "nome": "Arco curto",
+        "ataque": "1d20 + mod_destreza + proficiencia",
+        "dano": "1d6 + mod_destreza",
+        "alcance": 24,
+        "municao": "flechas"
+      },
+      {
+        "nome": "Arco longo",
+        "ataque": "1d20 + mod_destreza + proficiencia",
+        "dano": "1d8 + mod_destreza",
+        "alcance": 45,
+        "municao": "flechas"
+      },
+      {
+        "nome": "Besta leve",
+        "ataque": "1d20 + mod_destreza + proficiencia",
+        "dano": "1d8 + mod_destreza",
+        "alcance": 24,
+        "municao": "virotes"
+      },
+      {
+        "nome": "Raio de Fogo (truque)",
+        "ataque": "1d20 + mod_inteligencia + proficiencia",
+        "dano": "1d10",
+        "alcance": 36
+      },
+      {
+        "nome": "Rajada Mística (truque)",
+        "ataque": "1d20 + mod_carisma + proficiencia",
+        "dano": "1d10",
+        "alcance": 36
+      }
+    ],
+    "municoes": [
+      {
+        "id": "flechas",
+        "nome": "Flechas",
+        "padrao": 20
+      },
+      {
+        "id": "virotes",
+        "nome": "Virotes",
+        "padrao": 20
+      }
+    ]
+  },
+  "condicoes": [
+    {
+      "id": "agarrado",
+      "nome": "Agarrado",
+      "efeito": "Deslocamento 0; desvantagem em ataques contra alvos que não sejam quem agarra.",
+      "cor": "#a0785a"
+    },
+    {
+      "id": "amedrontado",
+      "nome": "Amedrontado",
+      "efeito": "Desvantagem em testes e ataques enquanto vê a fonte do medo; não pode se aproximar dela.",
+      "cor": "#8e44ad"
+    },
+    {
+      "id": "atordoado",
+      "nome": "Atordoado",
+      "efeito": "Incapacitado; falha em salvaguardas de Força e Destreza; ataques contra têm vantagem.",
+      "cor": "#d6b84a"
+    },
+    {
+      "id": "caido",
+      "nome": "Caído",
+      "efeito": "Só rasteja; desvantagem em ataques; ataques corpo a corpo contra têm vantagem, à distância têm desvantagem.",
+      "cor": "#7f6a55"
+    },
+    {
+      "id": "cego",
+      "nome": "Cego",
+      "efeito": "Falha em testes que dependem de visão; ataques contra têm vantagem; seus ataques têm desvantagem.",
+      "cor": "#34495e"
+    },
+    {
+      "id": "contido",
+      "nome": "Contido",
+      "efeito": "Deslocamento 0; ataques contra têm vantagem; seus ataques e salvaguardas de Destreza têm desvantagem.",
+      "cor": "#6d4c41"
+    },
+    {
+      "id": "enfeiticado",
+      "nome": "Enfeitiçado",
+      "efeito": "Não ataca quem o enfeitiçou; essa criatura tem vantagem em testes sociais contra você.",
+      "cor": "#e27eb4"
+    },
+    {
+      "id": "envenenado",
+      "nome": "Envenenado",
+      "efeito": "Desvantagem em jogadas de ataque e testes de atributo.",
+      "cor": "#27ae60"
+    },
+    {
+      "id": "exausto",
+      "nome": "Exaustão",
+      "efeito": "Cada nível: -2 em testes d20 e -1,5 m de deslocamento. Nível 6: morte.",
+      "cor": "#7f8c8d"
+    },
+    {
+      "id": "incapacitado",
+      "nome": "Incapacitado",
+      "efeito": "Não pode fazer ações, ações bônus nem reações; perde a concentração.",
+      "cor": "#95a5a6"
+    },
+    {
+      "id": "inconsciente",
+      "nome": "Inconsciente",
+      "efeito": "Incapacitado e caído; solta o que segura; ataques contra têm vantagem e acertos de perto são críticos.",
+      "cor": "#2c3e50"
+    },
+    {
+      "id": "invisivel",
+      "nome": "Invisível",
+      "efeito": "Seus ataques têm vantagem; ataques contra têm desvantagem, a não ser que o atacante veja você.",
+      "cor": "#5dade2"
+    },
+    {
+      "id": "paralisado",
+      "nome": "Paralisado",
+      "efeito": "Incapacitado; falha em salvaguardas de Força e Destreza; acertos a até 1,5 m são críticos.",
+      "cor": "#f39c12"
+    },
+    {
+      "id": "petrificado",
+      "nome": "Petrificado",
+      "efeito": "Vira pedra: incapacitado, resistência a todo dano, imune a veneno.",
+      "cor": "#bdc3c7"
+    },
+    {
+      "id": "surdo",
+      "nome": "Surdo",
+      "efeito": "Não ouve; falha em testes que dependem de audição.",
+      "cor": "#566573"
+    },
+    {
+      "id": "concentracao",
+      "nome": "Concentrando",
+      "efeito": "Mantendo uma magia; dano pede salvaguarda de Constituição.",
+      "cor": "#5cd0d0"
+    }
+  ],
+  "combate": {
+    "iniciativa": "1d20 + iniciativa",
+    "ordem": "maior_primeiro",
+    "turno": {
+      "acoes": 1,
+      "acoes_bonus": 1,
+      "reacoes": 1,
+      "movimento": "deslocamento"
+    },
+    "vida": "vida",
+    "defesa": "ca",
+    "armadura": "armadura_reducao",
+    "acerto": "natural != 1 && (natural == 20 || ataque >= defesa)",
+    "dano": "max(0, dano - armadura)",
+    "critico": "natural == 20",
+    "dano_critico": "dano * 2",
+    "cobertura": {
+      "meia": 2,
+      "tres_quartos": 5,
+      "total": "impede"
+    },
+    "municao": true
+  },
+  "compendio": {
+    "itens": [
+      {
+        "id": "espada_longa",
+        "nome": "Espada longa",
+        "tipo": "arma",
+        "dano": "1d8"
+      },
+      {
+        "id": "arco_longo",
+        "nome": "Arco longo",
+        "tipo": "arma",
+        "dano": "1d8",
+        "alcance": 45,
+        "municao": "flechas"
+      },
+      {
+        "id": "cota_malha",
+        "nome": "Cota de malha",
+        "tipo": "armadura",
+        "armadura": 16,
+        "texto": "CA 16, sem Destreza. Força 13 para não perder deslocamento."
+      },
+      {
+        "id": "couro",
+        "nome": "Armadura de couro",
+        "tipo": "armadura",
+        "armadura": 11,
+        "texto": "CA 11 + Destreza."
+      },
+      {
+        "id": "pocao_cura",
+        "nome": "Poção de Cura",
+        "tipo": "consumível",
+        "dano": "2d4+2",
+        "texto": "Recupera 2d4+2 Pontos de Vida."
+      },
+      {
+        "id": "tocha",
+        "nome": "Tocha",
+        "tipo": "equipamento",
+        "texto": "Luz plena em 6 m e penumbra por mais 6 m, por 1 hora."
+      }
+    ],
+    "magias": [
+      {
+        "id": "raio_fogo",
+        "nome": "Raio de Fogo",
+        "custo": "Truque",
+        "alcance": 36,
+        "dano": "1d10",
+        "texto": "Ataque mágico à distância. Dano de fogo; acende objetos que não estejam sendo usados."
+      },
+      {
+        "id": "misseis_magicos",
+        "nome": "Mísseis Mágicos",
+        "custo": "1º círculo",
+        "alcance": 36,
+        "dano": "3d4+3",
+        "texto": "Três dardos de força que acertam sempre, 1d4+1 cada."
+      },
+      {
+        "id": "curar_ferimentos",
+        "nome": "Curar Ferimentos",
+        "custo": "1º círculo",
+        "alcance": 1.5,
+        "dano": "2d8",
+        "texto": "Toque: a criatura recupera 2d8 + seu modificador de conjuração."
+      },
+      {
+        "id": "escudo_arcano",
+        "nome": "Escudo Arcano",
+        "custo": "1º círculo, reação",
+        "texto": "+5 na CA até o início do seu próximo turno."
+      },
+      {
+        "id": "bola_fogo",
+        "nome": "Bola de Fogo",
+        "custo": "3º círculo",
+        "alcance": 45,
+        "dano": "8d6",
+        "area": {
+          "forma": "circulo",
+          "raio": 6
+        },
+        "texto": "Esfera de 6 m de raio; salvaguarda de Destreza para metade do dano."
+      },
+      {
+        "id": "sono",
+        "nome": "Sono",
+        "custo": "1º círculo",
+        "alcance": 18,
+        "area": {
+          "forma": "circulo",
+          "raio": 1.5
+        },
+        "texto": "Criaturas na área fazem salvaguarda de Sabedoria ou ficam incapacitadas e depois inconscientes."
+      }
+    ],
+    "monstros": [
+      {
+        "id": "goblin",
+        "nome": "Goblin Guerreiro",
+        "vida": 10,
+        "defesa": 15,
+        "ataque": "1d20+4",
+        "dano": "1d6+2",
+        "texto": "Pequeno humanoide astuto. Pode se esconder ou recuar como ação bônus."
+      },
+      {
+        "id": "lobo",
+        "nome": "Lobo",
+        "vida": 11,
+        "defesa": 12,
+        "ataque": "1d20+4",
+        "dano": "1d6+2",
+        "texto": "Anda em matilha: tem vantagem no ataque se um aliado estiver a 1,5 m do alvo."
+      },
+      {
+        "id": "esqueleto",
+        "nome": "Esqueleto",
+        "vida": 13,
+        "defesa": 14,
+        "ataque": "1d20+5",
+        "dano": "1d6+3",
+        "texto": "Morto-vivo. Vulnerável a dano de concussão."
+      },
+      {
+        "id": "zumbi",
+        "nome": "Zumbi",
+        "vida": 15,
+        "defesa": 8,
+        "ataque": "1d20+3",
+        "dano": "1d8+1",
+        "texto": "Fortitude de morto-vivo: pode continuar de pé com 1 PV."
+      },
+      {
+        "id": "bandido",
+        "nome": "Bandido",
+        "vida": 11,
+        "defesa": 12,
+        "ataque": "1d20+3",
+        "dano": "1d6+1",
+        "texto": "Ladrão de estrada."
+      },
+      {
+        "id": "ogro",
+        "nome": "Ogro",
+        "vida": 68,
+        "defesa": 11,
+        "ataque": "1d20+6",
+        "dano": "2d8+4",
+        "texto": "Grande e brutal. Ataca com uma clava enorme."
+      },
+      {
+        "id": "aranha_gigante",
+        "nome": "Aranha Gigante",
+        "vida": 26,
+        "defesa": 14,
+        "ataque": "1d20+5",
+        "dano": "1d8+3",
+        "texto": "Picada venenosa; anda em paredes e tetos; teias que contêm."
+      },
+      {
+        "id": "urso_marrom",
+        "nome": "Urso Pardo",
+        "vida": 22,
+        "defesa": 11,
+        "ataque": "1d20+5",
+        "dano": "1d8+3",
+        "texto": "Faz dois ataques: mordida e garras."
+      },
+      {
+        "id": "cultista",
+        "nome": "Cultista",
+        "vida": 9,
+        "defesa": 12,
+        "ataque": "1d20+3",
+        "dano": "1d4+1",
+        "texto": "Fanático; vantagem em salvaguardas contra ser enfeitiçado ou amedrontado."
+      },
+      {
+        "id": "guarda",
+        "nome": "Guarda",
+        "vida": 11,
+        "defesa": 16,
+        "ataque": "1d20+3",
+        "dano": "1d8+1",
+        "texto": "Lança e escudo."
+      }
+    ]
+  }
+}

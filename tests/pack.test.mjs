@@ -48,3 +48,13 @@ test('acusa erros comuns', () => {
   assert.match(t, /"zzz" não existe/);
   assert.match(t, /não pode rolar dados/);
 });
+
+for (const arq of ['dnd5e-srd', 'fate-core']) {
+  test(`pacote ${arq} é válido e calcula a ficha`, () => {
+    const p = JSON.parse(readFileSync(new URL(`../packs/${arq}.json`, import.meta.url)));
+    assert.deepEqual(validarPacote(p).erros, []);
+    const c = novoPersonagem(p, 'X');
+    const v = calcularFicha(p, c);
+    assert.ok(Object.values(v).every(x => x === undefined || typeof x !== 'number' || Number.isFinite(x)));
+  });
+}
