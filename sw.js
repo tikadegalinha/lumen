@@ -1,10 +1,10 @@
 // Lumen: funciona sem internet depois da primeira visita.
 // Troque VERSAO a cada publicação para os aparelhos baixarem os arquivos novos.
-const VERSAO = 'lumen-0.7.0';
+const VERSAO = 'lumen-0.8.0';
 const ARQUIVOS = [
   './', 'index.html', 'manifest.webmanifest', 'css/style.css',
   'js/app.js', 'js/dice.js', 'js/pack.js', 'js/mesa.js', 'js/grade.js', 'js/store.js',
-  'js/visao.js', 'js/biblioteca.js', 'js/mapaui.js', 'js/mestre.js',
+  'js/visao.js', 'js/biblioteca.js', 'js/mapaui.js', 'js/mestre.js', 'js/nuvem.js', 'js/onlineui.js', 'js/firebase-config.js',
   'packs/exemplo-d20.json', 'packs/dnd5e-srd.json', 'packs/fate-core.json', 'packs/cairn.json', 'packs/ironsworn.json', 'packs/forged-dark.json', 'packs/orc-3acoes.json', 'packs/d100-orc.json', 'icones/icone-192.png', 'icones/icone-512.png', 'icones/apple-touch-icon.png',
 ];
 

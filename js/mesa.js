@@ -48,7 +48,8 @@ export function criarMesa(canvas, op) {
   const casaInt = (p) => ({ x: Math.max(0, Math.min(C().cols - 1, Math.floor(p.x))), y: Math.max(0, Math.min(C().rows - 1, Math.floor(p.y))) });
   const tokens = () => C().tokens;
   const tokenPorId = (id) => tokens().find(t => t.id === id);
-  const mestreVendo = () => !st.comoJogador;
+  const mestreVendo = () => !st.comoJogador && !op.jogador?.();
+  const pode = (t) => !op.podeMexer || op.podeMexer(t);
   const metros = (casas) => (Math.round(casas * (Number(C().m) || 1) * 100) / 100).toLocaleString('pt-BR');
   const textoMed = (casas) => `${casas} ${casas === 1 ? 'casa' : 'casas'} · ${metros(casas)} m`;
   const diagonal = () => op.grade?.().diagonal || '1';
@@ -354,7 +355,8 @@ export function criarMesa(canvas, op) {
     if (t) {
       if (e.shiftKey || e.ctrlKey || e.metaKey) { st.sel.has(t.id) ? st.sel.delete(t.id) : st.sel.add(t.id); avisarSel(); desenhar(); return; }
       if (!st.sel.has(t.id)) { st.sel = new Set([t.id]); avisarSel(); }
-      st.arr = { tipo: 'token', ids: [...st.sel], fx: f.x, fy: f.y, dx: 0, dy: 0 };
+      if (!pode(t)) { desenhar(); return; }
+      st.arr = { tipo: 'token', ids: [...st.sel].filter(id => pode(tokenPorId(id))), fx: f.x, fy: f.y, dx: 0, dy: 0 };
     } else {
       if (st.sel.size) { st.sel.clear(); avisarSel(); }
       if (e.pointerType === 'mouse' && e.shiftKey) { st.box = { x0: f.x, y0: f.y, x1: f.x, y1: f.y }; st.arr = { tipo: 'box' }; }
@@ -492,7 +494,7 @@ export function criarMesa(canvas, op) {
   }
 
   // ---------- ações ----------
-  function sinal(x, y, cor) { st.sinais.push({ x, y, cor, t: performance.now() }); desenhar(); op.aoSinal?.(x, y); }
+  function sinal(x, y, cor, remoto) { st.sinais.push({ x, y, cor, t: performance.now() }); desenhar(); if (!remoto) op.aoSinal?.(x, y); }
   function avisarSel() { op.aoSelecionar?.([...st.sel].map(tokenPorId).filter(Boolean)); }
 
   // procura uma casa livre perto da borda (heróis à esquerda, inimigos à direita)
@@ -529,7 +531,7 @@ export function criarMesa(canvas, op) {
     mudou('mesa');
   }
   function moverSelecionados(dx, dy) {
-    const L = [...st.sel].map(tokenPorId).filter(Boolean);
+    const L = [...st.sel].map(tokenPorId).filter(t => t && pode(t));
     if (!L.length) return;
     for (const t of L) { const s = t.tam || 1; dx = Math.max(-t.x, Math.min(C().cols - s - t.x, dx)); dy = Math.max(-t.y, Math.min(C().rows - s - t.y, dy)); }
     if (!dx && !dy) return;

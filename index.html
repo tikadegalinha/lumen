@@ -21,6 +21,7 @@
     <div class="topo-info">
       <span>Sistema:</span> <strong id="nome-sistema">…</strong>
     </div>
+    <span id="selo-online" class="selo-online" hidden></span>
     <div id="vez" class="vez" hidden></div>
     <div class="topo-acoes">
       <label class="campo-inline">Seu nome
@@ -63,6 +64,7 @@
         <button role="tab" data-aba="personagens">Fichas</button>
         <button role="tab" data-aba="compendio">Manual</button>
         <button role="tab" data-aba="pacotes">Pacotes</button>
+        <button role="tab" data-aba="online">Online</button>
       </div>
 
       <div class="aba-conteudo" id="aba-chat">
@@ -88,6 +90,8 @@
         <input id="busca-compendio" class="busca" placeholder="Buscar no manual">
         <div id="lista-compendio"></div>
       </div>
+
+      <div class="aba-conteudo" id="aba-online" hidden></div>
 
       <div class="aba-conteudo" id="aba-pacotes" hidden>
         <p class="ajuda">Cada sistema é um pacote JSON. Escolha qual usar na mesa, importe um pacote seu ou exporte o atual para editar.</p>

@@ -266,3 +266,18 @@ button:disabled { opacity: .45; cursor: default; }
   .painel-flutuante { left: 10px; right: 10px; width: auto; top: auto; bottom: 60px; max-height: 55%; }
   .ficha { left: 6px; right: 6px; top: 50px; width: auto; max-height: calc(100vh - 60px); }
 }
+
+/* ---------- online ---------- */
+body.jogador [data-aba="montar"], body.jogador [data-aba="mestre"],
+body.jogador [data-modo="desenho"], body.jogador [data-modo="nevoa"], body.jogador #btn-como-jogador { display: none !important; }
+.selo-online { color: #7fd1ff; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 30vw; }
+.form-online { display: grid; gap: 8px; margin: 10px 0; }
+.form-online input, .form-online textarea { width: 100%; box-sizing: border-box; }
+.conta-topo { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,.08); margin-bottom: 8px; }
+.conta-topo small { opacity: .7; }
+.mesa-online { background: rgba(127,209,255,.08); border: 1px solid rgba(127,209,255,.25); border-radius: 10px; padding: 10px 12px; margin: 8px 0; }
+.mesa-online h3 { margin: 0 0 4px; }
+.codigo { font-family: ui-monospace, monospace; letter-spacing: 2px; font-size: 1.1em; color: #7fd1ff; }
+.msg.privado { border-left: 3px solid #b48cf2; background: rgba(180,140,242,.10); }
+.lista button.ligado { background: #2f6b4f; }
+.entrega-img { max-width: 100%; max-height: 60vh; display: block; margin: 8px auto; border-radius: 8px; }

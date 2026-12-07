@@ -5,6 +5,8 @@ import { validarPacote, novoPersonagem, calcularFicha } from './pack.js';
 import { iniciarMapa } from './mapaui.js';
 import { escolherImagem } from './biblioteca.js';
 import { iniciarMestre } from './mestre.js';
+import { iniciarNuvem, NUVEM, aoMudarNuvem, souMestre, podeMexer, postarOnline, sussurrar, enviarSinal, levarFicha } from './nuvem.js';
+import { iniciarOnline, mostrarEntrega } from './onlineui.js';
 
 const PACOTES_EMBUTIDOS = ['packs/exemplo-d20.json', 'packs/dnd5e-srd.json', 'packs/fate-core.json', 'packs/cairn.json', 'packs/ironsworn.json', 'packs/forged-dark.json', 'packs/orc-3acoes.json', 'packs/d100-orc.json'];
 const $ = (s, el = document) => el.querySelector(s);
@@ -13,6 +15,7 @@ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<'
 
 let pacotes = {};       // id -> pacote
 let fichaAberta = null; // id do personagem
+let painelOnline = null;
 
 // ---------- Pacotes ----------
 
@@ -98,7 +101,11 @@ function baixar(nome, texto) {
 
 function nomeJogador() { return estado.jogador.trim() || 'Jogador'; }
 
+const online = () => !!NUVEM.mesa;
+const souJogador = () => online() && !souMestre();
+
 function postar(msg) {
+  if (online() && postarOnline(msg)) return;
   estado.chat.push({ id: novoId('m'), hora: Date.now(), ...msg });
   if (estado.chat.length > 300) estado.chat.splice(0, estado.chat.length - 300);
   mudou('chat');
@@ -133,6 +140,12 @@ function renderChat() {
   caixa.innerHTML = estado.chat.map(m => {
     const hora = new Date(m.hora).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
     if (m.tipo === 'sistema') return `<div class="msg sistema">${esc(m.texto)}</div>`;
+    if (m.privado) {
+      const meu = m.de === NUVEM.user?.uid;
+      const cab = m.tipo === 'entrega' ? (meu ? `Entrega para ${m.paraNome}` : `Entrega de ${m.autor}`) : (meu ? `Sussurro para ${m.paraNome}` : `Sussurro de ${m.autor}`);
+      return `<div class="msg privado"><span class="hora">${hora}</span><div class="autor">${esc(cab)}</div>
+        ${m.tipo === 'entrega' ? `<b>${esc(m.titulo)}</b> <button class="chip" data-ver-entrega="${esc(m.id)}">Ver</button>${m.texto ? '<br>' : ''}` : ''}${esc(m.texto)}</div>`;
+    }
     if (m.tipo === 'rolagem') {
       const det = m.detalhes.map(d => esc(d).replace(/~([^~]+)~/g, '<s>$1</s>')).join('<br>');
       return `<div class="msg rolagem ${m.marca || ''}">
@@ -166,11 +179,29 @@ $('#chat-form').addEventListener('submit', (e) => {
     // "/r 1d20+5 # Ataque" usa o que vem depois de # como rótulo
     const [expr, rotulo] = m[2].split('#').map(s => s.trim());
     rolarNoChat(expr, rotulo, personagemFalando());
+  } else if (/^\/(w|s|sussurro)\s/i.test(texto)) {
+    sussurroDoChat(texto.replace(/^\/\S+\s+/, ''));
   } else if (/^\/(ajuda|help)$/i.test(texto)) {
-    postar({ tipo: 'sistema', texto: 'Rolagens: /r 1d20+5, /r 4d6kh3, /r 2d6! (explode), /r 6d10>=7 (sucessos), /r d%, /r 4dF, /r 2d[0,1,1,2]. Use # para dar nome: /r 1d20+3 # Ataque. Com um personagem em "falar como", use os campos da ficha: /r 1d20+{mod_forca}.' });
+    postar({ tipo: 'sistema', texto: 'Rolagens: /r 1d20+5, /r 4d6kh3, /r 2d6! (explode), /r 6d10>=7 (sucessos), /r d%, /r 4dF, /r 2d[0,1,1,2]. Use # para dar nome: /r 1d20+3 # Ataque. Com um personagem em "falar como", use os campos da ficha: /r 1d20+{mod_forca}. Numa mesa online: /w Nome mensagem manda um sussurro.' });
   } else {
     postar({ tipo: 'texto', autor: personagemFalando()?.nome || nomeJogador(), texto });
   }
+});
+
+function sussurroDoChat(resto) {
+  if (!online()) { avisar('Sussurros funcionam numa mesa online (aba Online)'); return; }
+  const baixo = resto.toLowerCase();
+  const alvo = NUVEM.membros.filter(m => m.uid !== NUVEM.user.uid).sort((a, b) => b.nome.length - a.nome.length)
+    .find(m => baixo.startsWith(m.nome.toLowerCase() + ' ') || baixo === m.nome.toLowerCase());
+  if (!alvo) { avisar('Não achei esse nome na mesa. Use /w Nome mensagem'); return; }
+  const texto = resto.slice(alvo.nome.length).trim();
+  if (!texto) return;
+  sussurrar(alvo.uid, texto).catch(e => avisar(e.message));
+}
+
+$('#chat-mensagens').addEventListener('click', (e) => {
+  const id = e.target.dataset.verEntrega;
+  if (id) { const x = NUVEM.privado.find(p => p.id === id); if (x) mostrarEntrega(x); }
 });
 
 $('#dados-rapidos').innerHTML = ['d4', 'd6', 'd8', 'd10', 'd12', 'd20', 'd%', '4dF']
@@ -178,7 +209,7 @@ $('#dados-rapidos').innerHTML = ['d4', 'd6', 'd8', 'd10', 'd12', 'd20', 'd%', '4
 $('#dados-rapidos').addEventListener('click', (e) => {
   const d = e.target.dataset.dado;
   if (!d) return;
-  if (d === 'limpar') { estado.chat = []; mudou('chat'); return; }
+  if (d === 'limpar') { if (online()) { avisar('O chat da mesa online fica guardado na mesa'); return; } estado.chat = []; mudou('chat'); return; }
   rolarNoChat(d.startsWith('d') ? '1' + d : d, '', personagemFalando());
 });
 
@@ -187,7 +218,10 @@ $('#dados-rapidos').addEventListener('click', (e) => {
 function renderPersonagens() {
   $('#lista-personagens').innerHTML = estado.personagens.map(p => {
     const pac = pacoteDe(p);
-    return `<li><span class="nome">${esc(p.nome)}<span class="sub">${esc(pac?.nome || p.pacote)}</span></span>
+    const deOutro = p.dono && p.dono !== NUVEM.user?.uid;
+    const na = online() && !deOutro && (p.mesas || []).includes(NUVEM.mesa.id);
+    return `<li><span class="nome">${esc(p.nome)}<span class="sub">${esc(pac?.nome || p.pacote)}${deOutro ? ' · de ' + esc(p.jogador || 'outro jogador') : ''}</span></span>
+      ${online() && !deOutro ? `<button data-levar="${esc(p.id)}" class="${na ? 'ligado' : ''}" title="${na ? 'Tirar a ficha da mesa' : 'Levar a ficha para a mesa online'}">${na ? 'Na mesa ✓' : 'Levar'}</button>` : ''}
       <button data-abrir="${esc(p.id)}">Ficha</button>
       <button data-na-mesa="${esc(p.id)}" title="Colocar token na mesa">◉</button></li>`;
   }).join('') || '<li class="ajuda">Nenhum personagem ainda.</li>';
@@ -201,13 +235,15 @@ $('#btn-novo-personagem').addEventListener('click', () => {
 });
 
 $('#lista-personagens').addEventListener('click', (e) => {
-  const { abrir, naMesa } = e.target.dataset;
+  const { abrir, naMesa, levar } = e.target.dataset;
   if (abrir) abrirFicha(abrir);
+  if (levar) { const p = estado.personagens.find(x => x.id === levar); levarFicha(p, !(p.mesas || []).includes(NUVEM.mesa.id)).catch(er => avisar(er.message)); }
   if (naMesa) {
     const p = estado.personagens.find(x => x.id === naMesa);
     const ja = estado.mesa.tokens.find(t => t.cid === p.id);
     if (ja) { mesa.selecionar([ja.id]); return; }
-    const tk = mesa.adicionarToken({ nome: p.nome, cid: p.id, lado: 'heroi', img: p.retrato || '' });
+    if (souJogador() && !(p.mesas || []).includes(NUVEM.mesa.id) && !p.dono) { avisar('Leve a ficha para a mesa primeiro (botão Levar)'); return; }
+    const tk = mesa.adicionarToken({ nome: p.nome, cid: p.id, lado: 'heroi', img: p.retrato || '', dono: NUVEM.user?.uid });
     mesa.selecionar([tk.id]);
   }
 });
@@ -389,10 +425,23 @@ function avisar(texto) {
   tempoAviso = setTimeout(() => { el.hidden = true; }, 2500);
 }
 
-$$('.abas [data-aba]').forEach(b => b.addEventListener('click', () => {
-  $$('.abas [data-aba]').forEach(x => x.classList.toggle('ativo', x === b));
-  $$('.aba-conteudo').forEach(x => { x.hidden = x.id !== `aba-${b.dataset.aba}`; });
-}));
+function irParaAba(nome) {
+  $$('.abas [data-aba]').forEach(x => x.classList.toggle('ativo', x.dataset.aba === nome));
+  $$('.aba-conteudo').forEach(x => { x.hidden = x.id !== `aba-${nome}`; });
+}
+$$('.abas [data-aba]').forEach(b => b.addEventListener('click', () => irParaAba(b.dataset.aba)));
+
+// numa mesa online, quem não é mestre não vê as ferramentas de mestre
+function aplicarPapel() {
+  const j = souJogador();
+  document.body.classList.toggle('jogador', j);
+  document.body.classList.toggle('online', online());
+  if (j && ['montar', 'mestre'].includes($('.abas .ativo')?.dataset.aba)) irParaAba('chat');
+  if (j && ['desenho', 'nevoa'].includes(mesa.st.modo)) $('[data-modo="mover"]').click();
+  $('#selo-online').hidden = !online();
+  $('#selo-online').textContent = online() ? `● ${NUVEM.mesa.nome}` : '';
+  mesa.desenhar();
+}
 
 $('#btn-painel').addEventListener('click', (e) => {
   const aberto = document.body.classList.toggle('painel-aberto');
@@ -407,16 +456,28 @@ ouvir((ev) => {
   if (ev.tipo === 'erro-salvar') { avisar('O navegador ficou sem espaço. Tente uma imagem de fundo menor.'); return; }
   if (ev.tipo === 'chat') renderChat();
   if (ev.tipo === 'pacote') { renderPacotes(); renderCompendio(); renderFicha(); }
-  if (ev.tipo === 'personagens') { renderPersonagens(); renderFalarComo(); renderFicha(); }
-  if (ev.tipo === 'jogador') renderFalarComo();
+  if (ev.tipo === 'personagens') { renderPersonagens(); renderFalarComo(); renderFicha(); painelOnline?.render(); }
+  if (ev.tipo === 'jogador') { renderFalarComo(); if (document.activeElement !== $('#nome-jogador')) $('#nome-jogador').value = estado.jogador; }
   mapa.aoMudar(ev.tipo);
   mestre.aoMudar(ev.tipo);
 });
 
 await carregarPacotes();
-const mapa = iniciarMapa({ pacoteAtivo, pacoteDe, postar, rolarNoChat, abrirFicha, avisar, nomeJogador });
+const mapa = iniciarMapa({
+  pacoteAtivo, pacoteDe, postar, rolarNoChat, abrirFicha, avisar, nomeJogador,
+  jogador: souJogador,
+  podeMexer: (t) => !online() || podeMexer(t),
+  aoSinal: (x, y) => { if (online()) enviarSinal(x, y); },
+});
 const mesa = mapa.mesa;
 const mestre = iniciarMestre({ postar, avisar, pacoteAtivo, mapa });
+painelOnline = iniciarOnline({ avisar, pacoteAtivo, irParaChat: (texto) => { irParaAba('chat'); document.body.classList.add('painel-aberto'); const i = $('#chat-texto'); i.value = texto; i.focus(); } });
+aoMudarNuvem((ev) => {
+  if (typeof ev === 'object' && ev.sinal) { mesa.sinal(ev.sinal.x, ev.sinal.y, '#7fd1ff', true); return; }
+  if (typeof ev === 'object' && ev.entrega) { avisar(`${ev.entrega.autor} entregou algo para você`); return; }
+  if (ev === 'mesa' || ev === 'conta' || ev === 'membros') { aplicarPapel(); renderPersonagens(); }
+});
+iniciarNuvem();
 renderPacotes();
 renderChat();
 renderPersonagens();

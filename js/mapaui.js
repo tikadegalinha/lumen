@@ -49,6 +49,9 @@ export function iniciarMapa(D) {
     abrirToken(t) { if (t.cid) D.abrirFicha(t.cid); },
     aoSelecionar: renderPainelToken,
     avisar: D.avisar,
+    jogador: () => D.jogador?.(),
+    podeMexer: (t) => (D.podeMexer ? D.podeMexer(t) : true),
+    aoSinal: (x, y) => D.aoSinal?.(x, y),
     aoEscolherAlvo: (alvo) => { const a = atacando; atacando = null; usarModo('mover'); if (a) atacar(a.tid, a.ataque, alvo); },
   });
   let atacando = null;
@@ -103,6 +106,7 @@ export function iniciarMapa(D) {
   });
 
   function usarModo(m) {
+    if (D.jogador?.() && (m === 'desenho' || m === 'nevoa')) m = 'mover';
     mesa.setModo(m);
     $$('[data-modo]').forEach(b => b.classList.toggle('ativo', b.dataset.modo === m));
     renderOpcoes();
@@ -228,6 +232,10 @@ export function iniciarMapa(D) {
     if (!L.length) { el.hidden = true; return; }
     el.hidden = false;
     const pac = D.pacoteAtivo(), conds = pac?.condicoes || [];
+    if (L.length > 1 && D.jogador?.()) {
+      el.innerHTML = `<div class="linha-topo"><h3>${L.length} tokens</h3><button data-tk="fechar" aria-label="Fechar">✕</button></div><p class="ajuda">${L.map(t => esc(t.nome)).join(', ')}</p>`;
+      return;
+    }
     if (L.length > 1) {
       el.innerHTML = `<div class="linha-topo"><h3>${L.length} tokens</h3><button data-tk="fechar" aria-label="Fechar">✕</button></div>
         <p class="ajuda">${L.map(t => esc(t.nome)).join(', ')}</p>
@@ -237,6 +245,12 @@ export function iniciarMapa(D) {
       return;
     }
     const t = L[0], p = t.cid && personagem(t.cid), vida = vidaDoToken(t), ativos = condicoesDoToken(t).map(c => c.id);
+    if (D.podeMexer && !D.podeMexer(t)) {
+      const cs = condicoesDoToken(t);
+      el.innerHTML = `<div class="linha-topo"><h3>${esc(t.nome)}</h3><button data-tk="fechar" aria-label="Fechar">✕</button></div>
+        ${cs.length ? `<p class="ajuda">${cs.map(c => esc(c.nome)).join(', ')}</p>` : ''}<p class="ajuda">Esse token é de outra pessoa.</p>`;
+      return;
+    }
     const outro = mesa.selecionados.length === 1 && estado.mesa.tokens.find(x => x.id !== t.id && x.lado !== t.lado && x.lado !== 'neutro');
     el.innerHTML = `<div class="linha-topo">
         <button class="retrato-token" data-tk="img" title="Trocar imagem">${t.img ? `<img src="${esc(t.img)}" alt="">` : '◉'}</button>
