@@ -281,3 +281,31 @@ body.jogador [data-modo="desenho"], body.jogador [data-modo="nevoa"], body.jogad
 .msg.privado { border-left: 3px solid #b48cf2; background: rgba(180,140,242,.10); }
 .lista button.ligado { background: #2f6b4f; }
 .entrega-img { max-width: 100%; max-height: 60vh; display: block; margin: 8px auto; border-radius: 8px; }
+
+/* ---------- ficha em seções (modelo da ficha oficial) ---------- */
+.ficha-titulo { flex: 1; display: grid; gap: 2px; }
+.ficha-titulo small { color: var(--texto-2); font-size: 11px; }
+.ficha section.destaque { background: rgba(242,184,75,.06); border: 1px solid rgba(242,184,75,.22); border-radius: 10px; padding: 10px; }
+.ficha-campo.largo { grid-column: 1 / -1; }
+.ficha-campo textarea { width: 100%; box-sizing: border-box; resize: vertical; font: inherit; color: var(--texto); }
+.ficha .recursos { display: grid; gap: 6px; margin-top: 6px; }
+.recurso.alerta .barra i { background: #e26d5c; }
+.recurso small { color: #e2a35c; }
+.aviso-licenca { font-size: 11px; opacity: .8; border-top: 1px solid rgba(255,255,255,.08); padding-top: 8px; }
+@media (max-width: 760px) { .ficha-grade[style] { grid-template-columns: repeat(2, minmax(0,1fr)) !important; } }
+
+/* ---------- menu principal ---------- */
+.btn-menu { font-size: 20px; padding: 4px 10px; margin-right: 6px; }
+.menu-inicial { position: fixed; inset: 0; z-index: 60; background: radial-gradient(ellipse at top, rgba(242,184,75,.12), rgba(10,11,14,.94) 60%); display: grid; place-items: center; padding: 16px; overflow: auto; }
+.menu-caixa { width: min(760px, 100%); }
+.menu-marca { font-size: 40px; font-weight: 800; display: flex; align-items: center; gap: 12px; justify-content: center; }
+.menu-marca .marca-luz { width: 28px; height: 28px; }
+.menu-sub { text-align: center; color: var(--texto-2); margin: 4px 0 20px; }
+.menu-grade, .menu-sistemas { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+.menu-grade button, .menu-sistemas button { display: grid; gap: 4px; text-align: left; padding: 14px 16px; border-radius: 12px; min-height: 72px; }
+.menu-grade small, .menu-sistemas small { color: var(--texto-2); font-weight: 400; font-size: 12px; }
+#menu-detalhe { margin-top: 14px; }
+.menu-linha { display: flex; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,.06); }
+.menu-linha span, .menu-linha b { flex: 1; }
+.menu-abrir { display: flex; gap: 8px; align-items: center; justify-content: center; margin-top: 18px; color: var(--texto-2); font-size: 13px; }
+.menu-grade .primario small { color: rgba(0,0,0,.65); }

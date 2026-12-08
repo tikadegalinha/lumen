@@ -5,7 +5,12 @@ import { analisar, avaliar, variaveis, ErroDeRolagem } from './dice.js';
 export const VERSAO_FORMATO = 1;
 
 const RE_ID = /^[a-z_][a-z0-9_]*$/;
-const TIPOS_ATRIBUTO = ['numero', 'texto', 'caixa', 'lista'];
+const TIPOS_ATRIBUTO = ['numero', 'texto', 'caixa', 'lista', 'area'];
+// variáveis que a fórmula de dano do ataque pode usar, vindas da rolagem de ataque
+export const VARS_ATAQUE = ['ataque_total', 'ataque_maior', 'ataque_menor', 'ataque_d1', 'ataque_d2', 'ataque_natural', 'ataque_critico'];
+// opções de lista podem ser texto ou { valor, nome }
+export const valorOpcao = (o) => (o && typeof o === 'object' ? o.valor : o);
+export const nomeOpcao = (o) => (o && typeof o === 'object' ? (o.nome ?? String(o.valor)) : String(o));
 
 // Valida um pacote. Devolve { ok, erros: [texto], avisos: [texto] }.
 export function validarPacote(p) {
@@ -37,6 +42,8 @@ export function validarPacote(p) {
     if (a.tipo === 'lista' && !Array.isArray(a.opcoes)) err(`atributo "${a.id}": tipo lista precisa de "opcoes"`);
   });
 
+  // cada condição do pacote vira cond_<id> (1 se o personagem está com ela)
+  (p.condicoes || []).forEach(c => { if (c?.id) ids.add('cond_' + c.id); });
   const campos = Array.isArray(ficha.campos) ? ficha.campos : [];
   campos.forEach((c, i) => {
     registrar(c.id, `campo ${i + 1}`);
@@ -77,12 +84,23 @@ export function validarPacote(p) {
     if (!a.nome || !a.ataque) { err(`ataque ${i + 1}: precisa de "nome" e "ataque"`); return; }
     for (const k of ['ataque', 'dano']) {
       if (!a[k]) continue;
-      try { for (const v of variaveis(a[k])) if (!ids.has(v)) err(`ataque "${a.nome}": "${v}" não existe na ficha`); }
+      try { for (const v of variaveis(a[k])) if (!ids.has(v) && !(k === 'dano' && VARS_ATAQUE.includes(v))) err(`ataque "${a.nome}": "${v}" não existe na ficha`); }
       catch (e) { err(`ataque "${a.nome}": ${e.message}`); }
     }
     if (a.municao && !municoes.has(a.municao)) err(`ataque "${a.nome}": munição "${a.municao}" não está em ficha.municoes`);
     for (const r of Object.keys(a.custo || {})) if (!campos.some(c => c.id === r && c.tipo === 'recurso')) err(`ataque "${a.nome}": custo em "${r}", que não é recurso`);
   });
+
+  // seções da ficha (opcional): a ordem em que a ficha aparece, como na ficha oficial
+  const BLOCOS = ['recursos', 'ataques', 'rolagens', 'condicoes', 'municao', 'notas'];
+  if (ficha.secoes !== undefined) {
+    if (!Array.isArray(ficha.secoes)) err('"ficha.secoes" precisa ser uma lista');
+    else ficha.secoes.forEach((sec, i) => {
+      if (!sec || typeof sec !== 'object') { err(`seção ${i + 1}: precisa ser um objeto`); return; }
+      if (sec.bloco && !BLOCOS.includes(sec.bloco)) err(`seção ${i + 1}: bloco "${sec.bloco}" não existe (${BLOCOS.join(', ')})`);
+      for (const id of sec.itens || []) if (!atributos.some(a => a.id === id) && !campos.some(c => c.id === id)) err(`seção "${sec.titulo || i + 1}": "${id}" não é atributo nem campo`);
+    });
+  }
 
   if (p.dados?.padrao) { try { analisar(p.dados.padrao); } catch (e) { err(`dados.padrao: ${e.message}`); } }
   if (p.combate?.iniciativa) {
@@ -130,7 +148,7 @@ function acharCiclo(deps) {
 export function novoPersonagem(pacote, nome = 'Novo personagem') {
   const valores = {};
   for (const a of pacote.ficha.atributos) {
-    valores[a.id] = a.padrao ?? (a.tipo === 'texto' ? '' : a.tipo === 'caixa' ? false : a.tipo === 'lista' ? (a.opcoes?.[0] ?? '') : 0);
+    valores[a.id] = a.padrao ?? (a.tipo === 'texto' || a.tipo === 'area' ? '' : a.tipo === 'caixa' ? false : a.tipo === 'lista' ? (valorOpcao(a.opcoes?.[0]) ?? '') : 0);
   }
   const p = {
     id: 'p_' + Math.random().toString(36).slice(2, 10),
@@ -147,8 +165,12 @@ export function calcularFicha(pacote, personagem) {
   const vals = {};
   for (const a of pacote.ficha.atributos) {
     const v = personagem.valores[a.id];
-    vals[a.id] = a.tipo === 'caixa' ? (v ? 1 : 0) : (a.tipo === 'numero' ? Number(v) || 0 : v);
+    if (a.tipo === 'caixa') vals[a.id] = v ? 1 : 0;
+    else if (a.tipo === 'numero') vals[a.id] = Number(v) || 0;
+    else if (a.tipo === 'lista' && v !== '' && v !== null && !isNaN(Number(v))) vals[a.id] = Number(v);
+    else vals[a.id] = v;
   }
+  for (const c of pacote.condicoes || []) vals['cond_' + c.id] = (personagem.condicoes || []).includes(c.id) ? 1 : 0;
   const campos = pacote.ficha.campos || [];
   for (const c of campos) if (c.tipo === 'recurso') vals[`${c.id}_atual`] = Number(personagem.recursos?.[c.id] ?? 0);
   const pendentes = new Map(campos.map(c => [c.id, c]));

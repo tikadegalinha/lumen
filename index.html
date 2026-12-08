@@ -17,6 +17,7 @@
 </head>
 <body>
   <header class="topo">
+    <button id="btn-menu" class="btn-menu" title="Menu principal" aria-label="Menu principal">☰</button>
     <div class="marca"><span class="marca-luz" aria-hidden="true"></span>Lumen</div>
     <div class="topo-info">
       <span>Sistema:</span> <strong id="nome-sistema">…</strong>
@@ -108,6 +109,24 @@
 
   <div id="ficha" class="ficha" hidden role="dialog" aria-modal="false" aria-labelledby="ficha-nome"></div>
   <div id="aviso" class="aviso" role="status" hidden></div>
+
+  <div id="menu-inicial" class="menu-inicial" hidden role="dialog" aria-modal="true" aria-label="Menu principal">
+    <div class="menu-caixa">
+      <div class="menu-marca"><span class="marca-luz" aria-hidden="true"></span>Lumen</div>
+      <p class="menu-sub">Mesa virtual para qualquer sistema</p>
+      <div class="menu-grade">
+        <button data-menu="continuar" class="primario"><b>Continuar a mesa</b><small id="menu-mesa-atual"></small></button>
+        <button data-menu="mapa-novo"><b>Mapa novo</b><small>Em branco ou de um mapa pronto</small></button>
+        <button data-menu="manuais"><b>Manuais</b><small>Regras, classes, itens e bestiário de cada sistema</small></button>
+        <button data-menu="fichas"><b>Fichas</b><small>Criar e abrir personagens</small></button>
+        <button data-menu="online"><b>Mesas online</b><small>Entrar, criar mesa e chamar amigos</small></button>
+        <button data-menu="livros"><b>Meus livros (PDF)</b><small>Abra os PDFs que você tem, só neste aparelho</small></button>
+      </div>
+      <div id="menu-detalhe"></div>
+      <label class="menu-abrir"><input type="checkbox" id="menu-ao-abrir"> Mostrar este menu quando o Lumen abrir</label>
+    </div>
+  </div>
+  <input type="file" id="arquivo-livro" accept="application/pdf,.pdf" hidden multiple>
 
   <input type="file" id="arquivo-fundo" accept="image/*" hidden>
 

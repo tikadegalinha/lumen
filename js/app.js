@@ -1,14 +1,15 @@
 // Lumen: liga a interface (abas, chat, fichas, pacotes, compêndio) à mesa.
 import { estado, mudou, ouvir, novoId } from './store.js';
-import { rolar, avaliar, descrever, ErroDeRolagem } from './dice.js';
-import { validarPacote, novoPersonagem, calcularFicha } from './pack.js';
+import { rolar, avaliar, descrever, contextoDados, ErroDeRolagem } from './dice.js';
+import { validarPacote, novoPersonagem, calcularFicha, valorOpcao, nomeOpcao } from './pack.js';
 import { iniciarMapa } from './mapaui.js';
 import { escolherImagem } from './biblioteca.js';
 import { iniciarMestre } from './mestre.js';
 import { iniciarNuvem, NUVEM, aoMudarNuvem, souMestre, podeMexer, postarOnline, sussurrar, enviarSinal, levarFicha } from './nuvem.js';
 import { iniciarOnline, mostrarEntrega } from './onlineui.js';
+import { iniciarMenu } from './menu.js';
 
-const PACOTES_EMBUTIDOS = ['packs/exemplo-d20.json', 'packs/dnd5e-srd.json', 'packs/fate-core.json', 'packs/cairn.json', 'packs/ironsworn.json', 'packs/forged-dark.json', 'packs/orc-3acoes.json', 'packs/d100-orc.json'];
+const PACOTES_EMBUTIDOS = ['packs/exemplo-d20.json', 'packs/dnd5e-srd.json', 'packs/fate-core.json', 'packs/cairn.json', 'packs/ironsworn.json', 'packs/forged-dark.json', 'packs/orc-3acoes.json', 'packs/d100-orc.json', 'packs/fabula-ultima.json'];
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -112,16 +113,14 @@ function postar(msg) {
 }
 
 // Rola uma expressão e manda para o chat. "personagem" dá as variáveis da ficha.
-function rolarNoChat(expressao, rotulo, personagem) {
+function rolarNoChat(expressao, rotulo, personagem, extra = {}) {
   const pac = pacoteDe(personagem);
-  const vars = personagem ? calcularFicha(pac, personagem) : {};
+  const vars = { ...(personagem ? calcularFicha(pac, personagem) : {}), ...extra };
   try {
     const r = rolar(expressao, vars);
     let marca = '';
-    const primeiro = r.rolagens[0];
-    if (primeiro && pac?.dados) {
-      const natural = primeiro.dados.find(d => d.mantido)?.v;
-      const ctx = { natural, total: r.total };
+    const ctx = contextoDados(r);
+    if (r.rolagens.length && pac?.dados) {
       try { if (pac.dados.critico && avaliar(pac.dados.critico, ctx).total) marca = 'critico'; } catch { /* regra inválida */ }
       try { if (!marca && pac.dados.falha_critica && avaliar(pac.dados.falha_critica, ctx).total) marca = 'falha'; } catch { /* idem */ }
     }
@@ -129,9 +128,15 @@ function rolarNoChat(expressao, rotulo, personagem) {
       tipo: 'rolagem', autor: personagem?.nome || nomeJogador(), rotulo: rotulo || '', expressao,
       total: r.total, detalhes: r.rolagens.map(descrever), marca,
     });
+    return { ...ctx, critico: marca === 'critico' ? 1 : 0 };
   } catch (e) {
     postar({ tipo: 'erro', autor: nomeJogador(), texto: e instanceof ErroDeRolagem ? `Não consegui rolar "${expressao}": ${e.message}` : String(e) });
   }
+}
+
+// o que a rolagem de ataque passa para a fórmula de dano (ex.: Fabula Ultima usa a rolagem alta)
+function varsDoAtaque(c) {
+  return { ataque_total: c.total, ataque_maior: c.maior, ataque_menor: c.menor, ataque_d1: c.d1 ?? 0, ataque_d2: c.d2 ?? 0, ataque_natural: c.natural, ataque_critico: c.critico ? 1 : 0 };
 }
 
 function renderChat() {
@@ -259,54 +264,84 @@ function renderFicha() {
   if (!pac) { el.hidden = false; el.innerHTML = `<p>O pacote "${esc(p.pacote)}" não está instalado.</p><button data-fechar>Fechar</button>`; return; }
   const v = calcularFicha(pac, p);
   const foco = document.activeElement?.dataset?.campo;
+  const F = pac.ficha;
 
-  const grupos = new Map();
-  const noGrupo = (g, html) => { if (!grupos.has(g)) grupos.set(g, []); grupos.get(g).push(html); };
-
-  for (const a of pac.ficha.atributos) {
+  // um item da ficha (atributo, campo calculado ou recurso) em HTML
+  const atributo = (a) => {
     const val = p.valores[a.id];
+    if (a.tipo === 'caixa') return `<label class="ficha-campo caixa"><input type="checkbox" data-campo="${a.id}" ${val ? 'checked' : ''}>${esc(a.nome)}</label>`;
+    if (a.tipo === 'area') return `<label class="ficha-campo largo">${esc(a.nome)}<textarea data-campo="${a.id}" rows="${a.linhas || 3}" placeholder="${esc(a.dica || '')}">${esc(val)}</textarea></label>`;
     let input;
-    if (a.tipo === 'texto') input = `<input data-campo="${a.id}" value="${esc(val)}">`;
-    else if (a.tipo === 'caixa') { noGrupo(a.grupo || 'Ficha', `<label class="ficha-campo caixa"><input type="checkbox" data-campo="${a.id}" ${val ? 'checked' : ''}>${esc(a.nome)}</label>`); continue; }
-    else if (a.tipo === 'lista') input = `<select data-campo="${a.id}">${(a.opcoes || []).map(o => `<option ${o === val ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select>`;
-    else input = `<input type="number" data-campo="${a.id}" value="${esc(val)}" ${a.min !== undefined ? `min="${a.min}"` : ''} ${a.max !== undefined ? `max="${a.max}"` : ''}>`;
-    noGrupo(a.grupo || 'Ficha', `<label class="ficha-campo">${esc(a.nome)}${input}</label>`);
+    if (a.tipo === 'texto') input = `<input data-campo="${a.id}" value="${esc(val)}" placeholder="${esc(a.dica || '')}">`;
+    else if (a.tipo === 'lista') input = `<select data-campo="${a.id}">${(a.opcoes || []).map(o => `<option value="${esc(valorOpcao(o))}" ${String(valorOpcao(o)) === String(val) ? 'selected' : ''}>${esc(nomeOpcao(o))}</option>`).join('')}</select>`;
+    else input = `<input type="number" data-campo="${a.id}" value="${esc(val)}" ${a.min !== undefined ? `min="${a.min}"` : ''} ${a.max !== undefined ? `max="${a.max}"` : ''} ${a.passo ? `step="${a.passo}"` : ''}>`;
+    return `<label class="ficha-campo ${a.largo ? 'largo' : ''}">${esc(a.nome)}${input}</label>`;
+  };
+  const recurso = (c) => {
+    const max = v[`${c.id}_max`] ?? 0, atual = p.recursos[c.id] ?? 0;
+    const frac = max > 0 ? Math.max(0, Math.min(1, atual / max)) : 0;
+    const limite = c.alerta ? Number(v[c.alerta]) : NaN;
+    return `<div class="recurso ${!isNaN(limite) && atual <= limite ? 'alerta' : ''}"><div class="nome">${esc(c.nome)}${!isNaN(limite) ? ` <small>(crise ${limite})</small>` : ''}
+      <div class="barra"><i style="width:${frac * 100}%"></i></div></div>
+      <button data-rec="${c.id}" data-delta="-1">−</button>
+      <input type="number" data-recurso="${c.id}" value="${esc(atual)}">
+      <span>/ ${esc(max)}</span>
+      <button data-rec="${c.id}" data-delta="1">+</button></div>`;
+  };
+  const calculado = (c) => `<div class="ficha-campo calc">${esc(c.nome)}<output>${esc(fmtNum(v[c.id]))}</output></div>`;
+  const itemHtml = (id) => {
+    const a = F.atributos.find(x => x.id === id); if (a) return atributo(a);
+    const c = (F.campos || []).find(x => x.id === id); if (!c) return '';
+    return c.tipo === 'recurso' ? recurso(c) : calculado(c);
+  };
+  const ehRecurso = (id) => (F.campos || []).some(c => c.id === id && c.tipo === 'recurso');
+
+  const blocos = {
+    recursos: () => { const rs = (F.campos || []).filter(c => c.tipo === 'recurso' && !usados.has(c.id)); rs.forEach(c => usados.add(c.id)); return rs.length ? `<div class="recursos">${rs.map(recurso).join('')}</div>` : ''; },
+    municao: () => F.municoes?.length ? `<div class="ficha-grade">${F.municoes.map(m =>
+      `<label class="ficha-campo">${esc(m.nome)}<input type="number" min="0" data-municao="${esc(m.id)}" value="${esc(p.municao?.[m.id] ?? 0)}"></label>`).join('')}</div>` : '',
+    ataques: () => F.ataques?.length ? `<div class="rolagens">${F.ataques.map((a, i) =>
+      `<button data-atk-ficha="${i}" title="${esc(a.ataque)}${a.dano ? ' · dano ' + esc(a.dano) : ''}">${esc(a.nome)}${a.alcance ? ` · ${a.alcance} m` : ''}</button>`).join('')}</div>
+      <p class="ajuda">Para atacar alguém no mapa, selecione o token e escolha o ataque.</p>` : '',
+    rolagens: () => F.rolagens?.length ? `<div class="rolagens">${F.rolagens.map((r, i) =>
+      `<button data-rolar="${i}" title="${esc(r.formula)}">${esc(r.nome)}</button>`).join('')}</div>` : '',
+    condicoes: () => pac.condicoes?.length ? `<div class="condicoes">${pac.condicoes.map(c =>
+      `<button class="chip ${p.condicoes.includes(c.id) ? 'ligado' : ''}" data-cond="${esc(c.id)}" title="${esc(c.efeito || '')}">${esc(c.nome)}</button>`).join('')}</div>` : '',
+    notas: () => `<textarea data-notas>${esc(p.notas)}</textarea>`,
+  };
+  const TITULOS = { recursos: 'Recursos', municao: 'Munição', ataques: 'Ataques', rolagens: 'Rolagens', condicoes: 'Condições', notas: 'Anotações' };
+
+  const usados = new Set(), blocosUsados = new Set();
+  const secao = (titulo, corpo, cls = '') => corpo ? `<section class="${cls}">${titulo ? `<h3>${esc(titulo)}</h3>` : ''}${corpo}</section>` : '';
+  let html = '';
+  for (const sec of F.secoes || []) {
+    let corpo = '';
+    const itens = (sec.itens || []).filter(id => !usados.has(id));
+    itens.forEach(id => usados.add(id));
+    const recs = itens.filter(ehRecurso), resto = itens.filter(id => !ehRecurso(id));
+    if (resto.length) corpo += `<div class="ficha-grade" ${sec.colunas ? `style="grid-template-columns:repeat(${sec.colunas},minmax(0,1fr))"` : ''}>${resto.map(itemHtml).join('')}</div>`;
+    if (recs.length) corpo += `<div class="recursos">${recs.map(itemHtml).join('')}</div>`;
+    if (sec.bloco && !blocosUsados.has(sec.bloco)) { blocosUsados.add(sec.bloco); corpo += blocos[sec.bloco](); }
+    if (sec.texto) corpo += `<p class="ajuda">${esc(sec.texto)}</p>`;
+    html += secao(sec.titulo, corpo, sec.destaque ? 'destaque' : '');
   }
-  const recursos = [];
-  for (const c of pac.ficha.campos || []) {
-    if (c.tipo === 'recurso') {
-      const max = v[`${c.id}_max`] ?? 0, atual = p.recursos[c.id] ?? 0;
-      const frac = max > 0 ? Math.max(0, Math.min(1, atual / max)) : 0;
-      recursos.push(`<div class="recurso"><div class="nome">${esc(c.nome)}
-        <div class="barra"><i style="width:${frac * 100}%"></i></div></div>
-        <button data-rec="${c.id}" data-delta="-1">−</button>
-        <input type="number" data-recurso="${c.id}" value="${esc(atual)}">
-        <span>/ ${esc(max)}</span>
-        <button data-rec="${c.id}" data-delta="1">+</button></div>`);
-    } else {
-      noGrupo(c.grupo || 'Calculado', `<div class="ficha-campo calc">${esc(c.nome)}<output>${esc(fmtNum(v[c.id]))}</output></div>`);
-    }
-  }
+  // o que nenhuma seção pegou vai nos grupos de sempre
+  const grupos = new Map();
+  const noGrupo = (g, h) => { if (!grupos.has(g)) grupos.set(g, []); grupos.get(g).push(h); };
+  for (const a of F.atributos) if (!usados.has(a.id)) noGrupo(a.grupo || 'Ficha', atributo(a));
+  for (const c of F.campos || []) if (!usados.has(c.id) && c.tipo !== 'recurso' && !c.oculto) noGrupo(c.grupo || 'Calculado', calculado(c));
+  html += [...grupos].map(([g, itens]) => secao(g, `<div class="ficha-grade">${itens.join('')}</div>`)).join('');
+  for (const b of ['recursos', 'municao', 'ataques', 'rolagens', 'condicoes', 'notas']) if (!blocosUsados.has(b)) html += secao(TITULOS[b], blocos[b]());
 
   el.hidden = false;
   el.innerHTML = `
     <div class="ficha-topo">
       <button class="retrato" data-retrato title="Escolher retrato">${p.retrato ? `<img src="${esc(p.retrato)}" alt="">` : '🖼'}</button>
-      <input id="ficha-nome" value="${esc(p.nome)}" aria-label="Nome do personagem">
+      <div class="ficha-titulo"><input id="ficha-nome" value="${esc(p.nome)}" aria-label="Nome do personagem"><small>${esc(pac.nome)}</small></div>
       <button data-fechar title="Fechar">✕</button>
     </div>
-    ${[...grupos].map(([g, itens]) => `<section><h3>${esc(g)}</h3><div class="ficha-grade">${itens.join('')}</div></section>`).join('')}
-    ${recursos.length ? `<section><h3>Recursos</h3><div style="display:grid;gap:6px">${recursos.join('')}</div></section>` : ''}
-    ${pac.ficha.municoes?.length ? `<section><h3>Munição</h3><div class="ficha-grade">${pac.ficha.municoes.map(m =>
-      `<label class="ficha-campo">${esc(m.nome)}<input type="number" min="0" data-municao="${esc(m.id)}" value="${esc(p.municao?.[m.id] ?? 0)}"></label>`).join('')}</div></section>` : ''}
-    ${pac.ficha.ataques?.length ? `<section><h3>Ataques</h3><div class="rolagens">${pac.ficha.ataques.map((a, i) =>
-      `<button data-atk-ficha="${i}" title="${esc(a.ataque)}${a.dano ? ' · dano ' + esc(a.dano) : ''}">${esc(a.nome)}${a.alcance ? ` · ${a.alcance} m` : ''}</button>`).join('')}</div>
-      <p class="ajuda">Para atacar alguém no mapa, selecione o token e escolha o ataque.</p></section>` : ''}
-    ${pac.ficha.rolagens?.length ? `<section><h3>Rolagens</h3><div class="rolagens">${pac.ficha.rolagens.map((r, i) =>
-      `<button data-rolar="${i}" title="${esc(r.formula)}">${esc(r.nome)}</button>`).join('')}</div></section>` : ''}
-    ${pac.condicoes?.length ? `<section><h3>Condições</h3><div class="condicoes">${pac.condicoes.map(c =>
-      `<button class="chip ${p.condicoes.includes(c.id) ? 'ligado' : ''}" data-cond="${esc(c.id)}" title="${esc(c.efeito || '')}">${esc(c.nome)}</button>`).join('')}</div></section>` : ''}
-    <section><h3>Anotações</h3><textarea data-notas>${esc(p.notas)}</textarea></section>
+    ${html}
+    ${pac.aviso_ficha ? `<p class="ajuda aviso-licenca">${esc(pac.aviso_ficha)}</p>` : ''}
     <div class="linha-acoes"><button class="perigo" data-apagar>Apagar personagem</button></div>`;
   if (foco) { const f = el.querySelector(`[data-campo="${foco}"]`); f?.focus(); }
 }
@@ -330,8 +365,8 @@ $('#ficha').addEventListener('click', (e) => {
     mudou('personagens');
   } else if (d.atkFicha !== undefined) {
     const a = pacoteDe(p).ficha.ataques[Number(d.atkFicha)];
-    rolarNoChat(a.ataque, a.nome, p);
-    if (a.dano) rolarNoChat(a.dano, a.nome + ': dano', p);
+    const c = rolarNoChat(a.ataque, a.nome, p);
+    if (a.dano && c) rolarNoChat(a.dano, a.nome + ': dano', p, varsDoAtaque(c));
   } else if (d.rolar !== undefined) {
     const r = pacoteDe(p).ficha.rolagens[Number(d.rolar)];
     rolarNoChat(r.formula, r.nome, p);
@@ -382,8 +417,28 @@ $('#ficha').addEventListener('change', (e) => {
 
 // ---------- Compêndio ----------
 
-const NOMES_SECAO = { itens: 'Itens', magias: 'Magias', monstros: 'Monstros' };
-const NOMES_CAMPO = { tipo: 'Tipo', dano: 'Dano', alcance: 'Alcance', armadura: 'Armadura', custo: 'Custo', defesa: 'Defesa', vida: 'Vida', ataque: 'Ataque', municao: 'Munição' };
+const NOMES_SECAO = { itens: 'Itens', magias: 'Magias e feitiços', monstros: 'Monstros', classes: 'Classes', poderes: 'Poderes de classe', heroicos: 'Poderes heroicos', qualidades: 'Características de itens raros' };
+const NOMES_CAMPO = { tipo: 'Tipo', classe: 'Classe', categoria: 'Categoria', requisito: 'Requisitos', beneficio: 'Benefícios iniciais', poderes: 'Poderes', np: 'NP máximo',
+  pm: 'PM', alvo: 'Alvo', duracao: 'Duração', precisao: 'Precisão', dano: 'Dano', maos: 'Mãos', distancia: 'Alcance', alcance: 'Alcance', armadura: 'Armadura',
+  custo: 'Custo', defesa: 'Defesa', defesa_m: 'Def. Mágica', iniciativa: 'Iniciativa', vida: 'Vida', ataque: 'Ataque', municao: 'Munição', livro: 'Livro' };
+
+// personagem que recebe o que vem do Manual: a ficha aberta, senão o "falar como", senão o primeiro seu
+function personagemAlvo() {
+  return estado.personagens.find(p => p.id === fichaAberta) || personagemFalando()
+    || estado.personagens.find(p => (!p.dono || p.dono === NUVEM.user?.uid) && p.pacote === estado.pacoteAtivo);
+}
+// aplica um item do Manual na ficha: { campo: valor } troca, { '+campo': n } soma, { '<<campo': texto } acrescenta uma linha
+function aplicarNaFicha(p, mudancas) {
+  for (const [k, v] of Object.entries(mudancas)) {
+    if (k.startsWith('+')) p.valores[k.slice(1)] = (Number(p.valores[k.slice(1)]) || 0) + Number(v);
+    else if (k.startsWith('<<')) { const c = k.slice(2), atual = String(p.valores[c] || '').trim(); if (!atual.split('\n').includes(v)) p.valores[c] = atual ? atual + '\n' + v : v; }
+    else p.valores[k] = v;
+  }
+  // recursos novos começam cheios até o máximo novo
+  const v = calcularFicha(pacoteDe(p), p);
+  for (const c of pacoteDe(p).ficha.campos || []) if (c.tipo === 'recurso' && (p.recursos[c.id] ?? 0) > v[`${c.id}_max`]) p.recursos[c.id] = v[`${c.id}_max`];
+  mudou('personagens');
+}
 
 function renderCompendio() {
   const pac = pacoteAtivo();
@@ -401,14 +456,27 @@ function renderCompendio() {
           ${i.dano ? `<button data-comp-rolar="${esc(i.dano)}" data-rotulo="${esc(i.nome)}">Rolar dano</button>` : ''}
           ${i.ataque ? `<button data-comp-rolar="${esc(i.ataque)}" data-rotulo="${esc(i.nome)}: ataque">Rolar ataque</button>` : ''}
           ${secao === 'monstros' ? `<button data-comp-token="${esc(i.id || i.nome)}">Colocar no mapa</button>` : ''}
+          ${i.aplicar ? Object.keys(i.aplicar).map(op => `<button class="primario" data-comp-aplicar="${esc(secao)}|${esc(i.id)}|${esc(op)}">${esc(op === 'Aprender' || op === 'Vestir' ? op : 'Pôr na ficha: ' + op)}</button>`).join('') : ''}
         </div></details>`).join('')}</div>`;
   }).join('');
-  $('#lista-compendio').innerHTML = html || '<p class="ajuda">Nada no manual deste pacote.</p>';
+  const alvo = personagemAlvo();
+  const topo = (pac?.aviso_ficha ? `<p class="ajuda aviso-licenca">${esc(pac.aviso_ficha)}${pac.link_licenca ? ` <a href="${esc(pac.link_licenca)}" target="_blank" rel="noopener">Ver a licença</a>` : ''}</p>` : '')
+    + (Object.values(comp).some(l => l.some(i => i.aplicar)) ? `<p class="ajuda">${alvo ? `Os botões “Pôr na ficha” vão para <b>${esc(alvo.nome)}</b>.` : 'Crie um personagem na aba Fichas para usar os botões “Pôr na ficha”.'}</p>` : '');
+  $('#lista-compendio').innerHTML = topo + (html || '<p class="ajuda">Nada no manual deste pacote.</p>');
 }
 $('#busca-compendio').addEventListener('input', renderCompendio);
 $('#lista-compendio').addEventListener('click', (e) => {
   const d = e.target.dataset;
   if (d.compRolar) rolarNoChat(d.compRolar, d.rotulo, personagemFalando());
+  if (d.compAplicar) {
+    const [secao, id, op] = d.compAplicar.split('|');
+    const item = (pacoteAtivo()?.compendio?.[secao] || []).find(x => x.id === id);
+    const p = personagemAlvo();
+    if (!p) { avisar('Crie um personagem primeiro (aba Fichas)'); return; }
+    if (p.pacote !== estado.pacoteAtivo) { avisar(`${p.nome} é de outro sistema`); return; }
+    aplicarNaFicha(p, item.aplicar[op]);
+    avisar(`${item.nome} foi para a ficha de ${p.nome}`);
+  }
   if (d.compToken) {
     const m = (pacoteAtivo()?.compendio?.monstros || []).find(x => x.id === d.compToken || x.nome === d.compToken);
     if (m) mapa.colocarMonstro(m);
@@ -478,6 +546,10 @@ aoMudarNuvem((ev) => {
   if (ev === 'mesa' || ev === 'conta' || ev === 'membros') { aplicarPapel(); renderPersonagens(); }
 });
 iniciarNuvem();
+iniciarMenu({
+  pacotes: () => Object.values(pacotes), avisar, irParaAba, novoMapa: (p) => mapa.novoMapa(p),
+  usarPacote: (id) => { if (estado.pacoteAtivo !== id) { estado.pacoteAtivo = id; mudou('pacote'); } },
+});
 renderPacotes();
 renderChat();
 renderPersonagens();

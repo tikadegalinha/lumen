@@ -1,698 +1,834 @@
 {
-  "formato": 1,
-  "id": "orc-3acoes",
-  "nome": "Fantasia de três ações (ORC)",
-  "versao": "1.0.0",
-  "autor": "Paizo Inc. (material ORC), adaptado pelo Lumen",
-  "licenca": "Licença ORC: este produto usa material sob a ORC License, registrada na Library of Congress (TX 9-307-067) e disponível em www.paizo.com/orclicense e www.azoralaw.com/orclicense. Todas as garantias são recusadas conforme a licença. Baseado no Pathfinder Player Core © 2024 Paizo Inc. Pathfinder é marca da Paizo Inc.; este pacote não é oficial nem endossado. Nomes de mundo, personagens e marcas são Material Reservado e não estão incluídos.",
-  "descricao": "Regras do Player Core (licença ORC): três ações por turno, proficiência que cresce com o nível e graus de sucesso (sucesso crítico com 10 acima da CD).",
-  "dados": {
-    "padrao": "1d20+{mod}",
-    "critico": "natural == 20",
-    "falha_critica": "natural == 1"
-  },
-  "grade": {
-    "tipo": "quadrada",
-    "tamanho": 1.5,
-    "unidade": "m",
-    "diagonal": "1-2-1"
-  },
-  "ficha": {
-    "atributos": [
-      {
-        "id": "nivel",
-        "nome": "Nível",
-        "tipo": "numero",
-        "padrao": 1,
-        "min": 1,
-        "max": 20,
-        "grupo": "Personagem"
-      },
-      {
-        "id": "classe",
-        "nome": "Classe",
-        "tipo": "lista",
-        "opcoes": [
-          "Bardo",
-          "Clérigo",
-          "Druida",
-          "Guerreiro",
-          "Ladino",
-          "Mago",
-          "Patrulheiro",
-          "Feiticeiro",
-          "Bruxo",
-          "Campeão",
-          "Monge",
-          "Bárbaro"
-        ],
-        "grupo": "Personagem"
-      },
-      {
-        "id": "ancestralidade",
-        "nome": "Ancestralidade",
-        "tipo": "texto",
-        "grupo": "Personagem"
-      },
-      {
-        "id": "m_for",
-        "nome": "Modificador de Força",
-        "tipo": "numero",
-        "padrao": 0,
-        "min": -5,
-        "max": 7,
-        "grupo": "Atributos (modificadores)"
-      },
-      {
-        "id": "m_des",
-        "nome": "Modificador de Destreza",
-        "tipo": "numero",
-        "padrao": 0,
-        "min": -5,
-        "max": 7,
-        "grupo": "Atributos (modificadores)"
-      },
-      {
-        "id": "m_con",
-        "nome": "Modificador de Constituição",
-        "tipo": "numero",
-        "padrao": 0,
-        "min": -5,
-        "max": 7,
-        "grupo": "Atributos (modificadores)"
-      },
-      {
-        "id": "m_int",
-        "nome": "Modificador de Inteligência",
-        "tipo": "numero",
-        "padrao": 0,
-        "min": -5,
-        "max": 7,
-        "grupo": "Atributos (modificadores)"
-      },
-      {
-        "id": "m_sab",
-        "nome": "Modificador de Sabedoria",
-        "tipo": "numero",
-        "padrao": 0,
-        "min": -5,
-        "max": 7,
-        "grupo": "Atributos (modificadores)"
-      },
-      {
-        "id": "m_car",
-        "nome": "Modificador de Carisma",
-        "tipo": "numero",
-        "padrao": 0,
-        "min": -5,
-        "max": 7,
-        "grupo": "Atributos (modificadores)"
-      },
-      {
-        "id": "pv_ancestral",
-        "nome": "PV da ancestralidade",
-        "tipo": "numero",
-        "padrao": 8,
-        "grupo": "Combate"
-      },
-      {
-        "id": "pv_classe",
-        "nome": "PV da classe por nível",
-        "tipo": "numero",
-        "padrao": 10,
-        "grupo": "Combate"
-      },
-      {
-        "id": "ca_item",
-        "nome": "Bônus de item na CA (armadura)",
-        "tipo": "numero",
-        "padrao": 0,
-        "grupo": "Combate"
-      },
-      {
-        "id": "des_limite",
-        "nome": "Limite de Destreza da armadura",
-        "tipo": "numero",
-        "padrao": 5,
-        "grupo": "Combate"
-      },
-      {
-        "id": "escudo_erguido",
-        "nome": "Escudo erguido (+2)",
-        "tipo": "caixa",
-        "grupo": "Combate"
-      },
-      {
-        "id": "dureza",
-        "nome": "Resistência/redução de dano",
-        "tipo": "numero",
-        "padrao": 0,
-        "grupo": "Combate"
-      },
-      {
-        "id": "p_ca",
-        "nome": "Defesa (CA)",
-        "tipo": "numero",
-        "padrao": 2,
-        "min": 0,
-        "max": 8,
-        "grupo": "Proficiências (0, 2, 4, 6, 8)"
-      },
-      {
-        "id": "p_armas",
-        "nome": "Armas",
-        "tipo": "numero",
-        "padrao": 2,
-        "min": 0,
-        "max": 8,
-        "grupo": "Proficiências (0, 2, 4, 6, 8)"
-      },
-      {
-        "id": "p_magia",
-        "nome": "Magias",
-        "tipo": "numero",
-        "padrao": 0,
-        "min": 0,
-        "max": 8,
-        "grupo": "Proficiências (0, 2, 4, 6, 8)"
-      },
-      {
-        "id": "p_fort",
-        "nome": "Fortitude",
-        "tipo": "numero",
-        "padrao": 2,
-        "min": 0,
-        "max": 8,
-        "grupo": "Proficiências (0, 2, 4, 6, 8)"
-      },
-      {
-        "id": "p_ref",
-        "nome": "Reflexos",
-        "tipo": "numero",
-        "padrao": 2,
-        "min": 0,
-        "max": 8,
-        "grupo": "Proficiências (0, 2, 4, 6, 8)"
-      },
-      {
-        "id": "p_von",
-        "nome": "Vontade",
-        "tipo": "numero",
-        "padrao": 2,
-        "min": 0,
-        "max": 8,
-        "grupo": "Proficiências (0, 2, 4, 6, 8)"
-      },
-      {
-        "id": "p_acrobacia",
-        "nome": "Acrobacia",
-        "tipo": "numero",
-        "padrao": 0,
-        "min": 0,
-        "max": 8,
-        "grupo": "Perícias (0, 2, 4, 6, 8)"
-      },
-      {
-        "id": "p_arcanismo",
-        "nome": "Arcanismo",
-        "tipo": "numero",
-        "padrao": 0,
-        "min": 0,
-        "max": 8,
-        "grupo": "Perícias (0, 2, 4, 6, 8)"
-      },
-      {
-        "id": "p_atletismo",
-        "nome": "Atletismo",
-        "tipo": "numero",
-        "padrao": 0,
-        "min": 0,
-        "max": 8,
-        "grupo": "Perícias (0, 2, 4, 6, 8)"
-      },
-      {
-        "id": "p_diplomacia",
-        "nome": "Diplomacia",
-        "tipo": "numero",
-        "padrao": 0,
-        "min": 0,
-        "max": 8,
-        "grupo": "Perícias (0, 2, 4, 6, 8)"
-      },
-      {
-        "id": "p_dissimulacao",
-        "nome": "Dissimulação",
-        "tipo": "numero",
-        "padrao": 0,
-        "min": 0,
-        "max": 8,
-        "grupo": "Perícias (0, 2, 4, 6, 8)"
-      },
-      {
-        "id": "p_furtividade",
-        "nome": "Furtividade",
-        "tipo": "numero",
-        "padrao": 0,
-        "min": 0,
-        "max": 8,
-        "grupo": "Perícias (0, 2, 4, 6, 8)"
-      },
-      {
-        "id": "p_intimidacao",
-        "nome": "Intimidação",
-        "tipo": "numero",
-        "padrao": 0,
-        "min": 0,
-        "max": 8,
-        "grupo": "Perícias (0, 2, 4, 6, 8)"
-      },
-      {
-        "id": "p_medicina",
-        "nome": "Medicina",
-        "tipo": "numero",
-        "padrao": 0,
-        "min": 0,
-        "max": 8,
-        "grupo": "Perícias (0, 2, 4, 6, 8)"
-      },
-      {
-        "id": "p_natureza",
-        "nome": "Natureza",
-        "tipo": "numero",
-        "padrao": 0,
-        "min": 0,
-        "max": 8,
-        "grupo": "Perícias (0, 2, 4, 6, 8)"
-      },
-      {
-        "id": "p_ocultismo",
-        "nome": "Ocultismo",
-        "tipo": "numero",
-        "padrao": 0,
-        "min": 0,
-        "max": 8,
-        "grupo": "Perícias (0, 2, 4, 6, 8)"
-      },
-      {
-        "id": "p_performance",
-        "nome": "Performance",
-        "tipo": "numero",
-        "padrao": 0,
-        "min": 0,
-        "max": 8,
-        "grupo": "Perícias (0, 2, 4, 6, 8)"
-      },
-      {
-        "id": "p_percepcao",
-        "nome": "Percepção",
-        "tipo": "numero",
-        "padrao": 0,
-        "min": 0,
-        "max": 8,
-        "grupo": "Perícias (0, 2, 4, 6, 8)"
-      },
-      {
-        "id": "p_religiao",
-        "nome": "Religião",
-        "tipo": "numero",
-        "padrao": 0,
-        "min": 0,
-        "max": 8,
-        "grupo": "Perícias (0, 2, 4, 6, 8)"
-      },
-      {
-        "id": "p_ladroagem",
-        "nome": "Ladroagem",
-        "tipo": "numero",
-        "padrao": 0,
-        "min": 0,
-        "max": 8,
-        "grupo": "Perícias (0, 2, 4, 6, 8)"
-      },
-      {
-        "id": "p_sobrevivencia",
-        "nome": "Sobrevivência",
-        "tipo": "numero",
-        "padrao": 0,
-        "min": 0,
-        "max": 8,
-        "grupo": "Perícias (0, 2, 4, 6, 8)"
-      },
-      {
-        "id": "p_sociedade",
-        "nome": "Sociedade",
-        "tipo": "numero",
-        "padrao": 0,
-        "min": 0,
-        "max": 8,
-        "grupo": "Perícias (0, 2, 4, 6, 8)"
-      },
-      {
-        "id": "p_manufatura",
-        "nome": "Manufatura",
-        "tipo": "numero",
-        "padrao": 0,
-        "min": 0,
-        "max": 8,
-        "grupo": "Perícias (0, 2, 4, 6, 8)"
-      }
+ "formato": 1,
+ "id": "orc-3acoes",
+ "nome": "Fantasia de três ações (ORC)",
+ "versao": "1.0.0",
+ "autor": "Paizo Inc. (material ORC), adaptado pelo Lumen",
+ "licenca": "Licença ORC: este produto usa material sob a ORC License, registrada na Library of Congress (TX 9-307-067) e disponível em www.paizo.com/orclicense e www.azoralaw.com/orclicense. Todas as garantias são recusadas conforme a licença. Baseado no Pathfinder Player Core © 2024 Paizo Inc. Pathfinder é marca da Paizo Inc.; este pacote não é oficial nem endossado. Nomes de mundo, personagens e marcas são Material Reservado e não estão incluídos.",
+ "descricao": "Regras do Player Core (licença ORC): três ações por turno, proficiência que cresce com o nível e graus de sucesso (sucesso crítico com 10 acima da CD).",
+ "dados": {
+  "padrao": "1d20+{mod}",
+  "critico": "natural == 20",
+  "falha_critica": "natural == 1"
+ },
+ "grade": {
+  "tipo": "quadrada",
+  "tamanho": 1.5,
+  "unidade": "m",
+  "diagonal": "1-2-1"
+ },
+ "ficha": {
+  "atributos": [
+   {
+    "id": "nivel",
+    "nome": "Nível",
+    "tipo": "numero",
+    "padrao": 1,
+    "min": 1,
+    "max": 20,
+    "grupo": "Personagem"
+   },
+   {
+    "id": "classe",
+    "nome": "Classe",
+    "tipo": "lista",
+    "opcoes": [
+     "Bardo",
+     "Clérigo",
+     "Druida",
+     "Guerreiro",
+     "Ladino",
+     "Mago",
+     "Patrulheiro",
+     "Feiticeiro",
+     "Bruxo",
+     "Campeão",
+     "Monge",
+     "Bárbaro"
     ],
-    "campos": [
-      {
-        "id": "prof_ca",
-        "nome": "Prof. Defesa",
-        "formula": "if(p_ca > 0, p_ca + nivel, 0)",
-        "grupo": "Proficiência total"
-      },
-      {
-        "id": "prof_armas",
-        "nome": "Prof. Armas",
-        "formula": "if(p_armas > 0, p_armas + nivel, 0)",
-        "grupo": "Proficiência total"
-      },
-      {
-        "id": "prof_magia",
-        "nome": "Prof. Magias",
-        "formula": "if(p_magia > 0, p_magia + nivel, 0)",
-        "grupo": "Proficiência total"
-      },
-      {
-        "id": "prof_fort",
-        "nome": "Prof. Fortitude",
-        "formula": "if(p_fort > 0, p_fort + nivel, 0)",
-        "grupo": "Proficiência total"
-      },
-      {
-        "id": "prof_ref",
-        "nome": "Prof. Reflexos",
-        "formula": "if(p_ref > 0, p_ref + nivel, 0)",
-        "grupo": "Proficiência total"
-      },
-      {
-        "id": "prof_von",
-        "nome": "Prof. Vontade",
-        "formula": "if(p_von > 0, p_von + nivel, 0)",
-        "grupo": "Proficiência total"
-      },
-      {
-        "id": "ca",
-        "nome": "Classe de Armadura",
-        "formula": "10 + min(m_des, des_limite) + prof_ca + ca_item + if(escudo_erguido, 2, 0)",
-        "grupo": "Combate"
-      },
-      {
-        "id": "cd_classe",
-        "nome": "CD de classe/magia",
-        "formula": "10 + max(m_int, m_sab, m_car) + prof_magia",
-        "grupo": "Combate"
-      },
-      {
-        "id": "vida",
-        "nome": "Pontos de Vida",
-        "tipo": "recurso",
-        "max": "pv_ancestral + nivel * (pv_classe + m_con)",
-        "grupo": "Recursos"
-      },
-      {
-        "id": "heroismo",
-        "nome": "Pontos de Heroísmo",
-        "tipo": "recurso",
-        "max": "3",
-        "grupo": "Recursos"
-      }
-    ],
-    "rolagens": [
-      {
-        "nome": "Fortitude",
-        "formula": "1d20 + m_con + prof_fort"
-      },
-      {
-        "nome": "Reflexos",
-        "formula": "1d20 + m_des + prof_ref"
-      },
-      {
-        "nome": "Vontade",
-        "formula": "1d20 + m_sab + prof_von"
-      },
-      {
-        "nome": "Acrobacia",
-        "formula": "1d20 + m_des + if(p_acrobacia > 0, p_acrobacia + nivel, 0)"
-      },
-      {
-        "nome": "Arcanismo",
-        "formula": "1d20 + m_int + if(p_arcanismo > 0, p_arcanismo + nivel, 0)"
-      },
-      {
-        "nome": "Atletismo",
-        "formula": "1d20 + m_for + if(p_atletismo > 0, p_atletismo + nivel, 0)"
-      },
-      {
-        "nome": "Diplomacia",
-        "formula": "1d20 + m_car + if(p_diplomacia > 0, p_diplomacia + nivel, 0)"
-      },
-      {
-        "nome": "Dissimulação",
-        "formula": "1d20 + m_car + if(p_dissimulacao > 0, p_dissimulacao + nivel, 0)"
-      },
-      {
-        "nome": "Furtividade",
-        "formula": "1d20 + m_des + if(p_furtividade > 0, p_furtividade + nivel, 0)"
-      },
-      {
-        "nome": "Intimidação",
-        "formula": "1d20 + m_car + if(p_intimidacao > 0, p_intimidacao + nivel, 0)"
-      },
-      {
-        "nome": "Medicina",
-        "formula": "1d20 + m_sab + if(p_medicina > 0, p_medicina + nivel, 0)"
-      },
-      {
-        "nome": "Natureza",
-        "formula": "1d20 + m_sab + if(p_natureza > 0, p_natureza + nivel, 0)"
-      },
-      {
-        "nome": "Ocultismo",
-        "formula": "1d20 + m_int + if(p_ocultismo > 0, p_ocultismo + nivel, 0)"
-      },
-      {
-        "nome": "Performance",
-        "formula": "1d20 + m_car + if(p_performance > 0, p_performance + nivel, 0)"
-      },
-      {
-        "nome": "Percepção",
-        "formula": "1d20 + m_sab + if(p_percepcao > 0, p_percepcao + nivel, 0)"
-      },
-      {
-        "nome": "Religião",
-        "formula": "1d20 + m_sab + if(p_religiao > 0, p_religiao + nivel, 0)"
-      },
-      {
-        "nome": "Ladroagem",
-        "formula": "1d20 + m_des + if(p_ladroagem > 0, p_ladroagem + nivel, 0)"
-      },
-      {
-        "nome": "Sobrevivência",
-        "formula": "1d20 + m_sab + if(p_sobrevivencia > 0, p_sobrevivencia + nivel, 0)"
-      },
-      {
-        "nome": "Sociedade",
-        "formula": "1d20 + m_int + if(p_sociedade > 0, p_sociedade + nivel, 0)"
-      },
-      {
-        "nome": "Manufatura",
-        "formula": "1d20 + m_int + if(p_manufatura > 0, p_manufatura + nivel, 0)"
-      }
-    ],
-    "ataques": [
-      {
-        "nome": "Espada longa",
-        "ataque": "1d20 + m_for + prof_armas",
-        "dano": "1d8 + m_for",
-        "alcance": 1.5
-      },
-      {
-        "nome": "Espada longa (2º ataque, −5)",
-        "ataque": "1d20 + m_for + prof_armas - 5",
-        "dano": "1d8 + m_for",
-        "alcance": 1.5
-      },
-      {
-        "nome": "Espada longa (3º ataque, −10)",
-        "ataque": "1d20 + m_for + prof_armas - 10",
-        "dano": "1d8 + m_for",
-        "alcance": 1.5
-      },
-      {
-        "nome": "Arco curto",
-        "ataque": "1d20 + m_des + prof_armas",
-        "dano": "1d6",
-        "alcance": 18,
-        "municao": "flechas"
-      },
-      {
-        "nome": "Raio elétrico (truque)",
-        "ataque": "1d20 + max(m_int, m_sab, m_car) + prof_magia",
-        "dano": "2d4",
-        "alcance": 36
-      }
-    ],
-    "municoes": [
-      {
-        "id": "flechas",
-        "nome": "Flechas",
-        "padrao": 20
-      }
-    ]
-  },
-  "condicoes": [
-    {
-      "id": "agarrado",
-      "nome": "Agarrado",
-      "efeito": "Desprevenido e imobilizado."
-    },
-    {
-      "id": "amedrontado",
-      "nome": "Amedrontado",
-      "efeito": "−X em testes e CDs; diminui 1 por turno."
-    },
-    {
-      "id": "cego",
-      "nome": "Cego",
-      "efeito": "Tudo está oculto para você; desprevenido."
-    },
-    {
-      "id": "caido",
-      "nome": "Caído",
-      "efeito": "−2 em ataques; desprevenido."
-    },
-    {
-      "id": "desprevenido",
-      "nome": "Desprevenido",
-      "efeito": "−2 na CA."
-    },
-    {
-      "id": "enjoado",
-      "nome": "Enjoado",
-      "efeito": "−X em testes e CDs; não pode beber nem comer."
-    },
-    {
-      "id": "fraco",
-      "nome": "Fraco",
-      "efeito": "−X em testes de Força e dano."
-    },
-    {
-      "id": "lento",
-      "nome": "Lento",
-      "efeito": "Perde X ações por turno."
-    },
-    {
-      "id": "acelerado",
-      "nome": "Acelerado",
-      "efeito": "Ganha 1 ação extra limitada."
-    },
-    {
-      "id": "atordoado",
-      "nome": "Atordoado",
-      "efeito": "Perde ações."
-    },
-    {
-      "id": "inconsciente",
-      "nome": "Inconsciente",
-      "efeito": "−4 na CA, Percepção e Reflexos; cego e desprevenido."
-    },
-    {
-      "id": "morrendo",
-      "nome": "Morrendo",
-      "efeito": "Salvaguardas de recuperação; morre em morrendo 4."
-    },
-    {
-      "id": "ferido",
-      "nome": "Ferido",
-      "efeito": "Aumenta o valor de morrendo quando cair de novo."
-    },
-    {
-      "id": "oculto",
-      "nome": "Oculto",
-      "efeito": "Teste simples CD 5 para ser atingido."
-    },
-    {
-      "id": "escondido",
-      "nome": "Escondido",
-      "efeito": "Teste simples CD 11 para ser atingido."
-    }
+    "grupo": "Personagem"
+   },
+   {
+    "id": "ancestralidade",
+    "nome": "Ancestralidade",
+    "tipo": "texto",
+    "grupo": "Personagem"
+   },
+   {
+    "id": "m_for",
+    "nome": "Modificador de Força",
+    "tipo": "numero",
+    "padrao": 0,
+    "min": -5,
+    "max": 7,
+    "grupo": "Atributos (modificadores)"
+   },
+   {
+    "id": "m_des",
+    "nome": "Modificador de Destreza",
+    "tipo": "numero",
+    "padrao": 0,
+    "min": -5,
+    "max": 7,
+    "grupo": "Atributos (modificadores)"
+   },
+   {
+    "id": "m_con",
+    "nome": "Modificador de Constituição",
+    "tipo": "numero",
+    "padrao": 0,
+    "min": -5,
+    "max": 7,
+    "grupo": "Atributos (modificadores)"
+   },
+   {
+    "id": "m_int",
+    "nome": "Modificador de Inteligência",
+    "tipo": "numero",
+    "padrao": 0,
+    "min": -5,
+    "max": 7,
+    "grupo": "Atributos (modificadores)"
+   },
+   {
+    "id": "m_sab",
+    "nome": "Modificador de Sabedoria",
+    "tipo": "numero",
+    "padrao": 0,
+    "min": -5,
+    "max": 7,
+    "grupo": "Atributos (modificadores)"
+   },
+   {
+    "id": "m_car",
+    "nome": "Modificador de Carisma",
+    "tipo": "numero",
+    "padrao": 0,
+    "min": -5,
+    "max": 7,
+    "grupo": "Atributos (modificadores)"
+   },
+   {
+    "id": "pv_ancestral",
+    "nome": "PV da ancestralidade",
+    "tipo": "numero",
+    "padrao": 8,
+    "grupo": "Combate"
+   },
+   {
+    "id": "pv_classe",
+    "nome": "PV da classe por nível",
+    "tipo": "numero",
+    "padrao": 10,
+    "grupo": "Combate"
+   },
+   {
+    "id": "ca_item",
+    "nome": "Bônus de item na CA (armadura)",
+    "tipo": "numero",
+    "padrao": 0,
+    "grupo": "Combate"
+   },
+   {
+    "id": "des_limite",
+    "nome": "Limite de Destreza da armadura",
+    "tipo": "numero",
+    "padrao": 5,
+    "grupo": "Combate"
+   },
+   {
+    "id": "escudo_erguido",
+    "nome": "Escudo erguido (+2)",
+    "tipo": "caixa",
+    "grupo": "Combate"
+   },
+   {
+    "id": "dureza",
+    "nome": "Resistência/redução de dano",
+    "tipo": "numero",
+    "padrao": 0,
+    "grupo": "Combate"
+   },
+   {
+    "id": "p_ca",
+    "nome": "Defesa (CA)",
+    "tipo": "numero",
+    "padrao": 2,
+    "min": 0,
+    "max": 8,
+    "grupo": "Proficiências (0, 2, 4, 6, 8)"
+   },
+   {
+    "id": "p_armas",
+    "nome": "Armas",
+    "tipo": "numero",
+    "padrao": 2,
+    "min": 0,
+    "max": 8,
+    "grupo": "Proficiências (0, 2, 4, 6, 8)"
+   },
+   {
+    "id": "p_magia",
+    "nome": "Magias",
+    "tipo": "numero",
+    "padrao": 0,
+    "min": 0,
+    "max": 8,
+    "grupo": "Proficiências (0, 2, 4, 6, 8)"
+   },
+   {
+    "id": "p_fort",
+    "nome": "Fortitude",
+    "tipo": "numero",
+    "padrao": 2,
+    "min": 0,
+    "max": 8,
+    "grupo": "Proficiências (0, 2, 4, 6, 8)"
+   },
+   {
+    "id": "p_ref",
+    "nome": "Reflexos",
+    "tipo": "numero",
+    "padrao": 2,
+    "min": 0,
+    "max": 8,
+    "grupo": "Proficiências (0, 2, 4, 6, 8)"
+   },
+   {
+    "id": "p_von",
+    "nome": "Vontade",
+    "tipo": "numero",
+    "padrao": 2,
+    "min": 0,
+    "max": 8,
+    "grupo": "Proficiências (0, 2, 4, 6, 8)"
+   },
+   {
+    "id": "p_acrobacia",
+    "nome": "Acrobacia",
+    "tipo": "numero",
+    "padrao": 0,
+    "min": 0,
+    "max": 8,
+    "grupo": "Perícias (0, 2, 4, 6, 8)"
+   },
+   {
+    "id": "p_arcanismo",
+    "nome": "Arcanismo",
+    "tipo": "numero",
+    "padrao": 0,
+    "min": 0,
+    "max": 8,
+    "grupo": "Perícias (0, 2, 4, 6, 8)"
+   },
+   {
+    "id": "p_atletismo",
+    "nome": "Atletismo",
+    "tipo": "numero",
+    "padrao": 0,
+    "min": 0,
+    "max": 8,
+    "grupo": "Perícias (0, 2, 4, 6, 8)"
+   },
+   {
+    "id": "p_diplomacia",
+    "nome": "Diplomacia",
+    "tipo": "numero",
+    "padrao": 0,
+    "min": 0,
+    "max": 8,
+    "grupo": "Perícias (0, 2, 4, 6, 8)"
+   },
+   {
+    "id": "p_dissimulacao",
+    "nome": "Dissimulação",
+    "tipo": "numero",
+    "padrao": 0,
+    "min": 0,
+    "max": 8,
+    "grupo": "Perícias (0, 2, 4, 6, 8)"
+   },
+   {
+    "id": "p_furtividade",
+    "nome": "Furtividade",
+    "tipo": "numero",
+    "padrao": 0,
+    "min": 0,
+    "max": 8,
+    "grupo": "Perícias (0, 2, 4, 6, 8)"
+   },
+   {
+    "id": "p_intimidacao",
+    "nome": "Intimidação",
+    "tipo": "numero",
+    "padrao": 0,
+    "min": 0,
+    "max": 8,
+    "grupo": "Perícias (0, 2, 4, 6, 8)"
+   },
+   {
+    "id": "p_medicina",
+    "nome": "Medicina",
+    "tipo": "numero",
+    "padrao": 0,
+    "min": 0,
+    "max": 8,
+    "grupo": "Perícias (0, 2, 4, 6, 8)"
+   },
+   {
+    "id": "p_natureza",
+    "nome": "Natureza",
+    "tipo": "numero",
+    "padrao": 0,
+    "min": 0,
+    "max": 8,
+    "grupo": "Perícias (0, 2, 4, 6, 8)"
+   },
+   {
+    "id": "p_ocultismo",
+    "nome": "Ocultismo",
+    "tipo": "numero",
+    "padrao": 0,
+    "min": 0,
+    "max": 8,
+    "grupo": "Perícias (0, 2, 4, 6, 8)"
+   },
+   {
+    "id": "p_performance",
+    "nome": "Performance",
+    "tipo": "numero",
+    "padrao": 0,
+    "min": 0,
+    "max": 8,
+    "grupo": "Perícias (0, 2, 4, 6, 8)"
+   },
+   {
+    "id": "p_percepcao",
+    "nome": "Percepção",
+    "tipo": "numero",
+    "padrao": 0,
+    "min": 0,
+    "max": 8,
+    "grupo": "Perícias (0, 2, 4, 6, 8)"
+   },
+   {
+    "id": "p_religiao",
+    "nome": "Religião",
+    "tipo": "numero",
+    "padrao": 0,
+    "min": 0,
+    "max": 8,
+    "grupo": "Perícias (0, 2, 4, 6, 8)"
+   },
+   {
+    "id": "p_ladroagem",
+    "nome": "Ladroagem",
+    "tipo": "numero",
+    "padrao": 0,
+    "min": 0,
+    "max": 8,
+    "grupo": "Perícias (0, 2, 4, 6, 8)"
+   },
+   {
+    "id": "p_sobrevivencia",
+    "nome": "Sobrevivência",
+    "tipo": "numero",
+    "padrao": 0,
+    "min": 0,
+    "max": 8,
+    "grupo": "Perícias (0, 2, 4, 6, 8)"
+   },
+   {
+    "id": "p_sociedade",
+    "nome": "Sociedade",
+    "tipo": "numero",
+    "padrao": 0,
+    "min": 0,
+    "max": 8,
+    "grupo": "Perícias (0, 2, 4, 6, 8)"
+   },
+   {
+    "id": "p_manufatura",
+    "nome": "Manufatura",
+    "tipo": "numero",
+    "padrao": 0,
+    "min": 0,
+    "max": 8,
+    "grupo": "Perícias (0, 2, 4, 6, 8)"
+   },
+   {
+    "id": "talentos",
+    "nome": "Talentos (ancestralidade, classe, perícia, gerais)",
+    "tipo": "area",
+    "linhas": 5,
+    "dica": ""
+   },
+   {
+    "id": "equipamento",
+    "nome": "Equipamento e moedas",
+    "tipo": "area",
+    "linhas": 3,
+    "dica": ""
+   },
+   {
+    "id": "magias",
+    "nome": "Magias e foco",
+    "tipo": "area",
+    "linhas": 3,
+    "dica": ""
+   }
   ],
-  "combate": {
-    "iniciativa": "1d20 + m_sab + if(p_percepcao > 0, p_percepcao + nivel, 0)",
-    "ordem": "maior_primeiro",
-    "turno": {
-      "acoes": 3,
-      "reacoes": 1
-    },
-    "vida": "vida",
-    "defesa": "ca",
-    "armadura": "dureza",
-    "acerto": "natural != 1 && (natural == 20 || ataque >= defesa)",
-    "dano": "max(0, dano - armadura)",
-    "critico": "natural == 20",
-    "dano_critico": "dano * 2",
-    "cobertura": {
-      "meia": 1,
-      "tres_quartos": 2,
-      "total": 4
-    },
-    "municao": true
-  },
-  "compendio": {
-    "itens": [],
-    "magias": [
-      {
-        "id": "cura",
-        "nome": "Cura",
-        "custo": "1 a 3 ações",
-        "dano": "1d8",
-        "texto": "Recupera 1d8 PV por nível da magia (2 ações: à distância, +8)."
-      },
-      {
-        "id": "bola_fogo",
-        "nome": "Bola de Fogo",
-        "custo": "2 ações, 3º nível",
-        "alcance": 150,
-        "dano": "6d6",
-        "area": {
-          "forma": "circulo",
-          "raio": 6
-        },
-        "texto": "Salvaguarda básica de Reflexos."
-      }
+  "campos": [
+   {
+    "id": "prof_ca",
+    "nome": "Prof. Defesa",
+    "formula": "if(p_ca > 0, p_ca + nivel, 0)",
+    "grupo": "Proficiência total"
+   },
+   {
+    "id": "prof_armas",
+    "nome": "Prof. Armas",
+    "formula": "if(p_armas > 0, p_armas + nivel, 0)",
+    "grupo": "Proficiência total"
+   },
+   {
+    "id": "prof_magia",
+    "nome": "Prof. Magias",
+    "formula": "if(p_magia > 0, p_magia + nivel, 0)",
+    "grupo": "Proficiência total"
+   },
+   {
+    "id": "prof_fort",
+    "nome": "Prof. Fortitude",
+    "formula": "if(p_fort > 0, p_fort + nivel, 0)",
+    "grupo": "Proficiência total"
+   },
+   {
+    "id": "prof_ref",
+    "nome": "Prof. Reflexos",
+    "formula": "if(p_ref > 0, p_ref + nivel, 0)",
+    "grupo": "Proficiência total"
+   },
+   {
+    "id": "prof_von",
+    "nome": "Prof. Vontade",
+    "formula": "if(p_von > 0, p_von + nivel, 0)",
+    "grupo": "Proficiência total"
+   },
+   {
+    "id": "ca",
+    "nome": "Classe de Armadura",
+    "formula": "10 + min(m_des, des_limite) + prof_ca + ca_item + if(escudo_erguido, 2, 0)",
+    "grupo": "Combate"
+   },
+   {
+    "id": "cd_classe",
+    "nome": "CD de classe/magia",
+    "formula": "10 + max(m_int, m_sab, m_car) + prof_magia",
+    "grupo": "Combate"
+   },
+   {
+    "id": "vida",
+    "nome": "Pontos de Vida",
+    "tipo": "recurso",
+    "max": "pv_ancestral + nivel * (pv_classe + m_con)",
+    "grupo": "Recursos"
+   },
+   {
+    "id": "heroismo",
+    "nome": "Pontos de Heroísmo",
+    "tipo": "recurso",
+    "max": "3",
+    "grupo": "Recursos"
+   }
+  ],
+  "rolagens": [
+   {
+    "nome": "Fortitude",
+    "formula": "1d20 + m_con + prof_fort"
+   },
+   {
+    "nome": "Reflexos",
+    "formula": "1d20 + m_des + prof_ref"
+   },
+   {
+    "nome": "Vontade",
+    "formula": "1d20 + m_sab + prof_von"
+   },
+   {
+    "nome": "Acrobacia",
+    "formula": "1d20 + m_des + if(p_acrobacia > 0, p_acrobacia + nivel, 0)"
+   },
+   {
+    "nome": "Arcanismo",
+    "formula": "1d20 + m_int + if(p_arcanismo > 0, p_arcanismo + nivel, 0)"
+   },
+   {
+    "nome": "Atletismo",
+    "formula": "1d20 + m_for + if(p_atletismo > 0, p_atletismo + nivel, 0)"
+   },
+   {
+    "nome": "Diplomacia",
+    "formula": "1d20 + m_car + if(p_diplomacia > 0, p_diplomacia + nivel, 0)"
+   },
+   {
+    "nome": "Dissimulação",
+    "formula": "1d20 + m_car + if(p_dissimulacao > 0, p_dissimulacao + nivel, 0)"
+   },
+   {
+    "nome": "Furtividade",
+    "formula": "1d20 + m_des + if(p_furtividade > 0, p_furtividade + nivel, 0)"
+   },
+   {
+    "nome": "Intimidação",
+    "formula": "1d20 + m_car + if(p_intimidacao > 0, p_intimidacao + nivel, 0)"
+   },
+   {
+    "nome": "Medicina",
+    "formula": "1d20 + m_sab + if(p_medicina > 0, p_medicina + nivel, 0)"
+   },
+   {
+    "nome": "Natureza",
+    "formula": "1d20 + m_sab + if(p_natureza > 0, p_natureza + nivel, 0)"
+   },
+   {
+    "nome": "Ocultismo",
+    "formula": "1d20 + m_int + if(p_ocultismo > 0, p_ocultismo + nivel, 0)"
+   },
+   {
+    "nome": "Performance",
+    "formula": "1d20 + m_car + if(p_performance > 0, p_performance + nivel, 0)"
+   },
+   {
+    "nome": "Percepção",
+    "formula": "1d20 + m_sab + if(p_percepcao > 0, p_percepcao + nivel, 0)"
+   },
+   {
+    "nome": "Religião",
+    "formula": "1d20 + m_sab + if(p_religiao > 0, p_religiao + nivel, 0)"
+   },
+   {
+    "nome": "Ladroagem",
+    "formula": "1d20 + m_des + if(p_ladroagem > 0, p_ladroagem + nivel, 0)"
+   },
+   {
+    "nome": "Sobrevivência",
+    "formula": "1d20 + m_sab + if(p_sobrevivencia > 0, p_sobrevivencia + nivel, 0)"
+   },
+   {
+    "nome": "Sociedade",
+    "formula": "1d20 + m_int + if(p_sociedade > 0, p_sociedade + nivel, 0)"
+   },
+   {
+    "nome": "Manufatura",
+    "formula": "1d20 + m_int + if(p_manufatura > 0, p_manufatura + nivel, 0)"
+   }
+  ],
+  "ataques": [
+   {
+    "nome": "Espada longa",
+    "ataque": "1d20 + m_for + prof_armas",
+    "dano": "1d8 + m_for",
+    "alcance": 1.5
+   },
+   {
+    "nome": "Espada longa (2º ataque, −5)",
+    "ataque": "1d20 + m_for + prof_armas - 5",
+    "dano": "1d8 + m_for",
+    "alcance": 1.5
+   },
+   {
+    "nome": "Espada longa (3º ataque, −10)",
+    "ataque": "1d20 + m_for + prof_armas - 10",
+    "dano": "1d8 + m_for",
+    "alcance": 1.5
+   },
+   {
+    "nome": "Arco curto",
+    "ataque": "1d20 + m_des + prof_armas",
+    "dano": "1d6",
+    "alcance": 18,
+    "municao": "flechas"
+   },
+   {
+    "nome": "Raio elétrico (truque)",
+    "ataque": "1d20 + max(m_int, m_sab, m_car) + prof_magia",
+    "dano": "2d4",
+    "alcance": 36
+   }
+  ],
+  "municoes": [
+   {
+    "id": "flechas",
+    "nome": "Flechas",
+    "padrao": 20
+   }
+  ],
+  "secoes": [
+   {
+    "titulo": "Personagem",
+    "itens": [
+     "ancestralidade",
+     "classe",
+     "nivel"
     ],
-    "monstros": [
-      {
-        "id": "goblin",
-        "nome": "Goblin guerreiro",
-        "vida": 6,
-        "defesa": 16,
-        "ataque": "1d20+8",
-        "dano": "1d6",
-        "texto": "Nível −1."
-      },
-      {
-        "id": "lobo",
-        "nome": "Lobo",
-        "vida": 24,
-        "defesa": 15,
-        "ataque": "1d20+7",
-        "dano": "1d6+2",
-        "texto": "Nível 1. Derruba alvos desprevenidos."
-      },
-      {
-        "id": "ogro",
-        "nome": "Ogro guerreiro",
-        "vida": 50,
-        "defesa": 17,
-        "ataque": "1d20+10",
-        "dano": "1d12+7",
-        "texto": "Nível 3."
-      }
+    "colunas": 3
+   },
+   {
+    "titulo": "Atributos",
+    "itens": [
+     "m_for",
+     "m_des",
+     "m_con",
+     "m_int",
+     "m_sab",
+     "m_car"
+    ],
+    "colunas": 6
+   },
+   {
+    "titulo": "Defesas e vida",
+    "itens": [
+     "ca",
+     "vida",
+     "heroismo",
+     "cd_classe",
+     "pv_ancestral",
+     "pv_classe",
+     "ca_item",
+     "des_limite",
+     "escudo_erguido",
+     "dureza"
+    ],
+    "colunas": 3,
+    "destaque": true
+   },
+   {
+    "titulo": "Proficiências",
+    "itens": [
+     "p_ca",
+     "p_armas",
+     "p_magia",
+     "p_fort",
+     "p_ref",
+     "p_von",
+     "prof_ca",
+     "prof_armas",
+     "prof_magia",
+     "prof_fort",
+     "prof_ref",
+     "prof_von"
+    ],
+    "colunas": 3
+   },
+   {
+    "titulo": "Perícias",
+    "itens": [
+     "p_acrobacia",
+     "p_arcanismo",
+     "p_atletismo",
+     "p_diplomacia",
+     "p_dissimulacao",
+     "p_furtividade",
+     "p_intimidacao",
+     "p_medicina",
+     "p_natureza",
+     "p_ocultismo",
+     "p_performance",
+     "p_percepcao",
+     "p_religiao",
+     "p_ladroagem",
+     "p_sobrevivencia",
+     "p_sociedade",
+     "p_manufatura"
+    ],
+    "colunas": 3
+   },
+   {
+    "titulo": "Testes",
+    "bloco": "rolagens"
+   },
+   {
+    "titulo": "Golpes",
+    "bloco": "ataques"
+   },
+   {
+    "titulo": "Talentos",
+    "itens": [
+     "talentos"
     ]
+   },
+   {
+    "titulo": "Magias",
+    "itens": [
+     "magias"
+    ]
+   },
+   {
+    "titulo": "Equipamento",
+    "itens": [
+     "equipamento"
+    ]
+   },
+   {
+    "titulo": "Condições",
+    "bloco": "condicoes"
+   },
+   {
+    "titulo": "Anotações",
+    "bloco": "notas"
+   }
+  ]
+ },
+ "condicoes": [
+  {
+   "id": "agarrado",
+   "nome": "Agarrado",
+   "efeito": "Desprevenido e imobilizado."
+  },
+  {
+   "id": "amedrontado",
+   "nome": "Amedrontado",
+   "efeito": "−X em testes e CDs; diminui 1 por turno."
+  },
+  {
+   "id": "cego",
+   "nome": "Cego",
+   "efeito": "Tudo está oculto para você; desprevenido."
+  },
+  {
+   "id": "caido",
+   "nome": "Caído",
+   "efeito": "−2 em ataques; desprevenido."
+  },
+  {
+   "id": "desprevenido",
+   "nome": "Desprevenido",
+   "efeito": "−2 na CA."
+  },
+  {
+   "id": "enjoado",
+   "nome": "Enjoado",
+   "efeito": "−X em testes e CDs; não pode beber nem comer."
+  },
+  {
+   "id": "fraco",
+   "nome": "Fraco",
+   "efeito": "−X em testes de Força e dano."
+  },
+  {
+   "id": "lento",
+   "nome": "Lento",
+   "efeito": "Perde X ações por turno."
+  },
+  {
+   "id": "acelerado",
+   "nome": "Acelerado",
+   "efeito": "Ganha 1 ação extra limitada."
+  },
+  {
+   "id": "atordoado",
+   "nome": "Atordoado",
+   "efeito": "Perde ações."
+  },
+  {
+   "id": "inconsciente",
+   "nome": "Inconsciente",
+   "efeito": "−4 na CA, Percepção e Reflexos; cego e desprevenido."
+  },
+  {
+   "id": "morrendo",
+   "nome": "Morrendo",
+   "efeito": "Salvaguardas de recuperação; morre em morrendo 4."
+  },
+  {
+   "id": "ferido",
+   "nome": "Ferido",
+   "efeito": "Aumenta o valor de morrendo quando cair de novo."
+  },
+  {
+   "id": "oculto",
+   "nome": "Oculto",
+   "efeito": "Teste simples CD 5 para ser atingido."
+  },
+  {
+   "id": "escondido",
+   "nome": "Escondido",
+   "efeito": "Teste simples CD 11 para ser atingido."
   }
+ ],
+ "combate": {
+  "iniciativa": "1d20 + m_sab + if(p_percepcao > 0, p_percepcao + nivel, 0)",
+  "ordem": "maior_primeiro",
+  "turno": {
+   "acoes": 3,
+   "reacoes": 1
+  },
+  "vida": "vida",
+  "defesa": "ca",
+  "armadura": "dureza",
+  "acerto": "natural != 1 && (natural == 20 || ataque >= defesa)",
+  "dano": "max(0, dano - armadura)",
+  "critico": "natural == 20",
+  "dano_critico": "dano * 2",
+  "cobertura": {
+   "meia": 1,
+   "tres_quartos": 2,
+   "total": 4
+  },
+  "municao": true
+ },
+ "compendio": {
+  "itens": [],
+  "magias": [
+   {
+    "id": "cura",
+    "nome": "Cura",
+    "custo": "1 a 3 ações",
+    "dano": "1d8",
+    "texto": "Recupera 1d8 PV por nível da magia (2 ações: à distância, +8)."
+   },
+   {
+    "id": "bola_fogo",
+    "nome": "Bola de Fogo",
+    "custo": "2 ações, 3º nível",
+    "alcance": 150,
+    "dano": "6d6",
+    "area": {
+     "forma": "circulo",
+     "raio": 6
+    },
+    "texto": "Salvaguarda básica de Reflexos."
+   }
+  ],
+  "monstros": [
+   {
+    "id": "goblin",
+    "nome": "Goblin guerreiro",
+    "vida": 6,
+    "defesa": 16,
+    "ataque": "1d20+8",
+    "dano": "1d6",
+    "texto": "Nível −1."
+   },
+   {
+    "id": "lobo",
+    "nome": "Lobo",
+    "vida": 24,
+    "defesa": 15,
+    "ataque": "1d20+7",
+    "dano": "1d6+2",
+    "texto": "Nível 1. Derruba alvos desprevenidos."
+   },
+   {
+    "id": "ogro",
+    "nome": "Ogro guerreiro",
+    "vida": 50,
+    "defesa": 17,
+    "ataque": "1d20+10",
+    "dano": "1d12+7",
+    "texto": "Nível 3."
+   }
+  ]
+ }
 }

@@ -97,3 +97,15 @@ test('quantidade de dados vinda da ficha: {caçar}d6kh1', () => {
   assert.equal(rolar('{acao}d6', { acao: 0 }, seq(5)).total, 0);
   assert.deepEqual(variaveis('{acao}d6kh1 + bonus').sort(), ['acao', 'bonus']);
 });
+
+test('faces do dado vindas da ficha e contexto de crítico', async () => {
+  const { rolar, contextoDados, avaliar } = await import('../js/dice.js');
+  const seq = [6, 6]; const rng = () => seq.shift();
+  const r = rolar('1d{a} + 1d{b}', { a: 8, b: 10 }, rng);
+  assert.equal(r.total, 12);
+  assert.equal(r.rolagens[0].notacao, '1d8');
+  const cx = contextoDados(r);
+  assert.equal(cx.iguais, 1); assert.equal(cx.maior, 6);
+  assert.equal(avaliar('iguais && menor >= 6', cx).total, 1);
+  assert.throws(() => rolar('1d{x}', {}));
+});

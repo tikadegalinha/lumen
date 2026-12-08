@@ -3,7 +3,7 @@ import { estado, mudou, novoId } from './store.js';
 import { criarMesa, normalizarMapa, CORES, CHAOS, FORMAS, DESENHO } from './mesa.js';
 import { escolherMapa, escolherImagem, reduzirImagem } from './biblioteca.js';
 import { calcularFicha } from './pack.js';
-import { rolar, avaliar, descrever } from './dice.js';
+import { rolar, avaliar, descrever, contextoDados } from './dice.js';
 import { cobertura, paredesDe } from './visao.js';
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -365,17 +365,18 @@ export function iniciarMapa(D) {
 
     let ra;
     try { ra = rolar(atk.ataque, va); } catch (e) { D.avisar(e.message); return; }
-    const natural = ra.rolagens[0]?.dados.find(x => x.mantido)?.v;
+    const cx = contextoDados(ra), natural = cx.natural;
     const defBase = vb ? vb[cb.defesa] : alvo.defesa;
     const defesa = defBase === undefined ? null : Number(defBase) + (Number(bonus) || 0);
     const ev = (f, ctx, padrao) => { try { return f ? avaliar(f, ctx).total : padrao; } catch { return padrao; } };
-    const critico = !!ev(cb.critico, { natural, ataque: ra.total }, 0);
-    const acertou = defesa === null ? true : !!ev(cb.acerto || 'ataque >= defesa', { ataque: ra.total, defesa, natural }, ra.total >= defesa);
+    const critico = !!ev(cb.critico, { ...cx, ataque: ra.total }, 0);
+    const falha = !!ev(cb.falha_critica, { ...cx, ataque: ra.total }, 0);
+    const acertou = falha ? false : defesa === null ? true : !!ev(cb.acerto || 'ataque >= defesa', { ...cx, ataque: ra.total, defesa, critico: critico ? 1 : 0 }, ra.total >= defesa);
     const detalhes = ra.rolagens.map(descrever);
     let resultado = '', danoFinal = null;
     if (acertou && atk.dano) {
       try {
-        const rd = rolar(atk.dano, va);
+        const rd = rolar(atk.dano, { ...va, ataque_total: ra.total, ataque_maior: cx.maior, ataque_menor: cx.menor, ataque_d1: cx.d1 ?? 0, ataque_d2: cx.d2 ?? 0, ataque_natural: natural, ataque_critico: critico ? 1 : 0 });
         detalhes.push('dano: ' + rd.rolagens.map(descrever).join(' + ') + ` = ${rd.total}`);
         let dano = rd.total;
         if (critico && cb.dano_critico) dano = ev(cb.dano_critico, { dano }, dano);
@@ -384,7 +385,7 @@ export function iniciarMapa(D) {
         resultado = `Acertou${critico ? ' (crítico!)' : ''}: ${final} de dano${armadura ? ` (armadura ${armadura})` : ''}.`;
         danoFinal = final;
       } catch (e) { resultado = 'Acertou, mas o dano não rolou: ' + e.message; }
-    } else resultado = acertou ? 'Acertou.' : `Errou${defesa !== null ? ` (defesa ${defesa})` : ''}.`;
+    } else resultado = acertou ? 'Acertou.' : falha ? 'Falha crítica.' : `Errou${defesa !== null ? ` (defesa ${defesa})` : ''}.`;
     D.postar({ tipo: 'rolagem', autor: a.nome, rotulo: `${atk.nome} em ${alvo.nome}${cob !== 'nenhuma' ? ' · cobertura ' + ({ meia: 'meia', tres_quartos: 'três quartos' })[cob] : ''}`,
       expressao: atk.ataque, total: ra.total, detalhes: [...detalhes, resultado], marca: critico ? 'critico' : acertou ? '' : 'falha' });
     if (danoFinal !== null && vidaDoToken(alvo)) aplicarVida(alvo, -danoFinal);
@@ -484,6 +485,22 @@ export function iniciarMapa(D) {
     if (tipo === 'mesa') renderOpcoes();
   }
 
+  // mapa novo: guarda o atual como cena (se tiver algo) e começa outro, em branco ou de um mapa pronto
+  function novoMapa(pronto) {
+    const C = estado.mesa;
+    if (C.tokens.length || C.des.length || C.fundo) {
+      estado.cenas.push({ id: novoId('c'), nome: `Mapa guardado em ${new Date().toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' })}`, cfg: JSON.parse(JSON.stringify(C)) });
+      mudou('cenas');
+    }
+    const base = normalizarMapa({});
+    const aplicar = (m) => {
+      estado.mesa = m ? normalizarMapa({ ...base, fundo: m.arquivo, fundoNome: m.nome, cols: m.cols, rows: m.rows }) : base;
+      mesa.selecionar([]); mudou('mesa'); mesa.enquadrar();
+      D.avisar(m ? `Mapa novo: ${m.nome}` : 'Mapa novo em branco. O anterior ficou guardado em Cenas.');
+    };
+    if (pronto) escolherMapa(aplicar); else aplicar(null);
+  }
+
   renderMontar(); renderCombate(); usarModo('mover');
-  return { mesa, aoMudar, colocarMonstro, entrarNoCombate };
+  return { mesa, aoMudar, colocarMonstro, entrarNoCombate, novoMapa };
 }

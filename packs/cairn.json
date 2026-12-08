@@ -1,267 +1,347 @@
 {
-  "formato": 1,
-  "id": "cairn",
-  "nome": "Cairn",
-  "versao": "1.0.0",
-  "autor": "Yochai Gal, adaptado pelo Lumen",
-  "licenca": "CC BY-SA 4.0. Cairn é de Yochai Gal (cairnrpg.com) e está sob a Creative Commons Attribution-ShareAlike 4.0. Este pacote também é CC BY-SA 4.0.",
-  "descricao": "Salvaguarda: role 1d20 e passe se tirar igual ou menos que o atributo. Ataques sempre acertam: role o dano e tire a armadura.",
-  "dados": {
-    "padrao": "1d20"
-  },
-  "grade": {
-    "tipo": "quadrada",
-    "tamanho": 1.5,
-    "unidade": "m",
-    "diagonal": "1"
-  },
-  "ficha": {
-    "atributos": [
-      {
-        "id": "forca",
-        "nome": "Força (FOR)",
-        "tipo": "numero",
-        "padrao": 10,
-        "min": 0,
-        "max": 18,
-        "grupo": "Atributos"
-      },
-      {
-        "id": "destreza",
-        "nome": "Destreza (DES)",
-        "tipo": "numero",
-        "padrao": 10,
-        "min": 0,
-        "max": 18,
-        "grupo": "Atributos"
-      },
-      {
-        "id": "vontade",
-        "nome": "Vontade (VON)",
-        "tipo": "numero",
-        "padrao": 10,
-        "min": 0,
-        "max": 18,
-        "grupo": "Atributos"
-      },
-      {
-        "id": "pv_max",
-        "nome": "Proteção máxima (PP)",
-        "tipo": "numero",
-        "padrao": 4,
-        "min": 1,
-        "max": 6,
-        "grupo": "Atributos"
-      },
-      {
-        "id": "armadura",
-        "nome": "Armadura (máx. 3)",
-        "tipo": "numero",
-        "padrao": 0,
-        "min": 0,
-        "max": 3,
-        "grupo": "Combate"
-      },
-      {
-        "id": "antecedente",
-        "nome": "Antecedente",
-        "tipo": "texto",
-        "grupo": "Detalhes"
-      },
-      {
-        "id": "moedas",
-        "nome": "Moedas de ouro",
-        "tipo": "numero",
-        "padrao": 0,
-        "grupo": "Detalhes"
-      }
-    ],
-    "campos": [
-      {
-        "id": "protecao",
-        "nome": "Proteção (PP)",
-        "tipo": "recurso",
-        "max": "pv_max",
-        "grupo": "Recursos"
-      },
-      {
-        "id": "forca_atual",
-        "nome": "Força atual",
-        "tipo": "recurso",
-        "max": "forca",
-        "grupo": "Recursos"
-      },
-      {
-        "id": "defesa_auto",
-        "nome": "Defesa",
-        "formula": "0",
-        "grupo": "Combate"
-      }
-    ],
-    "rolagens": [
-      {
-        "nome": "Salvaguarda de FOR (≤ FOR)",
-        "formula": "1d20"
-      },
-      {
-        "nome": "Salvaguarda de DES (≤ DES)",
-        "formula": "1d20"
-      },
-      {
-        "nome": "Salvaguarda de VON (≤ VON)",
-        "formula": "1d20"
-      },
-      {
-        "nome": "Gerar atributo",
-        "formula": "3d6"
-      },
-      {
-        "nome": "Gerar Proteção",
-        "formula": "1d6"
-      },
-      {
-        "nome": "Dano melhorado (2 dados, maior)",
-        "formula": "2d8kh1"
-      },
-      {
-        "nome": "Dano prejudicado",
-        "formula": "1d4"
-      }
-    ],
-    "ataques": [
-      {
-        "nome": "Espada (d8)",
-        "ataque": "0",
-        "dano": "1d8",
-        "alcance": 1.5
-      },
-      {
-        "nome": "Adaga (d6)",
-        "ataque": "0",
-        "dano": "1d6",
-        "alcance": 1.5
-      },
-      {
-        "nome": "Arco (d6)",
-        "ataque": "0",
-        "dano": "1d6",
-        "alcance": 30
-      },
-      {
-        "nome": "Desarmado (d4)",
-        "ataque": "0",
-        "dano": "1d4",
-        "alcance": 1.5
-      }
-    ]
-  },
-  "condicoes": [
-    {
-      "id": "privado",
-      "nome": "Privado",
-      "efeito": "Sem comida, água ou descanso: não recupera Proteção.",
-      "cor": "#a0785a"
-    },
-    {
-      "id": "fadiga",
-      "nome": "Fadiga",
-      "efeito": "Ocupa um espaço do inventário até descansar em lugar seguro.",
-      "cor": "#7f8c8d"
-    },
-    {
-      "id": "ferido",
-      "nome": "Dano crítico",
-      "efeito": "Dano chegou à Força: salvaguarda de FOR ou fica fora de combate.",
-      "cor": "#c0392b"
-    },
-    {
-      "id": "fora",
-      "nome": "Fora de combate",
-      "efeito": "Só pode rastejar; morre sem cuidados em uma hora.",
-      "cor": "#2c3e50"
-    }
+ "formato": 1,
+ "id": "cairn",
+ "nome": "Cairn",
+ "versao": "1.0.0",
+ "autor": "Yochai Gal, adaptado pelo Lumen",
+ "licenca": "CC BY-SA 4.0. Cairn é de Yochai Gal (cairnrpg.com) e está sob a Creative Commons Attribution-ShareAlike 4.0. Este pacote também é CC BY-SA 4.0.",
+ "descricao": "Salvaguarda: role 1d20 e passe se tirar igual ou menos que o atributo. Ataques sempre acertam: role o dano e tire a armadura.",
+ "dados": {
+  "padrao": "1d20"
+ },
+ "grade": {
+  "tipo": "quadrada",
+  "tamanho": 1.5,
+  "unidade": "m",
+  "diagonal": "1"
+ },
+ "ficha": {
+  "atributos": [
+   {
+    "id": "forca",
+    "nome": "Força (FOR)",
+    "tipo": "numero",
+    "padrao": 10,
+    "min": 0,
+    "max": 18,
+    "grupo": "Atributos"
+   },
+   {
+    "id": "destreza",
+    "nome": "Destreza (DES)",
+    "tipo": "numero",
+    "padrao": 10,
+    "min": 0,
+    "max": 18,
+    "grupo": "Atributos"
+   },
+   {
+    "id": "vontade",
+    "nome": "Vontade (VON)",
+    "tipo": "numero",
+    "padrao": 10,
+    "min": 0,
+    "max": 18,
+    "grupo": "Atributos"
+   },
+   {
+    "id": "pv_max",
+    "nome": "Proteção máxima (PP)",
+    "tipo": "numero",
+    "padrao": 4,
+    "min": 1,
+    "max": 6,
+    "grupo": "Atributos"
+   },
+   {
+    "id": "armadura",
+    "nome": "Armadura (máx. 3)",
+    "tipo": "numero",
+    "padrao": 0,
+    "min": 0,
+    "max": 3,
+    "grupo": "Combate"
+   },
+   {
+    "id": "antecedente",
+    "nome": "Antecedente",
+    "tipo": "texto",
+    "grupo": "Detalhes"
+   },
+   {
+    "id": "moedas",
+    "nome": "Moedas de ouro",
+    "tipo": "numero",
+    "padrao": 0,
+    "grupo": "Detalhes"
+   },
+   {
+    "id": "inventario",
+    "nome": "Inventário (10 espaços: mãos, corpo e mochila)",
+    "tipo": "area",
+    "linhas": 6,
+    "dica": "1. Espada (d8)\n2. Escudo (+1 armadura)"
+   },
+   {
+    "id": "tracos",
+    "nome": "Traços: físico, pele, cabelo, rosto, fala, vestes, virtude, vício",
+    "tipo": "area",
+    "linhas": 3,
+    "dica": ""
+   },
+   {
+    "id": "cicatrizes",
+    "nome": "Cicatrizes",
+    "tipo": "area",
+    "linhas": 2,
+    "dica": ""
+   }
   ],
-  "combate": {
-    "iniciativa": "1d20",
-    "ordem": "maior_primeiro",
-    "vida": "protecao",
-    "defesa": "defesa_auto",
-    "armadura": "armadura",
-    "acerto": "1",
-    "dano": "max(0, dano - armadura)",
-    "cobertura": {
-      "meia": 0,
-      "tres_quartos": 0,
-      "total": "impede"
-    },
-    "municao": false
-  },
-  "compendio": {
+  "campos": [
+   {
+    "id": "protecao",
+    "nome": "Proteção (PP)",
+    "tipo": "recurso",
+    "max": "pv_max",
+    "grupo": "Recursos"
+   },
+   {
+    "id": "forca_atual",
+    "nome": "Força atual",
+    "tipo": "recurso",
+    "max": "forca",
+    "grupo": "Recursos"
+   },
+   {
+    "id": "defesa_auto",
+    "nome": "Defesa",
+    "formula": "0",
+    "grupo": "Combate"
+   }
+  ],
+  "rolagens": [
+   {
+    "nome": "Salvaguarda de FOR (≤ FOR)",
+    "formula": "1d20"
+   },
+   {
+    "nome": "Salvaguarda de DES (≤ DES)",
+    "formula": "1d20"
+   },
+   {
+    "nome": "Salvaguarda de VON (≤ VON)",
+    "formula": "1d20"
+   },
+   {
+    "nome": "Gerar atributo",
+    "formula": "3d6"
+   },
+   {
+    "nome": "Gerar Proteção",
+    "formula": "1d6"
+   },
+   {
+    "nome": "Dano melhorado (2 dados, maior)",
+    "formula": "2d8kh1"
+   },
+   {
+    "nome": "Dano prejudicado",
+    "formula": "1d4"
+   }
+  ],
+  "ataques": [
+   {
+    "nome": "Espada (d8)",
+    "ataque": "0",
+    "dano": "1d8",
+    "alcance": 1.5
+   },
+   {
+    "nome": "Adaga (d6)",
+    "ataque": "0",
+    "dano": "1d6",
+    "alcance": 1.5
+   },
+   {
+    "nome": "Arco (d6)",
+    "ataque": "0",
+    "dano": "1d6",
+    "alcance": 30
+   },
+   {
+    "nome": "Desarmado (d4)",
+    "ataque": "0",
+    "dano": "1d4",
+    "alcance": 1.5
+   }
+  ],
+  "secoes": [
+   {
+    "titulo": "Antecedente",
     "itens": [
-      {
-        "id": "cota",
-        "nome": "Cota de malha",
-        "tipo": "armadura",
-        "armadura": 2
-      },
-      {
-        "id": "escudo",
-        "nome": "Escudo",
-        "tipo": "armadura",
-        "armadura": 1
-      },
-      {
-        "id": "tocha",
-        "nome": "Tocha",
-        "tipo": "equipamento",
-        "texto": "Ilumina perto. Dura uma hora."
-      }
-    ],
-    "magias": [
-      {
-        "id": "luz",
-        "nome": "Luz",
-        "custo": "Livro de feitiço",
-        "texto": "Um objeto brilha como uma tocha forte."
-      },
-      {
-        "id": "sono",
-        "nome": "Sono",
-        "custo": "Livro de feitiço",
-        "texto": "Uma criatura que você vê cai num sono leve."
-      }
-    ],
-    "monstros": [
-      {
-        "id": "lobo",
-        "nome": "Lobo",
-        "vida": 3,
-        "defesa": 0,
-        "armadura": 0,
-        "ataque": "0",
-        "dano": "1d6",
-        "texto": "FOR 12, DES 14, VON 8. Ataca em grupo."
-      },
-      {
-        "id": "bandido",
-        "nome": "Bandido",
-        "vida": 4,
-        "defesa": 0,
-        "armadura": 1,
-        "ataque": "0",
-        "dano": "1d6",
-        "texto": "FOR 10, DES 12, VON 8. Foge se o chefe cair."
-      },
-      {
-        "id": "troll",
-        "nome": "Troll da ponte",
-        "vida": 8,
-        "defesa": 0,
-        "armadura": 1,
-        "ataque": "0",
-        "dano": "1d10",
-        "texto": "FOR 16, DES 8, VON 6. Regenera, menos de fogo."
-      }
+     "antecedente",
+     "tracos"
     ]
+   },
+   {
+    "titulo": "Atributos",
+    "itens": [
+     "forca",
+     "destreza",
+     "vontade",
+     "forca_atual"
+    ],
+    "colunas": 3
+   },
+   {
+    "titulo": "Proteção e armadura",
+    "itens": [
+     "protecao",
+     "pv_max",
+     "armadura",
+     "defesa_auto"
+    ],
+    "colunas": 3,
+    "destaque": true
+   },
+   {
+    "titulo": "Salvaguardas",
+    "bloco": "rolagens"
+   },
+   {
+    "titulo": "Armas",
+    "bloco": "ataques"
+   },
+   {
+    "titulo": "Inventário",
+    "itens": [
+     "inventario",
+     "moedas"
+    ]
+   },
+   {
+    "titulo": "Cicatrizes",
+    "itens": [
+     "cicatrizes"
+    ]
+   },
+   {
+    "titulo": "Condições",
+    "bloco": "condicoes"
+   },
+   {
+    "titulo": "Anotações",
+    "bloco": "notas"
+   }
+  ]
+ },
+ "condicoes": [
+  {
+   "id": "privado",
+   "nome": "Privado",
+   "efeito": "Sem comida, água ou descanso: não recupera Proteção.",
+   "cor": "#a0785a"
+  },
+  {
+   "id": "fadiga",
+   "nome": "Fadiga",
+   "efeito": "Ocupa um espaço do inventário até descansar em lugar seguro.",
+   "cor": "#7f8c8d"
+  },
+  {
+   "id": "ferido",
+   "nome": "Dano crítico",
+   "efeito": "Dano chegou à Força: salvaguarda de FOR ou fica fora de combate.",
+   "cor": "#c0392b"
+  },
+  {
+   "id": "fora",
+   "nome": "Fora de combate",
+   "efeito": "Só pode rastejar; morre sem cuidados em uma hora.",
+   "cor": "#2c3e50"
   }
+ ],
+ "combate": {
+  "iniciativa": "1d20",
+  "ordem": "maior_primeiro",
+  "vida": "protecao",
+  "defesa": "defesa_auto",
+  "armadura": "armadura",
+  "acerto": "1",
+  "dano": "max(0, dano - armadura)",
+  "cobertura": {
+   "meia": 0,
+   "tres_quartos": 0,
+   "total": "impede"
+  },
+  "municao": false
+ },
+ "compendio": {
+  "itens": [
+   {
+    "id": "cota",
+    "nome": "Cota de malha",
+    "tipo": "armadura",
+    "armadura": 2
+   },
+   {
+    "id": "escudo",
+    "nome": "Escudo",
+    "tipo": "armadura",
+    "armadura": 1
+   },
+   {
+    "id": "tocha",
+    "nome": "Tocha",
+    "tipo": "equipamento",
+    "texto": "Ilumina perto. Dura uma hora."
+   }
+  ],
+  "magias": [
+   {
+    "id": "luz",
+    "nome": "Luz",
+    "custo": "Livro de feitiço",
+    "texto": "Um objeto brilha como uma tocha forte."
+   },
+   {
+    "id": "sono",
+    "nome": "Sono",
+    "custo": "Livro de feitiço",
+    "texto": "Uma criatura que você vê cai num sono leve."
+   }
+  ],
+  "monstros": [
+   {
+    "id": "lobo",
+    "nome": "Lobo",
+    "vida": 3,
+    "defesa": 0,
+    "armadura": 0,
+    "ataque": "0",
+    "dano": "1d6",
+    "texto": "FOR 12, DES 14, VON 8. Ataca em grupo."
+   },
+   {
+    "id": "bandido",
+    "nome": "Bandido",
+    "vida": 4,
+    "defesa": 0,
+    "armadura": 1,
+    "ataque": "0",
+    "dano": "1d6",
+    "texto": "FOR 10, DES 12, VON 8. Foge se o chefe cair."
+   },
+   {
+    "id": "troll",
+    "nome": "Troll da ponte",
+    "vida": 8,
+    "defesa": 0,
+    "armadura": 1,
+    "ataque": "0",
+    "dano": "1d10",
+    "texto": "FOR 16, DES 8, VON 6. Regenera, menos de fogo."
+   }
+  ]
+ }
 }

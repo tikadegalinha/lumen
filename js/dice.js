@@ -32,7 +32,7 @@ export function rngPadrao(lados) {
 
 // ---------- Tokenizador ----------
 
-const RE_DADO = /^(\d*|\{[^}]+\})d(%|F|\d+|\[[^\]]*\])/;
+const RE_DADO = /^(\d*|\{[^}]+\})d(%|F|\d+|\[[^\]]*\]|\{[^}]+\})/;
 const RE_NUM = /^\d+(\.\d+)?/;
 const RE_ID = /^[A-Za-zÀ-ÿ_][A-Za-zÀ-ÿ0-9_]*/;
 const RE_COMP = /^(>=|<=|=|>|<)?(-?\d+)/;
@@ -56,7 +56,8 @@ function tokenizar(texto) {
       const tok = { t: 'dado', qtd: m[1] === '' ? 1 : m[1].startsWith('{') ? 0 : Number(m[1]), texto: m[0] };
       if (m[1].startsWith('{')) tok.qtdVar = m[1].slice(1, -1).trim();
       const lados = m[2];
-      if (lados === '%') tok.faces = intervalo(1, 100);
+      if (lados.startsWith('{')) { tok.facesVar = lados.slice(1, -1).trim(); tok.faces = []; }
+      else if (lados === '%') tok.faces = intervalo(1, 100);
       else if (lados === 'F') tok.faces = [-1, 0, 1];
       else if (lados.startsWith('[')) {
         const faces = lados.slice(1, -1).split(',').map(x => x.trim()).filter(x => x !== '');
@@ -78,7 +79,7 @@ function tokenizar(texto) {
           i += mm[0].length; tok.texto += mm[0];
         } else if (r[0] === '!') {
           const cond = lerCondicao(r.slice(1), '>=');
-          tok.explode = cond ? { op: cond.op, valor: cond.valor } : { op: '>=', valor: Math.max(...tok.faces) };
+          tok.explode = cond ? { op: cond.op, valor: cond.valor } : { op: '>=', valor: tok.facesVar ? 'max' : Math.max(...tok.faces) };
           const tam = 1 + (cond ? cond.tam : 0);
           tok.texto += r.slice(0, tam); i += tam;
         } else if (r[0] === 'r' && /^r(>=|<=|=|>|<)?-?\d/.test(r)) {
@@ -182,6 +183,7 @@ export function variaveis(texto) {
     if (!n) return;
     if (n.k === 'var') out.add(n.nome);
     if (n.k === 'dado' && n.d.qtdVar) out.add(n.d.qtdVar);
+    if (n.k === 'dado' && n.d.facesVar) out.add(n.d.facesVar);
     if (n.a) andar(n.a);
     if (n.b) andar(n.b);
     if (n.args) n.args.forEach(andar);
@@ -205,6 +207,13 @@ function rolarDado(d, rng, vars = {}) {
   if (d.qtdVar !== undefined) {
     if (!(d.qtdVar in vars)) throw new ErroDeRolagem(`Valor desconhecido: ${d.qtdVar}`);
     d = { ...d, qtd: Math.max(0, Math.floor(Number(vars[d.qtdVar]) || 0)) };
+  }
+  if (d.facesVar !== undefined) {
+    if (!(d.facesVar in vars)) throw new ErroDeRolagem(`Valor desconhecido: ${d.facesVar}`);
+    const n = Math.floor(Number(vars[d.facesVar]) || 0);
+    if (n < 1 || n > 1000) throw new ErroDeRolagem(`Dado de ${n} faces em ${d.texto}`);
+    d = { ...d, faces: intervalo(1, n), texto: d.texto.replace(/d\{[^}]+\}/, 'd' + n) };
+    if (d.explode?.valor === 'max') d.explode = { ...d.explode, valor: n };
   }
   if (d.qtd > MAX_DADOS) throw new ErroDeRolagem(`Dados demais (máximo ${MAX_DADOS})`);
   const rolaUm = () => d.faces[rng(d.faces.length) - 1];
@@ -298,6 +307,16 @@ export function avaliar(arvoreOuTexto, vars = {}, rng = rngPadrao) {
 export function rolar(texto, vars = {}, rng = rngPadrao) {
   const r = avaliar(String(texto), vars, rng);
   return { expressao: String(texto), ...r };
+}
+
+// Contexto para as regras de crítico e falha do pacote:
+// natural (primeiro dado mantido), total, d1, d2… (dados mantidos em ordem), maior, menor, iguais (1 se todos iguais), qtd_dados
+export function contextoDados(r) {
+  const vs = r.rolagens.flatMap(x => x.dados.filter(d => d.mantido).map(d => d.v));
+  const ctx = { natural: vs[0] ?? 0, total: r.total, maior: vs.length ? Math.max(...vs) : 0, menor: vs.length ? Math.min(...vs) : 0,
+    iguais: vs.length > 1 && vs.every(v => v === vs[0]) ? 1 : 0, qtd_dados: vs.length };
+  vs.slice(0, 6).forEach((v, i) => { ctx['d' + (i + 1)] = v; });
+  return ctx;
 }
 
 // Texto curto do detalhe de cada dado, ex.: "4d6kh3 [6, 5, 3, ~~1~~]"
