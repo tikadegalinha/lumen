@@ -58,3 +58,14 @@ for (const arq of ['dnd5e-srd', 'fate-core', 'cairn', 'ironsworn', 'forged-dark'
     assert.ok(Object.values(v).every(x => x === undefined || typeof x !== 'number' || Number.isFinite(x)));
   });
 }
+
+test('tutorial da ficha: passos precisam de texto e de uma seção que exista', () => {
+  const p = structuredClone(exemplo);
+  p.ficha.secoes = [{ titulo: 'Atributos', itens: [] }];
+  p.ficha.tutorial = [{ secao: 'Atributos', texto: 'Distribua os pontos.' }];
+  assert.deepEqual(validarPacote(p).avisos.filter(a => a.includes('tutorial')), []);
+  p.ficha.tutorial.push({ secao: 'Não existe', texto: 'x' });
+  assert.ok(validarPacote(p).avisos.some(a => a.includes('Não existe')));
+  p.ficha.tutorial.push({ secao: 'Atributos' });
+  assert.ok(validarPacote(p).erros.some(e => e.includes('precisa de "texto"')));
+});

@@ -767,6 +767,48 @@
         "titulo": "Anotações",
         "bloco": "notas"
       }
+    ],
+    "tutorial": [
+      {
+        "secao": "Personagem",
+        "texto": "Escolha classe, espécie e antecedente, e comece no nível 1. A classe define seus Dados de Vida, proficiências e equipamento inicial; o antecedente dá perícias e um talento de origem. O Manual tem itens e magias do SRD para consultar."
+      },
+      {
+        "secao": "Atributos",
+        "texto": "Distribua os valores 15, 14, 13, 12, 10 e 8 entre os seis atributos (ou use compra de pontos, se o mestre preferir). Depois some os aumentos do antecedente: +2 em um e +1 em outro, ou +1 em três. Os modificadores aparecem sozinhos."
+      },
+      {
+        "secao": "Combate",
+        "texto": "No nível 1, os Pontos de Vida são o máximo do seu Dado de Vida + modificador de Constituição. Bônus de proficiência começa em +2. CA, Iniciativa e Percepção passiva são calculadas pela ficha."
+      },
+      {
+        "secao": "Salvaguardas proficientes",
+        "texto": "Marque as duas salvaguardas em que sua classe é proficiente."
+      },
+      {
+        "secao": "Perícias proficientes",
+        "texto": "Marque as perícias que a classe deixa escolher e as duas do antecedente. O bônus total entra sozinho nos testes."
+      },
+      {
+        "secao": "Armadura",
+        "texto": "Informe a armadura que você veste: a CA base dela, o limite de Destreza e se usa escudo. Sem armadura, deixe como está."
+      },
+      {
+        "secao": "Armas e truques de dano",
+        "texto": "Os botões de ataque rolam acerto e dano no chat. No mapa, selecione um token e escolha o ataque para acertar o alvo."
+      },
+      {
+        "secao": "Características e talentos",
+        "texto": "Anote as características da classe e da espécie, o talento de origem e seus treinamentos."
+      },
+      {
+        "secao": "Magias",
+        "texto": "Se sua classe conjura magias, anote os truques, as magias preparadas e os espaços de magia por nível."
+      },
+      {
+        "secao": "Equipamento",
+        "texto": "Anote o equipamento inicial da classe e do antecedente, e suas moedas."
+      }
     ]
   },
   "condicoes": [

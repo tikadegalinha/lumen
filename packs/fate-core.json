@@ -1,542 +1,572 @@
 {
- "formato": 1,
- "id": "fate-core",
- "nome": "FATE Core",
- "versao": "1.0.0",
- "autor": "Evil Hat Productions, adaptado pelo Lumen",
- "licenca": "CC BY 3.0. Este trabalho é baseado no Fate Core System e no Fate Accelerated Edition (http://www.faterpg.com/), produtos da Evil Hat Productions, LLC, desenvolvidos, escritos e editados por Leonard Balsera, Brian Engard, Jeremy Keller, Ryan Macklin, Mike Olson, Clark Valentine, Amanda Valentine, Fred Hicks e Rob Donoghue, e licenciados para nosso uso sob a Creative Commons Attribution 3.0 Unported.",
- "descricao": "Role 4dF + perícia contra a oposição. A escada: +8 Lendário, +6 Fantástico, +4 Ótimo, +3 Bom, +2 Razoável, +1 Regular, 0 Medíocre.",
- "dados": {
-  "padrao": "4dF+{pericia}"
- },
- "grade": {
-  "tipo": "quadrada",
-  "tamanho": 1,
-  "unidade": "zona",
-  "diagonal": "1"
- },
- "ficha": {
-  "atributos": [
-   {
-    "id": "conceito",
-    "nome": "Conceito",
-    "tipo": "texto",
-    "grupo": "Aspectos"
-   },
-   {
-    "id": "dificuldade",
-    "nome": "Dificuldade",
-    "tipo": "texto",
-    "grupo": "Aspectos"
-   },
-   {
-    "id": "aspecto_3",
-    "nome": "Aspecto",
-    "tipo": "texto",
-    "grupo": "Aspectos"
-   },
-   {
-    "id": "aspecto_4",
-    "nome": "Aspecto",
-    "tipo": "texto",
-    "grupo": "Aspectos"
-   },
-   {
-    "id": "aspecto_5",
-    "nome": "Aspecto",
-    "tipo": "texto",
-    "grupo": "Aspectos"
-   },
-   {
-    "id": "recarga",
-    "nome": "Recarga",
-    "tipo": "numero",
-    "padrao": 3,
-    "grupo": "Destino"
-   },
-   {
-    "id": "atletismo",
-    "nome": "Atletismo",
-    "tipo": "numero",
-    "padrao": 0,
-    "min": -1,
-    "max": 8,
-    "grupo": "Perícias (0 a +4)"
-   },
-   {
-    "id": "roubo",
-    "nome": "Roubo",
-    "tipo": "numero",
-    "padrao": 0,
-    "min": -1,
-    "max": 8,
-    "grupo": "Perícias (0 a +4)"
-   },
-   {
-    "id": "contatos",
-    "nome": "Contatos",
-    "tipo": "numero",
-    "padrao": 0,
-    "min": -1,
-    "max": 8,
-    "grupo": "Perícias (0 a +4)"
-   },
-   {
-    "id": "oficios",
-    "nome": "Ofícios",
-    "tipo": "numero",
-    "padrao": 0,
-    "min": -1,
-    "max": 8,
-    "grupo": "Perícias (0 a +4)"
-   },
-   {
-    "id": "enganar",
-    "nome": "Enganar",
-    "tipo": "numero",
-    "padrao": 0,
-    "min": -1,
-    "max": 8,
-    "grupo": "Perícias (0 a +4)"
-   },
-   {
-    "id": "dirigir",
-    "nome": "Dirigir",
-    "tipo": "numero",
-    "padrao": 0,
-    "min": -1,
-    "max": 8,
-    "grupo": "Perícias (0 a +4)"
-   },
-   {
-    "id": "empatia",
-    "nome": "Empatia",
-    "tipo": "numero",
-    "padrao": 0,
-    "min": -1,
-    "max": 8,
-    "grupo": "Perícias (0 a +4)"
-   },
-   {
-    "id": "lutar",
-    "nome": "Lutar",
-    "tipo": "numero",
-    "padrao": 0,
-    "min": -1,
-    "max": 8,
-    "grupo": "Perícias (0 a +4)"
-   },
-   {
-    "id": "investigar",
-    "nome": "Investigar",
-    "tipo": "numero",
-    "padrao": 0,
-    "min": -1,
-    "max": 8,
-    "grupo": "Perícias (0 a +4)"
-   },
-   {
-    "id": "conhecimento",
-    "nome": "Conhecimento",
-    "tipo": "numero",
-    "padrao": 0,
-    "min": -1,
-    "max": 8,
-    "grupo": "Perícias (0 a +4)"
-   },
-   {
-    "id": "percepcao",
-    "nome": "Percepção",
-    "tipo": "numero",
-    "padrao": 0,
-    "min": -1,
-    "max": 8,
-    "grupo": "Perícias (0 a +4)"
-   },
-   {
-    "id": "vigor",
-    "nome": "Vigor",
-    "tipo": "numero",
-    "padrao": 0,
-    "min": -1,
-    "max": 8,
-    "grupo": "Perícias (0 a +4)"
-   },
-   {
-    "id": "provocar",
-    "nome": "Provocar",
-    "tipo": "numero",
-    "padrao": 0,
-    "min": -1,
-    "max": 8,
-    "grupo": "Perícias (0 a +4)"
-   },
-   {
-    "id": "comunicacao",
-    "nome": "Comunicação",
-    "tipo": "numero",
-    "padrao": 0,
-    "min": -1,
-    "max": 8,
-    "grupo": "Perícias (0 a +4)"
-   },
-   {
-    "id": "recursos",
-    "nome": "Recursos",
-    "tipo": "numero",
-    "padrao": 0,
-    "min": -1,
-    "max": 8,
-    "grupo": "Perícias (0 a +4)"
-   },
-   {
-    "id": "atirar",
-    "nome": "Atirar",
-    "tipo": "numero",
-    "padrao": 0,
-    "min": -1,
-    "max": 8,
-    "grupo": "Perícias (0 a +4)"
-   },
-   {
-    "id": "furtividade",
-    "nome": "Furtividade",
-    "tipo": "numero",
-    "padrao": 0,
-    "min": -1,
-    "max": 8,
-    "grupo": "Perícias (0 a +4)"
-   },
-   {
-    "id": "vontade",
-    "nome": "Vontade",
-    "tipo": "numero",
-    "padrao": 0,
-    "min": -1,
-    "max": 8,
-    "grupo": "Perícias (0 a +4)"
-   },
-   {
-    "id": "consequencia_suave",
-    "nome": "Consequência suave (2)",
-    "tipo": "texto",
-    "grupo": "Consequências"
-   },
-   {
-    "id": "consequencia_moderada",
-    "nome": "Consequência moderada (4)",
-    "tipo": "texto",
-    "grupo": "Consequências"
-   },
-   {
-    "id": "consequencia_severa",
-    "nome": "Consequência severa (6)",
-    "tipo": "texto",
-    "grupo": "Consequências"
-   },
-   {
-    "id": "facanhas",
-    "nome": "Façanhas",
-    "tipo": "area",
-    "linhas": 4,
-    "dica": ""
-   },
-   {
-    "id": "extras",
-    "nome": "Extras",
-    "tipo": "area",
-    "linhas": 2,
-    "dica": ""
-   }
-  ],
-  "campos": [
-   {
-    "id": "estresse_fisico",
-    "nome": "Estresse físico",
-    "tipo": "recurso",
-    "max": "2 + if(vigor >= 1, 1, 0) + if(vigor >= 3, 1, 0)",
-    "grupo": "Estresse"
-   },
-   {
-    "id": "estresse_mental",
-    "nome": "Estresse mental",
-    "tipo": "recurso",
-    "max": "2 + if(vontade >= 1, 1, 0) + if(vontade >= 3, 1, 0)",
-    "grupo": "Estresse"
-   },
-   {
-    "id": "pontos_destino",
-    "nome": "Pontos de destino",
-    "tipo": "recurso",
-    "max": "recarga",
-    "grupo": "Destino"
-   },
-   {
-    "id": "defesa_fisica",
-    "nome": "Defesa (Atletismo)",
-    "formula": "atletismo",
-    "grupo": "Combate"
-   },
-   {
-    "id": "sem_armadura",
-    "nome": "Armadura",
-    "formula": "0",
-    "grupo": "Combate",
-    "oculto": true
-   }
-  ],
-  "rolagens": [
-   {
-    "nome": "Atletismo",
-    "formula": "4dF + atletismo"
-   },
-   {
-    "nome": "Roubo",
-    "formula": "4dF + roubo"
-   },
-   {
-    "nome": "Contatos",
-    "formula": "4dF + contatos"
-   },
-   {
-    "nome": "Ofícios",
-    "formula": "4dF + oficios"
-   },
-   {
-    "nome": "Enganar",
-    "formula": "4dF + enganar"
-   },
-   {
-    "nome": "Dirigir",
-    "formula": "4dF + dirigir"
-   },
-   {
-    "nome": "Empatia",
-    "formula": "4dF + empatia"
-   },
-   {
-    "nome": "Lutar",
-    "formula": "4dF + lutar"
-   },
-   {
-    "nome": "Investigar",
-    "formula": "4dF + investigar"
-   },
-   {
-    "nome": "Conhecimento",
-    "formula": "4dF + conhecimento"
-   },
-   {
-    "nome": "Percepção",
-    "formula": "4dF + percepcao"
-   },
-   {
-    "nome": "Vigor",
-    "formula": "4dF + vigor"
-   },
-   {
-    "nome": "Provocar",
-    "formula": "4dF + provocar"
-   },
-   {
-    "nome": "Comunicação",
-    "formula": "4dF + comunicacao"
-   },
-   {
-    "nome": "Recursos",
-    "formula": "4dF + recursos"
-   },
-   {
-    "nome": "Atirar",
-    "formula": "4dF + atirar"
-   },
-   {
-    "nome": "Furtividade",
-    "formula": "4dF + furtividade"
-   },
-   {
-    "nome": "Vontade",
-    "formula": "4dF + vontade"
-   },
-   {
-    "nome": "Invocar aspecto (+2)",
-    "formula": "2"
-   }
-  ],
-  "ataques": [
-   {
-    "nome": "Lutar",
-    "ataque": "4dF + lutar",
-    "alcance": 1
-   },
-   {
-    "nome": "Atirar",
-    "ataque": "4dF + atirar",
-    "alcance": 3
-   }
-  ],
-  "secoes": [
-   {
-    "titulo": "Aspectos",
-    "itens": [
-     "conceito",
-     "dificuldade",
-     "aspecto_3",
-     "aspecto_4",
-     "aspecto_5"
+  "formato": 1,
+  "id": "fate-core",
+  "nome": "FATE Core",
+  "versao": "1.0.0",
+  "autor": "Evil Hat Productions, adaptado pelo Lumen",
+  "licenca": "CC BY 3.0. Este trabalho é baseado no Fate Core System e no Fate Accelerated Edition (http://www.faterpg.com/), produtos da Evil Hat Productions, LLC, desenvolvidos, escritos e editados por Leonard Balsera, Brian Engard, Jeremy Keller, Ryan Macklin, Mike Olson, Clark Valentine, Amanda Valentine, Fred Hicks e Rob Donoghue, e licenciados para nosso uso sob a Creative Commons Attribution 3.0 Unported.",
+  "descricao": "Role 4dF + perícia contra a oposição. A escada: +8 Lendário, +6 Fantástico, +4 Ótimo, +3 Bom, +2 Razoável, +1 Regular, 0 Medíocre.",
+  "dados": {
+    "padrao": "4dF+{pericia}"
+  },
+  "grade": {
+    "tipo": "quadrada",
+    "tamanho": 1,
+    "unidade": "zona",
+    "diagonal": "1"
+  },
+  "ficha": {
+    "atributos": [
+      {
+        "id": "conceito",
+        "nome": "Conceito",
+        "tipo": "texto",
+        "grupo": "Aspectos"
+      },
+      {
+        "id": "dificuldade",
+        "nome": "Dificuldade",
+        "tipo": "texto",
+        "grupo": "Aspectos"
+      },
+      {
+        "id": "aspecto_3",
+        "nome": "Aspecto",
+        "tipo": "texto",
+        "grupo": "Aspectos"
+      },
+      {
+        "id": "aspecto_4",
+        "nome": "Aspecto",
+        "tipo": "texto",
+        "grupo": "Aspectos"
+      },
+      {
+        "id": "aspecto_5",
+        "nome": "Aspecto",
+        "tipo": "texto",
+        "grupo": "Aspectos"
+      },
+      {
+        "id": "recarga",
+        "nome": "Recarga",
+        "tipo": "numero",
+        "padrao": 3,
+        "grupo": "Destino"
+      },
+      {
+        "id": "atletismo",
+        "nome": "Atletismo",
+        "tipo": "numero",
+        "padrao": 0,
+        "min": -1,
+        "max": 8,
+        "grupo": "Perícias (0 a +4)"
+      },
+      {
+        "id": "roubo",
+        "nome": "Roubo",
+        "tipo": "numero",
+        "padrao": 0,
+        "min": -1,
+        "max": 8,
+        "grupo": "Perícias (0 a +4)"
+      },
+      {
+        "id": "contatos",
+        "nome": "Contatos",
+        "tipo": "numero",
+        "padrao": 0,
+        "min": -1,
+        "max": 8,
+        "grupo": "Perícias (0 a +4)"
+      },
+      {
+        "id": "oficios",
+        "nome": "Ofícios",
+        "tipo": "numero",
+        "padrao": 0,
+        "min": -1,
+        "max": 8,
+        "grupo": "Perícias (0 a +4)"
+      },
+      {
+        "id": "enganar",
+        "nome": "Enganar",
+        "tipo": "numero",
+        "padrao": 0,
+        "min": -1,
+        "max": 8,
+        "grupo": "Perícias (0 a +4)"
+      },
+      {
+        "id": "dirigir",
+        "nome": "Dirigir",
+        "tipo": "numero",
+        "padrao": 0,
+        "min": -1,
+        "max": 8,
+        "grupo": "Perícias (0 a +4)"
+      },
+      {
+        "id": "empatia",
+        "nome": "Empatia",
+        "tipo": "numero",
+        "padrao": 0,
+        "min": -1,
+        "max": 8,
+        "grupo": "Perícias (0 a +4)"
+      },
+      {
+        "id": "lutar",
+        "nome": "Lutar",
+        "tipo": "numero",
+        "padrao": 0,
+        "min": -1,
+        "max": 8,
+        "grupo": "Perícias (0 a +4)"
+      },
+      {
+        "id": "investigar",
+        "nome": "Investigar",
+        "tipo": "numero",
+        "padrao": 0,
+        "min": -1,
+        "max": 8,
+        "grupo": "Perícias (0 a +4)"
+      },
+      {
+        "id": "conhecimento",
+        "nome": "Conhecimento",
+        "tipo": "numero",
+        "padrao": 0,
+        "min": -1,
+        "max": 8,
+        "grupo": "Perícias (0 a +4)"
+      },
+      {
+        "id": "percepcao",
+        "nome": "Percepção",
+        "tipo": "numero",
+        "padrao": 0,
+        "min": -1,
+        "max": 8,
+        "grupo": "Perícias (0 a +4)"
+      },
+      {
+        "id": "vigor",
+        "nome": "Vigor",
+        "tipo": "numero",
+        "padrao": 0,
+        "min": -1,
+        "max": 8,
+        "grupo": "Perícias (0 a +4)"
+      },
+      {
+        "id": "provocar",
+        "nome": "Provocar",
+        "tipo": "numero",
+        "padrao": 0,
+        "min": -1,
+        "max": 8,
+        "grupo": "Perícias (0 a +4)"
+      },
+      {
+        "id": "comunicacao",
+        "nome": "Comunicação",
+        "tipo": "numero",
+        "padrao": 0,
+        "min": -1,
+        "max": 8,
+        "grupo": "Perícias (0 a +4)"
+      },
+      {
+        "id": "recursos",
+        "nome": "Recursos",
+        "tipo": "numero",
+        "padrao": 0,
+        "min": -1,
+        "max": 8,
+        "grupo": "Perícias (0 a +4)"
+      },
+      {
+        "id": "atirar",
+        "nome": "Atirar",
+        "tipo": "numero",
+        "padrao": 0,
+        "min": -1,
+        "max": 8,
+        "grupo": "Perícias (0 a +4)"
+      },
+      {
+        "id": "furtividade",
+        "nome": "Furtividade",
+        "tipo": "numero",
+        "padrao": 0,
+        "min": -1,
+        "max": 8,
+        "grupo": "Perícias (0 a +4)"
+      },
+      {
+        "id": "vontade",
+        "nome": "Vontade",
+        "tipo": "numero",
+        "padrao": 0,
+        "min": -1,
+        "max": 8,
+        "grupo": "Perícias (0 a +4)"
+      },
+      {
+        "id": "consequencia_suave",
+        "nome": "Consequência suave (2)",
+        "tipo": "texto",
+        "grupo": "Consequências"
+      },
+      {
+        "id": "consequencia_moderada",
+        "nome": "Consequência moderada (4)",
+        "tipo": "texto",
+        "grupo": "Consequências"
+      },
+      {
+        "id": "consequencia_severa",
+        "nome": "Consequência severa (6)",
+        "tipo": "texto",
+        "grupo": "Consequências"
+      },
+      {
+        "id": "facanhas",
+        "nome": "Façanhas",
+        "tipo": "area",
+        "linhas": 4,
+        "dica": ""
+      },
+      {
+        "id": "extras",
+        "nome": "Extras",
+        "tipo": "area",
+        "linhas": 2,
+        "dica": ""
+      }
     ],
-    "colunas": 1
-   },
-   {
-    "titulo": "Perícias",
-    "itens": [
-     "atletismo",
-     "roubo",
-     "contatos",
-     "oficios",
-     "enganar",
-     "dirigir",
-     "empatia",
-     "lutar",
-     "investigar",
-     "conhecimento",
-     "percepcao",
-     "vigor",
-     "provocar",
-     "comunicacao",
-     "recursos",
-     "atirar",
-     "furtividade",
-     "vontade"
+    "campos": [
+      {
+        "id": "estresse_fisico",
+        "nome": "Estresse físico",
+        "tipo": "recurso",
+        "max": "2 + if(vigor >= 1, 1, 0) + if(vigor >= 3, 1, 0)",
+        "grupo": "Estresse"
+      },
+      {
+        "id": "estresse_mental",
+        "nome": "Estresse mental",
+        "tipo": "recurso",
+        "max": "2 + if(vontade >= 1, 1, 0) + if(vontade >= 3, 1, 0)",
+        "grupo": "Estresse"
+      },
+      {
+        "id": "pontos_destino",
+        "nome": "Pontos de destino",
+        "tipo": "recurso",
+        "max": "recarga",
+        "grupo": "Destino"
+      },
+      {
+        "id": "defesa_fisica",
+        "nome": "Defesa (Atletismo)",
+        "formula": "atletismo",
+        "grupo": "Combate"
+      },
+      {
+        "id": "sem_armadura",
+        "nome": "Armadura",
+        "formula": "0",
+        "grupo": "Combate",
+        "oculto": true
+      }
     ],
-    "colunas": 3
-   },
-   {
-    "titulo": "Rolar perícias",
-    "bloco": "rolagens"
-   },
-   {
-    "titulo": "Recarga e Pontos de Destino",
-    "itens": [
-     "recarga",
-     "pontos_destino"
+    "rolagens": [
+      {
+        "nome": "Atletismo",
+        "formula": "4dF + atletismo"
+      },
+      {
+        "nome": "Roubo",
+        "formula": "4dF + roubo"
+      },
+      {
+        "nome": "Contatos",
+        "formula": "4dF + contatos"
+      },
+      {
+        "nome": "Ofícios",
+        "formula": "4dF + oficios"
+      },
+      {
+        "nome": "Enganar",
+        "formula": "4dF + enganar"
+      },
+      {
+        "nome": "Dirigir",
+        "formula": "4dF + dirigir"
+      },
+      {
+        "nome": "Empatia",
+        "formula": "4dF + empatia"
+      },
+      {
+        "nome": "Lutar",
+        "formula": "4dF + lutar"
+      },
+      {
+        "nome": "Investigar",
+        "formula": "4dF + investigar"
+      },
+      {
+        "nome": "Conhecimento",
+        "formula": "4dF + conhecimento"
+      },
+      {
+        "nome": "Percepção",
+        "formula": "4dF + percepcao"
+      },
+      {
+        "nome": "Vigor",
+        "formula": "4dF + vigor"
+      },
+      {
+        "nome": "Provocar",
+        "formula": "4dF + provocar"
+      },
+      {
+        "nome": "Comunicação",
+        "formula": "4dF + comunicacao"
+      },
+      {
+        "nome": "Recursos",
+        "formula": "4dF + recursos"
+      },
+      {
+        "nome": "Atirar",
+        "formula": "4dF + atirar"
+      },
+      {
+        "nome": "Furtividade",
+        "formula": "4dF + furtividade"
+      },
+      {
+        "nome": "Vontade",
+        "formula": "4dF + vontade"
+      },
+      {
+        "nome": "Invocar aspecto (+2)",
+        "formula": "2"
+      }
     ],
-    "destaque": true
-   },
-   {
-    "titulo": "Façanhas",
-    "itens": [
-     "facanhas"
+    "ataques": [
+      {
+        "nome": "Lutar",
+        "ataque": "4dF + lutar",
+        "alcance": 1
+      },
+      {
+        "nome": "Atirar",
+        "ataque": "4dF + atirar",
+        "alcance": 3
+      }
+    ],
+    "secoes": [
+      {
+        "titulo": "Aspectos",
+        "itens": [
+          "conceito",
+          "dificuldade",
+          "aspecto_3",
+          "aspecto_4",
+          "aspecto_5"
+        ],
+        "colunas": 1
+      },
+      {
+        "titulo": "Perícias",
+        "itens": [
+          "atletismo",
+          "roubo",
+          "contatos",
+          "oficios",
+          "enganar",
+          "dirigir",
+          "empatia",
+          "lutar",
+          "investigar",
+          "conhecimento",
+          "percepcao",
+          "vigor",
+          "provocar",
+          "comunicacao",
+          "recursos",
+          "atirar",
+          "furtividade",
+          "vontade"
+        ],
+        "colunas": 3
+      },
+      {
+        "titulo": "Rolar perícias",
+        "bloco": "rolagens"
+      },
+      {
+        "titulo": "Recarga e Pontos de Destino",
+        "itens": [
+          "recarga",
+          "pontos_destino"
+        ],
+        "destaque": true
+      },
+      {
+        "titulo": "Façanhas",
+        "itens": [
+          "facanhas"
+        ]
+      },
+      {
+        "titulo": "Estresse",
+        "itens": [
+          "estresse_fisico",
+          "estresse_mental",
+          "defesa_fisica"
+        ],
+        "destaque": true
+      },
+      {
+        "titulo": "Consequências",
+        "itens": [
+          "consequencia_suave",
+          "consequencia_moderada",
+          "consequencia_severa"
+        ],
+        "colunas": 1
+      },
+      {
+        "titulo": "Ataques",
+        "bloco": "ataques"
+      },
+      {
+        "titulo": "Extras",
+        "itens": [
+          "extras"
+        ]
+      },
+      {
+        "titulo": "Anotações",
+        "bloco": "notas"
+      }
+    ],
+    "tutorial": [
+      {
+        "secao": "Aspectos",
+        "texto": "Escreva seu Conceito (quem você é em uma frase) e sua Dificuldade (o que complica sua vida). Depois crie mais três aspectos, de preferência ligados à história com os outros personagens."
+      },
+      {
+        "secao": "Perícias",
+        "texto": "Monte a pirâmide: 1 perícia em Ótimo (+4), 2 em Bom (+3), 3 em Razoável (+2) e 4 em Regular (+1). As outras ficam em Medíocre (+0)."
+      },
+      {
+        "secao": "Recarga e Pontos de Destino",
+        "texto": "A Recarga começa em 3, e você começa a sessão com Pontos de Destino iguais à Recarga."
+      },
+      {
+        "secao": "Façanhas",
+        "texto": "Escolha até 3 façanhas de graça. Cada façanha a mais custa 1 de Recarga (a Recarga não pode ficar abaixo de 1)."
+      },
+      {
+        "secao": "Estresse",
+        "texto": "Você tem 2 caixas de estresse físico e 2 de mental. Vigor alto dá caixas físicas extras e Vontade alta dá caixas mentais extras."
+      },
+      {
+        "secao": "Consequências",
+        "texto": "Ficam vazias no começo. Quando você absorver um golpe, escreva a consequência suave (2), moderada (4) ou severa (6) como um aspecto."
+      },
+      {
+        "secao": "Rolar perícias",
+        "texto": "Os botões rolam 4dF + a perícia no chat."
+      }
     ]
-   },
-   {
-    "titulo": "Estresse",
-    "itens": [
-     "estresse_fisico",
-     "estresse_mental",
-     "defesa_fisica"
-    ],
-    "destaque": true
-   },
-   {
-    "titulo": "Consequências",
-    "itens": [
-     "consequencia_suave",
-     "consequencia_moderada",
-     "consequencia_severa"
-    ],
-    "colunas": 1
-   },
-   {
-    "titulo": "Ataques",
-    "bloco": "ataques"
-   },
-   {
-    "titulo": "Extras",
-    "itens": [
-     "extras"
+  },
+  "condicoes": [
+    {
+      "id": "impulso",
+      "nome": "Impulso",
+      "efeito": "Aspecto temporário que pode ser invocado uma vez de graça.",
+      "cor": "#5cc28a"
+    },
+    {
+      "id": "vantagem",
+      "nome": "Aspecto de situação",
+      "efeito": "Algo verdadeiro na cena que pode ser invocado.",
+      "cor": "#5c9ce2"
+    },
+    {
+      "id": "conc_suave",
+      "nome": "Consequência suave",
+      "efeito": "Absorve 2 de estresse; some depois de uma cena.",
+      "cor": "#e2b05c"
+    },
+    {
+      "id": "conc_moderada",
+      "nome": "Consequência moderada",
+      "efeito": "Absorve 4; dura uma sessão inteira.",
+      "cor": "#e26d5c"
+    },
+    {
+      "id": "conc_severa",
+      "nome": "Consequência severa",
+      "efeito": "Absorve 6; dura um cenário.",
+      "cor": "#8e44ad"
+    },
+    {
+      "id": "fora",
+      "nome": "Fora de ação",
+      "efeito": "Quem venceu decide o que acontece com o personagem.",
+      "cor": "#2c3e50"
+    }
+  ],
+  "combate": {
+    "iniciativa": "percepcao + 4dF",
+    "ordem": "maior_primeiro",
+    "vida": "estresse_fisico",
+    "defesa": "defesa_fisica",
+    "armadura": "sem_armadura",
+    "acerto": "ataque >= defesa",
+    "dano": "dano",
+    "cobertura": {
+      "meia": 1,
+      "tres_quartos": 2,
+      "total": "impede"
+    },
+    "municao": false,
+    "nota": "Em FATE o dano são as tensões: diferença entre ataque e defesa. Marque o estresse na ficha ou use Dano no token."
+  },
+  "compendio": {
+    "itens": [],
+    "magias": [],
+    "monstros": [
+      {
+        "id": "capanga",
+        "nome": "Capangas (grupo de 3)",
+        "vida": 2,
+        "defesa": 1,
+        "ataque": "4dF+2",
+        "texto": "Lutar Razoável (+2). Um grupo age como um só personagem."
+      },
+      {
+        "id": "rival",
+        "nome": "Rival à altura",
+        "vida": 3,
+        "defesa": 3,
+        "ataque": "4dF+3",
+        "texto": "Lutar Bom (+3), Atletismo Bom (+3). Tem uma consequência suave."
+      }
     ]
-   },
-   {
-    "titulo": "Anotações",
-    "bloco": "notas"
-   }
-  ]
- },
- "condicoes": [
-  {
-   "id": "impulso",
-   "nome": "Impulso",
-   "efeito": "Aspecto temporário que pode ser invocado uma vez de graça.",
-   "cor": "#5cc28a"
-  },
-  {
-   "id": "vantagem",
-   "nome": "Aspecto de situação",
-   "efeito": "Algo verdadeiro na cena que pode ser invocado.",
-   "cor": "#5c9ce2"
-  },
-  {
-   "id": "conc_suave",
-   "nome": "Consequência suave",
-   "efeito": "Absorve 2 de estresse; some depois de uma cena.",
-   "cor": "#e2b05c"
-  },
-  {
-   "id": "conc_moderada",
-   "nome": "Consequência moderada",
-   "efeito": "Absorve 4; dura uma sessão inteira.",
-   "cor": "#e26d5c"
-  },
-  {
-   "id": "conc_severa",
-   "nome": "Consequência severa",
-   "efeito": "Absorve 6; dura um cenário.",
-   "cor": "#8e44ad"
-  },
-  {
-   "id": "fora",
-   "nome": "Fora de ação",
-   "efeito": "Quem venceu decide o que acontece com o personagem.",
-   "cor": "#2c3e50"
   }
- ],
- "combate": {
-  "iniciativa": "percepcao + 4dF",
-  "ordem": "maior_primeiro",
-  "vida": "estresse_fisico",
-  "defesa": "defesa_fisica",
-  "armadura": "sem_armadura",
-  "acerto": "ataque >= defesa",
-  "dano": "dano",
-  "cobertura": {
-   "meia": 1,
-   "tres_quartos": 2,
-   "total": "impede"
-  },
-  "municao": false,
-  "nota": "Em FATE o dano são as tensões: diferença entre ataque e defesa. Marque o estresse na ficha ou use Dano no token."
- },
- "compendio": {
-  "itens": [],
-  "magias": [],
-  "monstros": [
-   {
-    "id": "capanga",
-    "nome": "Capangas (grupo de 3)",
-    "vida": 2,
-    "defesa": 1,
-    "ataque": "4dF+2",
-    "texto": "Lutar Razoável (+2). Um grupo age como um só personagem."
-   },
-   {
-    "id": "rival",
-    "nome": "Rival à altura",
-    "vida": 3,
-    "defesa": 3,
-    "ataque": "4dF+3",
-    "texto": "Lutar Bom (+3), Atletismo Bom (+3). Tem uma consequência suave."
-   }
-  ]
- }
 }

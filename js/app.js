@@ -237,6 +237,7 @@ $('#btn-novo-personagem').addEventListener('click', () => {
   estado.personagens.push(p);
   mudou('personagens');
   abrirFicha(p.id);
+  if (estado.tutorialFicha !== false) iniciarTutorial();
 });
 
 $('#lista-personagens').addEventListener('click', (e) => {
@@ -253,8 +254,67 @@ $('#lista-personagens').addEventListener('click', (e) => {
   }
 });
 
-function abrirFicha(id) { fichaAberta = id; renderFicha(); }
-function fecharFicha() { fichaAberta = null; $('#ficha').hidden = true; }
+function abrirFicha(id) { if (fichaAberta !== id) fecharTutorial(); fichaAberta = id; renderFicha(); }
+function fecharFicha() { fichaAberta = null; $('#ficha').hidden = true; fecharTutorial(); }
+
+// ---------- Tutorial da ficha: um passo por parte da ficha, com o texto do sistema ----------
+let tutorial = null; // { passos, i }
+function passosTutorial(pac) {
+  const F = pac.ficha;
+  const meio = F.tutorial?.length ? F.tutorial
+    : (F.secoes || []).map(sec => ({ secao: sec.titulo, texto: sec.texto || `Preencha "${sec.titulo}".` }));
+  return [
+    { texto: `Vamos montar sua ficha de ${pac.nome}, passo a passo. Cada passo destaca a parte da ficha que você preenche. Os valores calculados (como vida e defesa) se atualizam sozinhos quando você muda os números.` },
+    ...meio,
+    { texto: 'Pronto! Os botões de teste e de ataque rolam no chat. Para levar o personagem ao mapa, use ◉ na lista de Fichas. No Manual, os botões "Pôr na ficha" preenchem esta ficha para você. Reabra este guia quando quiser pelo botão ? no topo da ficha.' },
+  ];
+}
+function iniciarTutorial() {
+  const p = estado.personagens.find(x => x.id === fichaAberta);
+  if (!p) return;
+  tutorial = { passos: passosTutorial(pacoteDe(p)), i: 0 };
+  mostrarTutorial(true);
+}
+function fecharTutorial() {
+  tutorial = null;
+  $('#tutorial-ficha')?.remove();
+  document.querySelectorAll('#ficha .tut-alvo').forEach(e => e.classList.remove('tut-alvo'));
+}
+function marcarTutorial(rolar = false) {
+  document.querySelectorAll('#ficha .tut-alvo').forEach(e => e.classList.remove('tut-alvo'));
+  const passo = tutorial?.passos[tutorial.i];
+  if (!passo?.secao) { if (rolar) $('#ficha').scrollTop = 0; return; }
+  const alvo = [...document.querySelectorAll('#ficha section[data-secao]')].find(e => e.dataset.secao === passo.secao);
+  if (!alvo) return;
+  alvo.classList.add('tut-alvo');
+  if (rolar) alvo.scrollIntoView({ block: 'start', behavior: 'smooth' });
+}
+function mostrarTutorial(rolar = false) {
+  if (!tutorial) return;
+  let el = $('#tutorial-ficha');
+  if (!el) { el = document.createElement('div'); el.id = 'tutorial-ficha'; el.className = 'tutorial-ficha'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Como preencher a ficha'); document.body.append(el); }
+  const { passos, i } = tutorial, passo = passos[i];
+  el.innerHTML = `
+    <div class="tut-topo"><strong>${esc(passo.secao || (i === 0 ? 'Como preencher a ficha' : 'Tudo certo'))}</strong><small>${i + 1} de ${passos.length}</small><button data-tut="fechar" aria-label="Fechar guia">✕</button></div>
+    <p>${esc(passo.texto).replace(/\n/g, '<br>')}</p>
+    <div class="tut-acoes">
+      <label class="ajuda"><input type="checkbox" data-tut="auto" ${estado.tutorialFicha === false ? 'checked' : ''}> Não abrir sozinho em fichas novas</label>
+      <span>${i > 0 ? '<button data-tut="voltar">Voltar</button>' : ''}
+      <button class="primario" data-tut="${i < passos.length - 1 ? 'proximo' : 'fechar'}">${i < passos.length - 1 ? 'Próximo' : 'Concluir'}</button></span>
+    </div>`;
+  marcarTutorial(rolar);
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-tut]');
+  if (!b || !tutorial) return;
+  const acao = b.dataset.tut;
+  if (acao === 'fechar') fecharTutorial();
+  else if (acao === 'proximo') { tutorial.i++; mostrarTutorial(true); }
+  else if (acao === 'voltar') { tutorial.i--; mostrarTutorial(true); }
+});
+document.addEventListener('change', (e) => {
+  if (e.target.dataset?.tut === 'auto') { estado.tutorialFicha = !e.target.checked; mudou('config'); }
+});
 
 function renderFicha() {
   const el = $('#ficha');
@@ -312,7 +372,7 @@ function renderFicha() {
   const TITULOS = { recursos: 'Recursos', municao: 'Munição', ataques: 'Ataques', rolagens: 'Rolagens', condicoes: 'Condições', notas: 'Anotações' };
 
   const usados = new Set(), blocosUsados = new Set();
-  const secao = (titulo, corpo, cls = '') => corpo ? `<section class="${cls}">${titulo ? `<h3>${esc(titulo)}</h3>` : ''}${corpo}</section>` : '';
+  const secao = (titulo, corpo, cls = '') => corpo ? `<section class="${cls}" data-secao="${esc(titulo || '')}">${titulo ? `<h3>${esc(titulo)}</h3>` : ''}${corpo}</section>` : '';
   let html = '';
   for (const sec of F.secoes || []) {
     let corpo = '';
@@ -338,12 +398,14 @@ function renderFicha() {
     <div class="ficha-topo">
       <button class="retrato" data-retrato title="Escolher retrato">${p.retrato ? `<img src="${esc(p.retrato)}" alt="">` : '🖼'}</button>
       <div class="ficha-titulo"><input id="ficha-nome" value="${esc(p.nome)}" aria-label="Nome do personagem"><small>${esc(pac.nome)}</small></div>
+      <button data-tutorial title="Como preencher esta ficha" aria-label="Como preencher esta ficha">?</button>
       <button data-fechar title="Fechar">✕</button>
     </div>
     ${html}
     ${pac.aviso_ficha ? `<p class="ajuda aviso-licenca">${esc(pac.aviso_ficha)}</p>` : ''}
     <div class="linha-acoes"><button class="perigo" data-apagar>Apagar personagem</button></div>`;
   if (foco) { const f = el.querySelector(`[data-campo="${foco}"]`); f?.focus(); }
+  if (tutorial) marcarTutorial();
 }
 
 function fmtNum(n) { return typeof n === 'number' ? (Number.isInteger(n) ? n : n.toFixed(1)) : n; }
@@ -353,6 +415,7 @@ $('#ficha').addEventListener('click', (e) => {
   if (!p) return;
   const d = e.target.dataset;
   if ('fechar' in d) fecharFicha();
+  else if ('tutorial' in d) iniciarTutorial();
   else if (e.target.closest('[data-retrato]')) {
     escolherImagem((src) => {
       p.retrato = src;

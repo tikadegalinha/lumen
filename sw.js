@@ -1,6 +1,6 @@
 // Lumen: funciona sem internet depois da primeira visita.
 // Troque VERSAO a cada publicação para os aparelhos baixarem os arquivos novos.
-const VERSAO = 'lumen-0.9.1';
+const VERSAO = 'lumen-0.9.2';
 const ARQUIVOS = [
   './', 'index.html', 'manifest.webmanifest', 'css/style.css',
   'js/app.js', 'js/dice.js', 'js/pack.js', 'js/mesa.js', 'js/grade.js', 'js/store.js',

@@ -102,6 +102,15 @@ export function validarPacote(p) {
     });
   }
 
+  // tutorial da ficha (opcional): passos { secao: título de uma seção, texto }
+  if (ficha.tutorial !== undefined) {
+    if (!Array.isArray(ficha.tutorial)) err('"ficha.tutorial" precisa ser uma lista');
+    else ficha.tutorial.forEach((t, i) => {
+      if (!t || typeof t.texto !== 'string' || !t.texto.trim()) { err(`tutorial, passo ${i + 1}: precisa de "texto"`); return; }
+      if (t.secao && !(ficha.secoes || []).some(s => s.titulo === t.secao)) avisos.push(`tutorial, passo ${i + 1}: a seção "${t.secao}" não existe na ficha`);
+    });
+  }
+
   if (p.dados?.padrao) { try { analisar(p.dados.padrao); } catch (e) { err(`dados.padrao: ${e.message}`); } }
   if (p.combate?.iniciativa) {
     try { for (const v of variaveis(p.combate.iniciativa)) if (!ids.has(v)) err(`combate.iniciativa: "${v}" não existe na ficha`); }

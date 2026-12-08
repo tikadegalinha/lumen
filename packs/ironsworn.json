@@ -242,6 +242,32 @@
         "titulo": "Anotações",
         "bloco": "notas"
       }
+    ],
+    "tutorial": [
+      {
+        "secao": "Atributos",
+        "texto": "Distribua 3, 2, 2, 1 e 1 entre Agilidade, Coração, Ferro, Sombra e Astúcia."
+      },
+      {
+        "secao": "Saúde, espírito e suprimentos",
+        "texto": "Saúde, Espírito e Suprimentos começam em 5."
+      },
+      {
+        "secao": "Momento",
+        "texto": "O Momento começa em +2 (máximo +10). Ele sobe quando as coisas dão certo e pode ser queimado para trocar um resultado."
+      },
+      {
+        "secao": "Bens",
+        "texto": "Escolha 3 bens (assets): caminhos, talentos de combate, rituais ou companheiros. Anote também seu equipamento."
+      },
+      {
+        "secao": "Juramentos e vínculos",
+        "texto": "Jure um voto de origem (sua grande missão, épica) e um voto do incidente que começa a história. Anote os vínculos que você já tem; a Experiência começa em 0."
+      },
+      {
+        "secao": "Movimentos",
+        "texto": "Os botões rolam 1d6 + atributo contra os dados de desafio (2d10). Vencer os dois é sucesso forte; vencer um é sucesso fraco."
+      }
     ]
   },
   "condicoes": [

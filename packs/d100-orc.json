@@ -1,539 +1,565 @@
 {
- "formato": 1,
- "id": "d100-orc",
- "nome": "d100 percentual (ORC)",
- "versao": "1.0.0",
- "autor": "Chaosium Inc. (material ORC), adaptado pelo Lumen",
- "licenca": "Licença ORC: este produto usa material sob a ORC License, registrada na Library of Congress (TX 9-307-067) e disponível em www.paizo.com/orclicense e www.azoralaw.com/orclicense. Todas as garantias são recusadas conforme a licença. Baseado em Basic Roleplaying: Universal Game Engine © 2023 Chaosium Inc. Basic Roleplaying e Chaosium são marcas da Chaosium Inc.; este pacote não é oficial nem endossado.",
- "descricao": "Role 1d100 e passe com resultado igual ou menor que a perícia. Até 1/5 da perícia é especial; até 1/20 é crítico.",
- "dados": {
-  "padrao": "1d100",
-  "critico": "natural <= 5",
-  "falha_critica": "natural >= 96"
- },
- "grade": {
-  "tipo": "quadrada",
-  "tamanho": 1,
-  "unidade": "m",
-  "diagonal": "1"
- },
- "ficha": {
-  "atributos": [
-   {
-    "id": "for",
-    "nome": "FOR",
-    "tipo": "numero",
-    "padrao": 10,
-    "min": 1,
-    "max": 21,
-    "grupo": "Características"
-   },
-   {
-    "id": "con",
-    "nome": "CON",
-    "tipo": "numero",
-    "padrao": 10,
-    "min": 1,
-    "max": 21,
-    "grupo": "Características"
-   },
-   {
-    "id": "tam",
-    "nome": "TAM",
-    "tipo": "numero",
-    "padrao": 10,
-    "min": 1,
-    "max": 21,
-    "grupo": "Características"
-   },
-   {
-    "id": "des",
-    "nome": "DES",
-    "tipo": "numero",
-    "padrao": 10,
-    "min": 1,
-    "max": 21,
-    "grupo": "Características"
-   },
-   {
-    "id": "int",
-    "nome": "INT",
-    "tipo": "numero",
-    "padrao": 10,
-    "min": 1,
-    "max": 21,
-    "grupo": "Características"
-   },
-   {
-    "id": "pod",
-    "nome": "POD",
-    "tipo": "numero",
-    "padrao": 10,
-    "min": 1,
-    "max": 21,
-    "grupo": "Características"
-   },
-   {
-    "id": "apa",
-    "nome": "APA",
-    "tipo": "numero",
-    "padrao": 10,
-    "min": 1,
-    "max": 21,
-    "grupo": "Características"
-   },
-   {
-    "id": "pv_extra",
-    "nome": "Ajuste de PV",
-    "tipo": "numero",
-    "padrao": 0,
-    "grupo": "Combate"
-   },
-   {
-    "id": "armadura",
-    "nome": "Armadura (pontos)",
-    "tipo": "numero",
-    "padrao": 0,
-    "grupo": "Combate"
-   },
-   {
-    "id": "s_esquivar",
-    "nome": "Esquivar (%)",
-    "tipo": "numero",
-    "padrao": 0,
-    "min": 0,
-    "max": 100,
-    "grupo": "Pontos gastos em perícias"
-   },
-   {
-    "id": "s_perceber",
-    "nome": "Perceber (%)",
-    "tipo": "numero",
-    "padrao": 0,
-    "min": 0,
-    "max": 100,
-    "grupo": "Pontos gastos em perícias"
-   },
-   {
-    "id": "s_escutar",
-    "nome": "Escutar (%)",
-    "tipo": "numero",
-    "padrao": 0,
-    "min": 0,
-    "max": 100,
-    "grupo": "Pontos gastos em perícias"
-   },
-   {
-    "id": "s_furtividade",
-    "nome": "Furtividade (%)",
-    "tipo": "numero",
-    "padrao": 0,
-    "min": 0,
-    "max": 100,
-    "grupo": "Pontos gastos em perícias"
-   },
-   {
-    "id": "s_primeiros_socorros",
-    "nome": "Primeiros socorros (%)",
-    "tipo": "numero",
-    "padrao": 0,
-    "min": 0,
-    "max": 100,
-    "grupo": "Pontos gastos em perícias"
-   },
-   {
-    "id": "s_persuadir",
-    "nome": "Persuadir (%)",
-    "tipo": "numero",
-    "padrao": 0,
-    "min": 0,
-    "max": 100,
-    "grupo": "Pontos gastos em perícias"
-   },
-   {
-    "id": "s_escalar",
-    "nome": "Escalar (%)",
-    "tipo": "numero",
-    "padrao": 0,
-    "min": 0,
-    "max": 100,
-    "grupo": "Pontos gastos em perícias"
-   },
-   {
-    "id": "s_nadar",
-    "nome": "Nadar (%)",
-    "tipo": "numero",
-    "padrao": 0,
-    "min": 0,
-    "max": 100,
-    "grupo": "Pontos gastos em perícias"
-   },
-   {
-    "id": "s_briga",
-    "nome": "Briga (%)",
-    "tipo": "numero",
-    "padrao": 0,
-    "min": 0,
-    "max": 100,
-    "grupo": "Pontos gastos em perícias"
-   },
-   {
-    "id": "s_espada",
-    "nome": "Espada (%)",
-    "tipo": "numero",
-    "padrao": 0,
-    "min": 0,
-    "max": 100,
-    "grupo": "Pontos gastos em perícias"
-   },
-   {
-    "id": "s_arco",
-    "nome": "Arco (%)",
-    "tipo": "numero",
-    "padrao": 0,
-    "min": 0,
-    "max": 100,
-    "grupo": "Pontos gastos em perícias"
-   },
-   {
-    "id": "s_conhecimento",
-    "nome": "Conhecimento (%)",
-    "tipo": "numero",
-    "padrao": 0,
-    "min": 0,
-    "max": 100,
-    "grupo": "Pontos gastos em perícias"
-   },
-   {
-    "id": "equipamento",
-    "nome": "Equipamento",
-    "tipo": "area",
-    "linhas": 3,
-    "dica": ""
-   },
-   {
-    "id": "historico",
-    "nome": "Histórico, profissão e cultura",
-    "tipo": "area",
-    "linhas": 2,
-    "dica": ""
-   }
-  ],
-  "campos": [
-   {
-    "id": "pericia_esquivar",
-    "nome": "Esquivar %",
-    "formula": "min(99, des*2 + s_esquivar)",
-    "grupo": "Perícias"
-   },
-   {
-    "id": "pericia_perceber",
-    "nome": "Perceber %",
-    "formula": "min(99, 25 + s_perceber)",
-    "grupo": "Perícias"
-   },
-   {
-    "id": "pericia_escutar",
-    "nome": "Escutar %",
-    "formula": "min(99, 25 + s_escutar)",
-    "grupo": "Perícias"
-   },
-   {
-    "id": "pericia_furtividade",
-    "nome": "Furtividade %",
-    "formula": "min(99, 10 + s_furtividade)",
-    "grupo": "Perícias"
-   },
-   {
-    "id": "pericia_primeiros_socorros",
-    "nome": "Primeiros socorros %",
-    "formula": "min(99, 30 + s_primeiros_socorros)",
-    "grupo": "Perícias"
-   },
-   {
-    "id": "pericia_persuadir",
-    "nome": "Persuadir %",
-    "formula": "min(99, 15 + s_persuadir)",
-    "grupo": "Perícias"
-   },
-   {
-    "id": "pericia_escalar",
-    "nome": "Escalar %",
-    "formula": "min(99, 40 + s_escalar)",
-    "grupo": "Perícias"
-   },
-   {
-    "id": "pericia_nadar",
-    "nome": "Nadar %",
-    "formula": "min(99, 25 + s_nadar)",
-    "grupo": "Perícias"
-   },
-   {
-    "id": "pericia_briga",
-    "nome": "Briga %",
-    "formula": "min(99, 25 + s_briga)",
-    "grupo": "Perícias"
-   },
-   {
-    "id": "pericia_espada",
-    "nome": "Espada %",
-    "formula": "min(99, 15 + s_espada)",
-    "grupo": "Perícias"
-   },
-   {
-    "id": "pericia_arco",
-    "nome": "Arco %",
-    "formula": "min(99, 5 + s_arco)",
-    "grupo": "Perícias"
-   },
-   {
-    "id": "pericia_conhecimento",
-    "nome": "Conhecimento %",
-    "formula": "min(99, 5 + s_conhecimento)",
-    "grupo": "Perícias"
-   },
-   {
-    "id": "vida",
-    "nome": "Pontos de Vida",
-    "tipo": "recurso",
-    "max": "ceil((con + tam) / 2) + pv_extra",
-    "grupo": "Recursos"
-   },
-   {
-    "id": "poder",
-    "nome": "Pontos de Poder",
-    "tipo": "recurso",
-    "max": "pod",
-    "grupo": "Recursos"
-   },
-   {
-    "id": "defesa_d100",
-    "nome": "Defesa",
-    "formula": "0",
-    "grupo": "Combate"
-   },
-   {
-    "id": "mod_dano",
-    "nome": "Modificador de dano (FOR+TAM)",
-    "formula": "if(for + tam <= 12, -4, if(for + tam <= 16, -2, if(for + tam <= 24, 0, if(for + tam <= 32, 2, 4))))",
-    "grupo": "Combate"
-   }
-  ],
-  "rolagens": [
-   {
-    "nome": "Esquivar (sucesso se ≤ perícia; especial ≤ 1/5; crítico ≤ 1/20)",
-    "formula": "1d100"
-   },
-   {
-    "nome": "Perceber (sucesso se ≤ perícia; especial ≤ 1/5; crítico ≤ 1/20)",
-    "formula": "1d100"
-   },
-   {
-    "nome": "Escutar (sucesso se ≤ perícia; especial ≤ 1/5; crítico ≤ 1/20)",
-    "formula": "1d100"
-   },
-   {
-    "nome": "Furtividade (sucesso se ≤ perícia; especial ≤ 1/5; crítico ≤ 1/20)",
-    "formula": "1d100"
-   },
-   {
-    "nome": "Teste d100",
-    "formula": "1d100"
-   },
-   {
-    "nome": "Resistência (POD x POD)",
-    "formula": "1d100"
-   },
-   {
-    "nome": "Sorte (POD × 5)",
-    "formula": "1d100"
-   }
-  ],
-  "ataques": [
-   {
-    "nome": "Espada larga",
-    "ataque": "1d100",
-    "dano": "1d8 + 1 + mod_dano",
-    "alcance": 1
-   },
-   {
-    "nome": "Briga",
-    "ataque": "1d100",
-    "dano": "1d3 + mod_dano",
-    "alcance": 1
-   },
-   {
-    "nome": "Arco",
-    "ataque": "1d100",
-    "dano": "1d8 + 1",
-    "alcance": 60,
-    "municao": "flechas"
-   }
-  ],
-  "municoes": [
-   {
-    "id": "flechas",
-    "nome": "Flechas",
-    "padrao": 12
-   }
-  ],
-  "secoes": [
-   {
-    "titulo": "Histórico",
-    "itens": [
-     "historico"
+  "formato": 1,
+  "id": "d100-orc",
+  "nome": "d100 percentual (ORC)",
+  "versao": "1.0.0",
+  "autor": "Chaosium Inc. (material ORC), adaptado pelo Lumen",
+  "licenca": "Licença ORC: este produto usa material sob a ORC License, registrada na Library of Congress (TX 9-307-067) e disponível em www.paizo.com/orclicense e www.azoralaw.com/orclicense. Todas as garantias são recusadas conforme a licença. Baseado em Basic Roleplaying: Universal Game Engine © 2023 Chaosium Inc. Basic Roleplaying e Chaosium são marcas da Chaosium Inc.; este pacote não é oficial nem endossado.",
+  "descricao": "Role 1d100 e passe com resultado igual ou menor que a perícia. Até 1/5 da perícia é especial; até 1/20 é crítico.",
+  "dados": {
+    "padrao": "1d100",
+    "critico": "natural <= 5",
+    "falha_critica": "natural >= 96"
+  },
+  "grade": {
+    "tipo": "quadrada",
+    "tamanho": 1,
+    "unidade": "m",
+    "diagonal": "1"
+  },
+  "ficha": {
+    "atributos": [
+      {
+        "id": "for",
+        "nome": "FOR",
+        "tipo": "numero",
+        "padrao": 10,
+        "min": 1,
+        "max": 21,
+        "grupo": "Características"
+      },
+      {
+        "id": "con",
+        "nome": "CON",
+        "tipo": "numero",
+        "padrao": 10,
+        "min": 1,
+        "max": 21,
+        "grupo": "Características"
+      },
+      {
+        "id": "tam",
+        "nome": "TAM",
+        "tipo": "numero",
+        "padrao": 10,
+        "min": 1,
+        "max": 21,
+        "grupo": "Características"
+      },
+      {
+        "id": "des",
+        "nome": "DES",
+        "tipo": "numero",
+        "padrao": 10,
+        "min": 1,
+        "max": 21,
+        "grupo": "Características"
+      },
+      {
+        "id": "int",
+        "nome": "INT",
+        "tipo": "numero",
+        "padrao": 10,
+        "min": 1,
+        "max": 21,
+        "grupo": "Características"
+      },
+      {
+        "id": "pod",
+        "nome": "POD",
+        "tipo": "numero",
+        "padrao": 10,
+        "min": 1,
+        "max": 21,
+        "grupo": "Características"
+      },
+      {
+        "id": "apa",
+        "nome": "APA",
+        "tipo": "numero",
+        "padrao": 10,
+        "min": 1,
+        "max": 21,
+        "grupo": "Características"
+      },
+      {
+        "id": "pv_extra",
+        "nome": "Ajuste de PV",
+        "tipo": "numero",
+        "padrao": 0,
+        "grupo": "Combate"
+      },
+      {
+        "id": "armadura",
+        "nome": "Armadura (pontos)",
+        "tipo": "numero",
+        "padrao": 0,
+        "grupo": "Combate"
+      },
+      {
+        "id": "s_esquivar",
+        "nome": "Esquivar (%)",
+        "tipo": "numero",
+        "padrao": 0,
+        "min": 0,
+        "max": 100,
+        "grupo": "Pontos gastos em perícias"
+      },
+      {
+        "id": "s_perceber",
+        "nome": "Perceber (%)",
+        "tipo": "numero",
+        "padrao": 0,
+        "min": 0,
+        "max": 100,
+        "grupo": "Pontos gastos em perícias"
+      },
+      {
+        "id": "s_escutar",
+        "nome": "Escutar (%)",
+        "tipo": "numero",
+        "padrao": 0,
+        "min": 0,
+        "max": 100,
+        "grupo": "Pontos gastos em perícias"
+      },
+      {
+        "id": "s_furtividade",
+        "nome": "Furtividade (%)",
+        "tipo": "numero",
+        "padrao": 0,
+        "min": 0,
+        "max": 100,
+        "grupo": "Pontos gastos em perícias"
+      },
+      {
+        "id": "s_primeiros_socorros",
+        "nome": "Primeiros socorros (%)",
+        "tipo": "numero",
+        "padrao": 0,
+        "min": 0,
+        "max": 100,
+        "grupo": "Pontos gastos em perícias"
+      },
+      {
+        "id": "s_persuadir",
+        "nome": "Persuadir (%)",
+        "tipo": "numero",
+        "padrao": 0,
+        "min": 0,
+        "max": 100,
+        "grupo": "Pontos gastos em perícias"
+      },
+      {
+        "id": "s_escalar",
+        "nome": "Escalar (%)",
+        "tipo": "numero",
+        "padrao": 0,
+        "min": 0,
+        "max": 100,
+        "grupo": "Pontos gastos em perícias"
+      },
+      {
+        "id": "s_nadar",
+        "nome": "Nadar (%)",
+        "tipo": "numero",
+        "padrao": 0,
+        "min": 0,
+        "max": 100,
+        "grupo": "Pontos gastos em perícias"
+      },
+      {
+        "id": "s_briga",
+        "nome": "Briga (%)",
+        "tipo": "numero",
+        "padrao": 0,
+        "min": 0,
+        "max": 100,
+        "grupo": "Pontos gastos em perícias"
+      },
+      {
+        "id": "s_espada",
+        "nome": "Espada (%)",
+        "tipo": "numero",
+        "padrao": 0,
+        "min": 0,
+        "max": 100,
+        "grupo": "Pontos gastos em perícias"
+      },
+      {
+        "id": "s_arco",
+        "nome": "Arco (%)",
+        "tipo": "numero",
+        "padrao": 0,
+        "min": 0,
+        "max": 100,
+        "grupo": "Pontos gastos em perícias"
+      },
+      {
+        "id": "s_conhecimento",
+        "nome": "Conhecimento (%)",
+        "tipo": "numero",
+        "padrao": 0,
+        "min": 0,
+        "max": 100,
+        "grupo": "Pontos gastos em perícias"
+      },
+      {
+        "id": "equipamento",
+        "nome": "Equipamento",
+        "tipo": "area",
+        "linhas": 3,
+        "dica": ""
+      },
+      {
+        "id": "historico",
+        "nome": "Histórico, profissão e cultura",
+        "tipo": "area",
+        "linhas": 2,
+        "dica": ""
+      }
+    ],
+    "campos": [
+      {
+        "id": "pericia_esquivar",
+        "nome": "Esquivar %",
+        "formula": "min(99, des*2 + s_esquivar)",
+        "grupo": "Perícias"
+      },
+      {
+        "id": "pericia_perceber",
+        "nome": "Perceber %",
+        "formula": "min(99, 25 + s_perceber)",
+        "grupo": "Perícias"
+      },
+      {
+        "id": "pericia_escutar",
+        "nome": "Escutar %",
+        "formula": "min(99, 25 + s_escutar)",
+        "grupo": "Perícias"
+      },
+      {
+        "id": "pericia_furtividade",
+        "nome": "Furtividade %",
+        "formula": "min(99, 10 + s_furtividade)",
+        "grupo": "Perícias"
+      },
+      {
+        "id": "pericia_primeiros_socorros",
+        "nome": "Primeiros socorros %",
+        "formula": "min(99, 30 + s_primeiros_socorros)",
+        "grupo": "Perícias"
+      },
+      {
+        "id": "pericia_persuadir",
+        "nome": "Persuadir %",
+        "formula": "min(99, 15 + s_persuadir)",
+        "grupo": "Perícias"
+      },
+      {
+        "id": "pericia_escalar",
+        "nome": "Escalar %",
+        "formula": "min(99, 40 + s_escalar)",
+        "grupo": "Perícias"
+      },
+      {
+        "id": "pericia_nadar",
+        "nome": "Nadar %",
+        "formula": "min(99, 25 + s_nadar)",
+        "grupo": "Perícias"
+      },
+      {
+        "id": "pericia_briga",
+        "nome": "Briga %",
+        "formula": "min(99, 25 + s_briga)",
+        "grupo": "Perícias"
+      },
+      {
+        "id": "pericia_espada",
+        "nome": "Espada %",
+        "formula": "min(99, 15 + s_espada)",
+        "grupo": "Perícias"
+      },
+      {
+        "id": "pericia_arco",
+        "nome": "Arco %",
+        "formula": "min(99, 5 + s_arco)",
+        "grupo": "Perícias"
+      },
+      {
+        "id": "pericia_conhecimento",
+        "nome": "Conhecimento %",
+        "formula": "min(99, 5 + s_conhecimento)",
+        "grupo": "Perícias"
+      },
+      {
+        "id": "vida",
+        "nome": "Pontos de Vida",
+        "tipo": "recurso",
+        "max": "ceil((con + tam) / 2) + pv_extra",
+        "grupo": "Recursos"
+      },
+      {
+        "id": "poder",
+        "nome": "Pontos de Poder",
+        "tipo": "recurso",
+        "max": "pod",
+        "grupo": "Recursos"
+      },
+      {
+        "id": "defesa_d100",
+        "nome": "Defesa",
+        "formula": "0",
+        "grupo": "Combate"
+      },
+      {
+        "id": "mod_dano",
+        "nome": "Modificador de dano (FOR+TAM)",
+        "formula": "if(for + tam <= 12, -4, if(for + tam <= 16, -2, if(for + tam <= 24, 0, if(for + tam <= 32, 2, 4))))",
+        "grupo": "Combate"
+      }
+    ],
+    "rolagens": [
+      {
+        "nome": "Esquivar (sucesso se ≤ perícia; especial ≤ 1/5; crítico ≤ 1/20)",
+        "formula": "1d100"
+      },
+      {
+        "nome": "Perceber (sucesso se ≤ perícia; especial ≤ 1/5; crítico ≤ 1/20)",
+        "formula": "1d100"
+      },
+      {
+        "nome": "Escutar (sucesso se ≤ perícia; especial ≤ 1/5; crítico ≤ 1/20)",
+        "formula": "1d100"
+      },
+      {
+        "nome": "Furtividade (sucesso se ≤ perícia; especial ≤ 1/5; crítico ≤ 1/20)",
+        "formula": "1d100"
+      },
+      {
+        "nome": "Teste d100",
+        "formula": "1d100"
+      },
+      {
+        "nome": "Resistência (POD x POD)",
+        "formula": "1d100"
+      },
+      {
+        "nome": "Sorte (POD × 5)",
+        "formula": "1d100"
+      }
+    ],
+    "ataques": [
+      {
+        "nome": "Espada larga",
+        "ataque": "1d100",
+        "dano": "1d8 + 1 + mod_dano",
+        "alcance": 1
+      },
+      {
+        "nome": "Briga",
+        "ataque": "1d100",
+        "dano": "1d3 + mod_dano",
+        "alcance": 1
+      },
+      {
+        "nome": "Arco",
+        "ataque": "1d100",
+        "dano": "1d8 + 1",
+        "alcance": 60,
+        "municao": "flechas"
+      }
+    ],
+    "municoes": [
+      {
+        "id": "flechas",
+        "nome": "Flechas",
+        "padrao": 12
+      }
+    ],
+    "secoes": [
+      {
+        "titulo": "Histórico",
+        "itens": [
+          "historico"
+        ]
+      },
+      {
+        "titulo": "Características",
+        "itens": [
+          "for",
+          "con",
+          "tam",
+          "des",
+          "int",
+          "pod",
+          "apa"
+        ],
+        "colunas": 4
+      },
+      {
+        "titulo": "Vida e Poder",
+        "itens": [
+          "vida",
+          "poder",
+          "pv_extra",
+          "armadura",
+          "mod_dano",
+          "defesa_d100"
+        ],
+        "colunas": 3,
+        "destaque": true
+      },
+      {
+        "titulo": "Perícias (porcentagem final)",
+        "itens": [
+          "pericia_esquivar",
+          "pericia_perceber",
+          "pericia_escutar",
+          "pericia_furtividade",
+          "pericia_primeiros_socorros",
+          "pericia_persuadir",
+          "pericia_escalar",
+          "pericia_nadar",
+          "pericia_briga",
+          "pericia_espada",
+          "pericia_arco",
+          "pericia_conhecimento"
+        ],
+        "colunas": 3
+      },
+      {
+        "titulo": "Pontos gastos em perícias",
+        "itens": [
+          "s_esquivar",
+          "s_perceber",
+          "s_escutar",
+          "s_furtividade",
+          "s_primeiros_socorros",
+          "s_persuadir",
+          "s_escalar",
+          "s_nadar",
+          "s_briga",
+          "s_espada",
+          "s_arco",
+          "s_conhecimento"
+        ],
+        "colunas": 4
+      },
+      {
+        "titulo": "Testes",
+        "bloco": "rolagens"
+      },
+      {
+        "titulo": "Armas",
+        "bloco": "ataques"
+      },
+      {
+        "titulo": "Equipamento",
+        "itens": [
+          "equipamento"
+        ]
+      },
+      {
+        "titulo": "Condições",
+        "bloco": "condicoes"
+      },
+      {
+        "titulo": "Anotações",
+        "bloco": "notas"
+      }
+    ],
+    "tutorial": [
+      {
+        "secao": "Características",
+        "texto": "Role 3d6 para FOR, CON, DES, POD e APA, e 2d6+6 para TAM e INT (ou use o método que o mestre escolher)."
+      },
+      {
+        "secao": "Vida e Poder",
+        "texto": "Os Pontos de Vida e de Poder e o modificador de dano são calculados pelas características. Anote a armadura que você usa."
+      },
+      {
+        "secao": "Histórico",
+        "texto": "Escreva histórico, profissão e cultura. A profissão diz quais perícias você treinou."
+      },
+      {
+        "secao": "Pontos gastos em perícias",
+        "texto": "Distribua os pontos de perícia que o mestre definir, de preferência nas perícias da profissão. A porcentagem final soma a base com o que você gastou."
+      },
+      {
+        "secao": "Perícias (porcentagem final)",
+        "texto": "Este é o valor que você precisa tirar igual ou abaixo no d100."
+      },
+      {
+        "secao": "Testes",
+        "texto": "Os botões rolam 1d100 contra a perícia. Resultado bem baixo é especial ou crítico."
+      }
     ]
-   },
-   {
-    "titulo": "Características",
-    "itens": [
-     "for",
-     "con",
-     "tam",
-     "des",
-     "int",
-     "pod",
-     "apa"
-    ],
-    "colunas": 4
-   },
-   {
-    "titulo": "Vida e Poder",
-    "itens": [
-     "vida",
-     "poder",
-     "pv_extra",
-     "armadura",
-     "mod_dano",
-     "defesa_d100"
-    ],
-    "colunas": 3,
-    "destaque": true
-   },
-   {
-    "titulo": "Perícias (porcentagem final)",
-    "itens": [
-     "pericia_esquivar",
-     "pericia_perceber",
-     "pericia_escutar",
-     "pericia_furtividade",
-     "pericia_primeiros_socorros",
-     "pericia_persuadir",
-     "pericia_escalar",
-     "pericia_nadar",
-     "pericia_briga",
-     "pericia_espada",
-     "pericia_arco",
-     "pericia_conhecimento"
-    ],
-    "colunas": 3
-   },
-   {
-    "titulo": "Pontos gastos em perícias",
-    "itens": [
-     "s_esquivar",
-     "s_perceber",
-     "s_escutar",
-     "s_furtividade",
-     "s_primeiros_socorros",
-     "s_persuadir",
-     "s_escalar",
-     "s_nadar",
-     "s_briga",
-     "s_espada",
-     "s_arco",
-     "s_conhecimento"
-    ],
-    "colunas": 4
-   },
-   {
-    "titulo": "Testes",
-    "bloco": "rolagens"
-   },
-   {
-    "titulo": "Armas",
-    "bloco": "ataques"
-   },
-   {
-    "titulo": "Equipamento",
-    "itens": [
-     "equipamento"
+  },
+  "condicoes": [
+    {
+      "id": "ferimento_grave",
+      "nome": "Ferimento grave",
+      "efeito": "Dano de metade ou mais dos PV num golpe: teste de CON × 5."
+    },
+    {
+      "id": "inconsciente",
+      "nome": "Inconsciente",
+      "efeito": "PV em 0 ou menos."
+    },
+    {
+      "id": "sangrando",
+      "nome": "Sangrando",
+      "efeito": "Perde 1 PV por rodada até ser tratado."
+    },
+    {
+      "id": "atordoado",
+      "nome": "Atordoado",
+      "efeito": "Não age nesta rodada."
+    }
+  ],
+  "combate": {
+    "iniciativa": "des",
+    "ordem": "maior_primeiro",
+    "vida": "vida",
+    "defesa": "defesa_d100",
+    "armadura": "armadura",
+    "acerto": "1",
+    "dano": "max(0, dano - armadura)",
+    "critico": "natural <= 5",
+    "dano_critico": "dano * 2",
+    "cobertura": {
+      "meia": 0,
+      "tres_quartos": 0,
+      "total": "impede"
+    },
+    "municao": true,
+    "nota": "O teste de ataque é contra a perícia do atacante; a defesa (Esquivar ou Aparar) é outro teste."
+  },
+  "compendio": {
+    "itens": [],
+    "magias": [],
+    "monstros": [
+      {
+        "id": "lobo",
+        "nome": "Lobo",
+        "vida": 11,
+        "defesa": 0,
+        "armadura": 1,
+        "ataque": "1d100",
+        "dano": "1d8",
+        "texto": "Mordida 50%."
+      },
+      {
+        "id": "bandido",
+        "nome": "Bandido",
+        "vida": 12,
+        "defesa": 0,
+        "armadura": 2,
+        "ataque": "1d100",
+        "dano": "1d6+1",
+        "texto": "Faca 45%, Esquivar 30%."
+      }
     ]
-   },
-   {
-    "titulo": "Condições",
-    "bloco": "condicoes"
-   },
-   {
-    "titulo": "Anotações",
-    "bloco": "notas"
-   }
-  ]
- },
- "condicoes": [
-  {
-   "id": "ferimento_grave",
-   "nome": "Ferimento grave",
-   "efeito": "Dano de metade ou mais dos PV num golpe: teste de CON × 5."
-  },
-  {
-   "id": "inconsciente",
-   "nome": "Inconsciente",
-   "efeito": "PV em 0 ou menos."
-  },
-  {
-   "id": "sangrando",
-   "nome": "Sangrando",
-   "efeito": "Perde 1 PV por rodada até ser tratado."
-  },
-  {
-   "id": "atordoado",
-   "nome": "Atordoado",
-   "efeito": "Não age nesta rodada."
   }
- ],
- "combate": {
-  "iniciativa": "des",
-  "ordem": "maior_primeiro",
-  "vida": "vida",
-  "defesa": "defesa_d100",
-  "armadura": "armadura",
-  "acerto": "1",
-  "dano": "max(0, dano - armadura)",
-  "critico": "natural <= 5",
-  "dano_critico": "dano * 2",
-  "cobertura": {
-   "meia": 0,
-   "tres_quartos": 0,
-   "total": "impede"
-  },
-  "municao": true,
-  "nota": "O teste de ataque é contra a perícia do atacante; a defesa (Esquivar ou Aparar) é outro teste."
- },
- "compendio": {
-  "itens": [],
-  "magias": [],
-  "monstros": [
-   {
-    "id": "lobo",
-    "nome": "Lobo",
-    "vida": 11,
-    "defesa": 0,
-    "armadura": 1,
-    "ataque": "1d100",
-    "dano": "1d8",
-    "texto": "Mordida 50%."
-   },
-   {
-    "id": "bandido",
-    "nome": "Bandido",
-    "vida": 12,
-    "defesa": 0,
-    "armadura": 2,
-    "ataque": "1d100",
-    "dano": "1d6+1",
-    "texto": "Faca 45%, Esquivar 30%."
-   }
-  ]
- }
 }

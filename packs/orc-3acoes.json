@@ -678,6 +678,44 @@
         "titulo": "Anotações",
         "bloco": "notas"
       }
+    ],
+    "tutorial": [
+      {
+        "secao": "Personagem",
+        "texto": "Escolha ancestralidade, antecedente e classe, e comece no nível 1."
+      },
+      {
+        "secao": "Atributos",
+        "texto": "Todos os modificadores começam em +0. Aplique as melhorias: as da ancestralidade, 2 do antecedente, 1 da classe e mais 4 livres. Cada melhoria soma +1 (no 1º nível, nada passa de +4)."
+      },
+      {
+        "secao": "Defesas e vida",
+        "texto": "Preencha os PV da ancestralidade e os PV por nível da classe; a vida total é calculada pela ficha. Informe o bônus da armadura e o limite de Destreza dela. Você começa cada sessão com 1 Ponto de Heroísmo."
+      },
+      {
+        "secao": "Proficiências",
+        "texto": "Para cada proficiência, digite o bônus do grau que a classe dá: 0 destreinado, 2 treinado, 4 especialista, 6 mestre, 8 lendário. A ficha soma o seu nível sozinha."
+      },
+      {
+        "secao": "Perícias",
+        "texto": "Ponha 2 (treinado) nas perícias da classe e do antecedente, e em mais um número de perícias igual ao seu modificador de Inteligência."
+      },
+      {
+        "secao": "Golpes",
+        "texto": "No seu turno você tem 3 ações. Cada golpe depois do primeiro no mesmo turno sofre penalidade. Os botões rolam acerto e dano no chat."
+      },
+      {
+        "secao": "Talentos",
+        "texto": "Anote os talentos de ancestralidade, de classe e de antecedente do 1º nível."
+      },
+      {
+        "secao": "Magias",
+        "texto": "Se sua classe conjura, anote truques, magias e pontos de foco."
+      },
+      {
+        "secao": "Equipamento",
+        "texto": "Anote o equipamento e as moedas iniciais."
+      }
     ]
   },
   "condicoes": [

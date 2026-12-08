@@ -309,3 +309,23 @@ body.jogador [data-modo="desenho"], body.jogador [data-modo="nevoa"], body.jogad
 .menu-linha span, .menu-linha b { flex: 1; }
 .menu-abrir { display: flex; gap: 8px; align-items: center; justify-content: center; margin-top: 18px; color: var(--texto-2); font-size: 13px; }
 .menu-grade .primario small { color: rgba(0,0,0,.65); }
+
+/* Tutorial da ficha */
+.ficha section { scroll-margin-top: 12px; }
+.ficha section.tut-alvo { outline: 2px solid var(--luz); outline-offset: 6px; border-radius: 8px; }
+.tutorial-ficha {
+  position: fixed; top: 64px; z-index: 11; width: 300px;
+  right: calc(var(--lateral) + 24px + min(520px, calc(100vw - var(--lateral) - 100px)));
+  background: var(--fundo-2); border: 2px solid var(--luz); border-radius: 12px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, .5); padding: 14px; font-size: 14px; line-height: 1.45;
+}
+.tutorial-ficha p { margin: 8px 0 12px; }
+.tut-topo { display: flex; align-items: center; gap: 8px; }
+.tut-topo strong { flex: 1; }
+.tut-topo small { color: var(--texto-2); }
+.tut-acoes { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+.tut-acoes label { display: flex; gap: 6px; align-items: center; }
+.tut-acoes span { display: flex; gap: 6px; margin-left: auto; }
+@media (max-width: 1000px) {
+  .tutorial-ficha { top: auto; bottom: 12px; left: 12px; right: 12px; width: auto; max-height: 45vh; overflow: auto; z-index: 17; }
+}

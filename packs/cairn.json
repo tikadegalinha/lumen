@@ -233,6 +233,36 @@
         "titulo": "Anotações",
         "bloco": "notas"
       }
+    ],
+    "tutorial": [
+      {
+        "secao": "Atributos",
+        "texto": "Role 3d6 para Força, depois para Destreza e depois para Vontade, nessa ordem. Se quiser, troque dois desses valores entre si. Digite em cada atributo; a Força atual começa igual à Força."
+      },
+      {
+        "secao": "Proteção e armadura",
+        "texto": "Role 1d6 para seus Pontos de Proteção e anote em Proteção máxima. A armadura soma no máximo 3 (escudo, capacete e armadura contam)."
+      },
+      {
+        "secao": "Antecedente",
+        "texto": "Escolha ou role seu antecedente e seus traços: físico, pele, cabelo, rosto, fala, vestes, virtude e vício."
+      },
+      {
+        "secao": "Inventário",
+        "texto": "Anote os itens iniciais do antecedente e 3d6 moedas de ouro. Você tem 10 espaços: mãos, corpo e mochila. Itens volumosos ocupam 2."
+      },
+      {
+        "secao": "Armas",
+        "texto": "Os botões de arma rolam o dano direto: em Cairn não existe teste de acerto."
+      },
+      {
+        "secao": "Salvaguardas",
+        "texto": "Os testes de Força, Destreza e Vontade são d20: igual ou menor que o atributo é sucesso."
+      },
+      {
+        "secao": "Cicatrizes",
+        "texto": "Quando um golpe zerar sua Proteção exatamente, anote aqui a cicatriz que você ganhar."
+      }
     ]
   },
   "condicoes": [
