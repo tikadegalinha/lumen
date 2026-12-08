@@ -25,3 +25,10 @@ Os mapas prontos e as ilustrações de personagens e criaturas foram feitos para
 O Lumen é uma produção independente e não é afiliado à Need Games nem à Rooster Games. Fabula Ultima é uma criação de Emanuele Galletto, publicada pela Need Games e Rooster Games. O pacote "Fabula Ultima (compatível)" segue a [Fabula Ultima Third Party Tabletop License 1.0](https://need.games/wp-content/uploads/2024/06/Fabula-Ultima-Third-Party-Tabletop-License-1.0.pdf) e exige o Livro Básico de Fabula Ultima para jogar. Ele traz só o que a licença libera: armas, armaduras, escudos e itens de inventário básicos, regras e poderes de classe, poderes heroicos, características de itens raros e feitiços de NPC. Bestiário, ilustrações e o resto do texto dos livros não estão incluídos.
 
 Aviso de IA: as ilustrações e mapas da biblioteca do Lumen foram feitos com ajuda de inteligência artificial.
+
+## Bestiários dos sistemas
+
+- **D&D 5e (SRD 5.2):** 331 criaturas do System Reference Document 5.2 © Wizards of the Coast LLC, licenciado sob a [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/legalcode). Dados obtidos via projeto open5e-api. Nomes e ações das criaturas estão em inglês; rótulos traduzidos pelo Lumen.
+- **Cairn:** 145 monstros de [cairnrpg.com](https://cairnrpg.com), de Yochai Gal e colaboradores, sob [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). O pacote Cairn do Lumen também é CC BY-SA 4.0.
+- **Ironsworn:** 29 inimigos do Ironsworn Rulebook, de Shawn Tomkin ([ironswornrpg.com](https://www.ironswornrpg.com)), sob [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), via o pacote Datasworn. Uso não comercial; estas entradas ficam sob a mesma licença.
+- **Fantasia de três ações (ORC):** 490 criaturas do Pathfinder Monster Core © 2024 Paizo Inc., sob a ORC License, com dados do projeto pf2e para Foundry VTT. Só estatísticas; descrições, lore e criaturas únicas não foram incluídas. Não é oficial nem endossado pela Paizo.

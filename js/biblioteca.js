@@ -53,6 +53,8 @@ export async function escolherImagem(escolher, { busca = '', enviarPropria = tru
   const L = await carregarImagens();
   const cats = [...new Set(L.map(m => m.cat))];
   let cat = 'Todas', tipo = 'Todas', q = busca;
+  // nome sem imagem parecida (ex.: monstro com nome em inglês): mostra tudo em vez de "nada encontrado"
+  if (q && !L.some(m => semAcento([m.nome, m.desc, ...(m.tags || [])].join(' ')).includes(semAcento(q).trim()))) q = '';
   const j = janela(`<div class="janela-topo"><h2>Imagem do token</h2><button data-fechar-janela aria-label="Fechar">✕</button></div>
     <div class="linha-acoes"><input class="busca" id="bib-q" placeholder="Buscar: lobo, mago, dragão…" value="${esc(q)}" style="flex:1">
     ${enviarPropria ? '<button id="bib-propria">Usar imagem minha</button><input type="file" id="bib-arq" accept="image/*" hidden>' : ''}</div>

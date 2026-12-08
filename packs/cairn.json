@@ -1,347 +1,1767 @@
 {
- "formato": 1,
- "id": "cairn",
- "nome": "Cairn",
- "versao": "1.0.0",
- "autor": "Yochai Gal, adaptado pelo Lumen",
- "licenca": "CC BY-SA 4.0. Cairn é de Yochai Gal (cairnrpg.com) e está sob a Creative Commons Attribution-ShareAlike 4.0. Este pacote também é CC BY-SA 4.0.",
- "descricao": "Salvaguarda: role 1d20 e passe se tirar igual ou menos que o atributo. Ataques sempre acertam: role o dano e tire a armadura.",
- "dados": {
-  "padrao": "1d20"
- },
- "grade": {
-  "tipo": "quadrada",
-  "tamanho": 1.5,
-  "unidade": "m",
-  "diagonal": "1"
- },
- "ficha": {
-  "atributos": [
-   {
-    "id": "forca",
-    "nome": "Força (FOR)",
-    "tipo": "numero",
-    "padrao": 10,
-    "min": 0,
-    "max": 18,
-    "grupo": "Atributos"
-   },
-   {
-    "id": "destreza",
-    "nome": "Destreza (DES)",
-    "tipo": "numero",
-    "padrao": 10,
-    "min": 0,
-    "max": 18,
-    "grupo": "Atributos"
-   },
-   {
-    "id": "vontade",
-    "nome": "Vontade (VON)",
-    "tipo": "numero",
-    "padrao": 10,
-    "min": 0,
-    "max": 18,
-    "grupo": "Atributos"
-   },
-   {
-    "id": "pv_max",
-    "nome": "Proteção máxima (PP)",
-    "tipo": "numero",
-    "padrao": 4,
-    "min": 1,
-    "max": 6,
-    "grupo": "Atributos"
-   },
-   {
-    "id": "armadura",
-    "nome": "Armadura (máx. 3)",
-    "tipo": "numero",
-    "padrao": 0,
-    "min": 0,
-    "max": 3,
-    "grupo": "Combate"
-   },
-   {
-    "id": "antecedente",
-    "nome": "Antecedente",
-    "tipo": "texto",
-    "grupo": "Detalhes"
-   },
-   {
-    "id": "moedas",
-    "nome": "Moedas de ouro",
-    "tipo": "numero",
-    "padrao": 0,
-    "grupo": "Detalhes"
-   },
-   {
-    "id": "inventario",
-    "nome": "Inventário (10 espaços: mãos, corpo e mochila)",
-    "tipo": "area",
-    "linhas": 6,
-    "dica": "1. Espada (d8)\n2. Escudo (+1 armadura)"
-   },
-   {
-    "id": "tracos",
-    "nome": "Traços: físico, pele, cabelo, rosto, fala, vestes, virtude, vício",
-    "tipo": "area",
-    "linhas": 3,
-    "dica": ""
-   },
-   {
-    "id": "cicatrizes",
-    "nome": "Cicatrizes",
-    "tipo": "area",
-    "linhas": 2,
-    "dica": ""
-   }
-  ],
-  "campos": [
-   {
-    "id": "protecao",
-    "nome": "Proteção (PP)",
-    "tipo": "recurso",
-    "max": "pv_max",
-    "grupo": "Recursos"
-   },
-   {
-    "id": "forca_atual",
-    "nome": "Força atual",
-    "tipo": "recurso",
-    "max": "forca",
-    "grupo": "Recursos"
-   },
-   {
-    "id": "defesa_auto",
-    "nome": "Defesa",
-    "formula": "0",
-    "grupo": "Combate"
-   }
-  ],
-  "rolagens": [
-   {
-    "nome": "Salvaguarda de FOR (≤ FOR)",
-    "formula": "1d20"
-   },
-   {
-    "nome": "Salvaguarda de DES (≤ DES)",
-    "formula": "1d20"
-   },
-   {
-    "nome": "Salvaguarda de VON (≤ VON)",
-    "formula": "1d20"
-   },
-   {
-    "nome": "Gerar atributo",
-    "formula": "3d6"
-   },
-   {
-    "nome": "Gerar Proteção",
-    "formula": "1d6"
-   },
-   {
-    "nome": "Dano melhorado (2 dados, maior)",
-    "formula": "2d8kh1"
-   },
-   {
-    "nome": "Dano prejudicado",
-    "formula": "1d4"
-   }
-  ],
-  "ataques": [
-   {
-    "nome": "Espada (d8)",
-    "ataque": "0",
-    "dano": "1d8",
-    "alcance": 1.5
-   },
-   {
-    "nome": "Adaga (d6)",
-    "ataque": "0",
-    "dano": "1d6",
-    "alcance": 1.5
-   },
-   {
-    "nome": "Arco (d6)",
-    "ataque": "0",
-    "dano": "1d6",
-    "alcance": 30
-   },
-   {
-    "nome": "Desarmado (d4)",
-    "ataque": "0",
-    "dano": "1d4",
-    "alcance": 1.5
-   }
-  ],
-  "secoes": [
-   {
-    "titulo": "Antecedente",
-    "itens": [
-     "antecedente",
-     "tracos"
-    ]
-   },
-   {
-    "titulo": "Atributos",
-    "itens": [
-     "forca",
-     "destreza",
-     "vontade",
-     "forca_atual"
+  "formato": 1,
+  "id": "cairn",
+  "nome": "Cairn",
+  "versao": "1.1.0",
+  "autor": "Yochai Gal, adaptado pelo Lumen",
+  "licenca": "CC BY-SA 4.0. Cairn é de Yochai Gal (cairnrpg.com) e está sob a Creative Commons Attribution-ShareAlike 4.0. Este pacote também é CC BY-SA 4.0.",
+  "descricao": "Salvaguarda: role 1d20 e passe se tirar igual ou menos que o atributo. Ataques sempre acertam: role o dano e tire a armadura.",
+  "dados": {
+    "padrao": "1d20"
+  },
+  "grade": {
+    "tipo": "quadrada",
+    "tamanho": 1.5,
+    "unidade": "m",
+    "diagonal": "1"
+  },
+  "ficha": {
+    "atributos": [
+      {
+        "id": "forca",
+        "nome": "Força (FOR)",
+        "tipo": "numero",
+        "padrao": 10,
+        "min": 0,
+        "max": 18,
+        "grupo": "Atributos"
+      },
+      {
+        "id": "destreza",
+        "nome": "Destreza (DES)",
+        "tipo": "numero",
+        "padrao": 10,
+        "min": 0,
+        "max": 18,
+        "grupo": "Atributos"
+      },
+      {
+        "id": "vontade",
+        "nome": "Vontade (VON)",
+        "tipo": "numero",
+        "padrao": 10,
+        "min": 0,
+        "max": 18,
+        "grupo": "Atributos"
+      },
+      {
+        "id": "pv_max",
+        "nome": "Proteção máxima (PP)",
+        "tipo": "numero",
+        "padrao": 4,
+        "min": 1,
+        "max": 6,
+        "grupo": "Atributos"
+      },
+      {
+        "id": "armadura",
+        "nome": "Armadura (máx. 3)",
+        "tipo": "numero",
+        "padrao": 0,
+        "min": 0,
+        "max": 3,
+        "grupo": "Combate"
+      },
+      {
+        "id": "antecedente",
+        "nome": "Antecedente",
+        "tipo": "texto",
+        "grupo": "Detalhes"
+      },
+      {
+        "id": "moedas",
+        "nome": "Moedas de ouro",
+        "tipo": "numero",
+        "padrao": 0,
+        "grupo": "Detalhes"
+      },
+      {
+        "id": "inventario",
+        "nome": "Inventário (10 espaços: mãos, corpo e mochila)",
+        "tipo": "area",
+        "linhas": 6,
+        "dica": "1. Espada (d8)\n2. Escudo (+1 armadura)"
+      },
+      {
+        "id": "tracos",
+        "nome": "Traços: físico, pele, cabelo, rosto, fala, vestes, virtude, vício",
+        "tipo": "area",
+        "linhas": 3,
+        "dica": ""
+      },
+      {
+        "id": "cicatrizes",
+        "nome": "Cicatrizes",
+        "tipo": "area",
+        "linhas": 2,
+        "dica": ""
+      }
     ],
-    "colunas": 3
-   },
-   {
-    "titulo": "Proteção e armadura",
-    "itens": [
-     "protecao",
-     "pv_max",
-     "armadura",
-     "defesa_auto"
+    "campos": [
+      {
+        "id": "protecao",
+        "nome": "Proteção (PP)",
+        "tipo": "recurso",
+        "max": "pv_max",
+        "grupo": "Recursos"
+      },
+      {
+        "id": "forca_atual",
+        "nome": "Força atual",
+        "tipo": "recurso",
+        "max": "forca",
+        "grupo": "Recursos"
+      },
+      {
+        "id": "defesa_auto",
+        "nome": "Defesa",
+        "formula": "0",
+        "grupo": "Combate"
+      }
     ],
-    "colunas": 3,
-    "destaque": true
-   },
-   {
-    "titulo": "Salvaguardas",
-    "bloco": "rolagens"
-   },
-   {
-    "titulo": "Armas",
-    "bloco": "ataques"
-   },
-   {
-    "titulo": "Inventário",
-    "itens": [
-     "inventario",
-     "moedas"
+    "rolagens": [
+      {
+        "nome": "Salvaguarda de FOR (≤ FOR)",
+        "formula": "1d20"
+      },
+      {
+        "nome": "Salvaguarda de DES (≤ DES)",
+        "formula": "1d20"
+      },
+      {
+        "nome": "Salvaguarda de VON (≤ VON)",
+        "formula": "1d20"
+      },
+      {
+        "nome": "Gerar atributo",
+        "formula": "3d6"
+      },
+      {
+        "nome": "Gerar Proteção",
+        "formula": "1d6"
+      },
+      {
+        "nome": "Dano melhorado (2 dados, maior)",
+        "formula": "2d8kh1"
+      },
+      {
+        "nome": "Dano prejudicado",
+        "formula": "1d4"
+      }
+    ],
+    "ataques": [
+      {
+        "nome": "Espada (d8)",
+        "ataque": "0",
+        "dano": "1d8",
+        "alcance": 1.5
+      },
+      {
+        "nome": "Adaga (d6)",
+        "ataque": "0",
+        "dano": "1d6",
+        "alcance": 1.5
+      },
+      {
+        "nome": "Arco (d6)",
+        "ataque": "0",
+        "dano": "1d6",
+        "alcance": 30
+      },
+      {
+        "nome": "Desarmado (d4)",
+        "ataque": "0",
+        "dano": "1d4",
+        "alcance": 1.5
+      }
+    ],
+    "secoes": [
+      {
+        "titulo": "Antecedente",
+        "itens": [
+          "antecedente",
+          "tracos"
+        ]
+      },
+      {
+        "titulo": "Atributos",
+        "itens": [
+          "forca",
+          "destreza",
+          "vontade",
+          "forca_atual"
+        ],
+        "colunas": 3
+      },
+      {
+        "titulo": "Proteção e armadura",
+        "itens": [
+          "protecao",
+          "pv_max",
+          "armadura",
+          "defesa_auto"
+        ],
+        "colunas": 3,
+        "destaque": true
+      },
+      {
+        "titulo": "Salvaguardas",
+        "bloco": "rolagens"
+      },
+      {
+        "titulo": "Armas",
+        "bloco": "ataques"
+      },
+      {
+        "titulo": "Inventário",
+        "itens": [
+          "inventario",
+          "moedas"
+        ]
+      },
+      {
+        "titulo": "Cicatrizes",
+        "itens": [
+          "cicatrizes"
+        ]
+      },
+      {
+        "titulo": "Condições",
+        "bloco": "condicoes"
+      },
+      {
+        "titulo": "Anotações",
+        "bloco": "notas"
+      }
     ]
-   },
-   {
-    "titulo": "Cicatrizes",
+  },
+  "condicoes": [
+    {
+      "id": "privado",
+      "nome": "Privado",
+      "efeito": "Sem comida, água ou descanso: não recupera Proteção.",
+      "cor": "#a0785a"
+    },
+    {
+      "id": "fadiga",
+      "nome": "Fadiga",
+      "efeito": "Ocupa um espaço do inventário até descansar em lugar seguro.",
+      "cor": "#7f8c8d"
+    },
+    {
+      "id": "ferido",
+      "nome": "Dano crítico",
+      "efeito": "Dano chegou à Força: salvaguarda de FOR ou fica fora de combate.",
+      "cor": "#c0392b"
+    },
+    {
+      "id": "fora",
+      "nome": "Fora de combate",
+      "efeito": "Só pode rastejar; morre sem cuidados em uma hora.",
+      "cor": "#2c3e50"
+    }
+  ],
+  "combate": {
+    "iniciativa": "1d20",
+    "ordem": "maior_primeiro",
+    "vida": "protecao",
+    "defesa": "defesa_auto",
+    "armadura": "armadura",
+    "acerto": "1",
+    "dano": "max(0, dano - armadura)",
+    "cobertura": {
+      "meia": 0,
+      "tres_quartos": 0,
+      "total": "impede"
+    },
+    "municao": false
+  },
+  "compendio": {
     "itens": [
-     "cicatrizes"
+      {
+        "id": "cota",
+        "nome": "Cota de malha",
+        "tipo": "armadura",
+        "armadura": 2
+      },
+      {
+        "id": "escudo",
+        "nome": "Escudo",
+        "tipo": "armadura",
+        "armadura": 1
+      },
+      {
+        "id": "tocha",
+        "nome": "Tocha",
+        "tipo": "equipamento",
+        "texto": "Ilumina perto. Dura uma hora."
+      }
+    ],
+    "magias": [
+      {
+        "id": "luz",
+        "nome": "Luz",
+        "custo": "Livro de feitiço",
+        "texto": "Um objeto brilha como uma tocha forte."
+      },
+      {
+        "id": "sono",
+        "nome": "Sono",
+        "custo": "Livro de feitiço",
+        "texto": "Uma criatura que você vê cai num sono leve."
+      }
+    ],
+    "monstros": [
+      {
+        "id": "cairn_acolyte",
+        "nome": "Acolyte",
+        "vida": 4,
+        "defesa": 0,
+        "armadura": 1,
+        "ataque": "0",
+        "dano": "1d6",
+        "texto": "4 PV, 1 Armadura, 8 FOR, 11 DEX, 14 VON, ceremonial dagger (d6)\n- Holy servants bound to a particular deity. Typically travel in groups of four or more.\n- Carry a holy symbol (Ward once per day).\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_air-elemental",
+        "nome": "Air Elemental",
+        "vida": 16,
+        "defesa": 0,
+        "armadura": 0,
+        "ataque": "0",
+        "dano": "0",
+        "texto": "16 PV, 11 FOR, 15 DEX, 8 VON, _detachment_\n- Living vortexes of whirling air and gas. Lighter creatures are swept away by their mere presence.\n- Whirlwind: All nearby targets that fail a STR save are blown away.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_aranea",
+        "nome": "Aranea",
+        "vida": 6,
+        "defesa": 0,
+        "armadura": 0,
+        "ataque": "0",
+        "dano": "1d8",
+        "texto": "6 PV, 13 FOR, 12 DEX, 15 VON, bite (d8)\n- Enormous spiders with greenish-black skin and large brains. Can shape shift into human form at will. \n- Conduct their magical research in dark, web-filled caverns. Carry the Charm and Command spellbooks at all times.\n- Fire damage against Aranea is enhanced.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_bandit",
+        "nome": "Bandit",
+        "vida": 4,
+        "defesa": 0,
+        "armadura": 1,
+        "ataque": "0",
+        "dano": "1d6",
+        "texto": "4 PV, 1 Armadura, 12 FOR, 12 DEX, 9 VON, shortsword (d6) or short bow (d6)\n- Outlaws who raid settlements, attack ships, or ambush travelers. Groups of four or more are a detachment.\n- A detachment always travels with one leader wearing chainmail or similar (2 Armor) and a long sword (d10) or crossbow (d8).\n- Loyal: When testing Morale, save using the leader's WIL (13). If the leader dies, the others will flee.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_banshee",
+        "nome": "Banshee",
+        "vida": 8,
+        "defesa": 0,
+        "armadura": 0,
+        "ataque": "0",
+        "dano": "1d8",
+        "texto": "8 PV, 6 FOR, 12 DEX, 15 VON, ghostly touch (d8)\n- Incorporeal spirits that linger long after death to haunt the living.\n- Unharmed by cold, heat, or the elements. Iron weapon damage is enhanced.\n- Wail: Anyone in earshot must make a WIL save or fall unconscious.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_basilisk",
+        "nome": "Basilisk",
+        "vida": 10,
+        "defesa": 0,
+        "armadura": 1,
+        "ataque": "0",
+        "dano": "1d10",
+        "texto": "10 PV, 1 Armadura, 12 FOR, 13 DEX, 13 VON, bite (d10)\n- Long, serpentine lizards that nest deep below the earth or in brambles just underfoot. \n- Fighting a Basilisk without meeting its gaze is difficult. (Attacks facing it are impaired.)\n- Gaze: A target facing the Basilisk is slowly petrified from the bottom up and completely frozen after three rounds. An antidote can be brewed from the Basilisk's gizzards. The creature's reflection is harmless.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_berserker",
+        "nome": "Berserker",
+        "vida": 10,
+        "defesa": 0,
+        "armadura": 1,
+        "ataque": "0",
+        "dano": "2d8kh1",
+        "texto": "10 PV, 1 Armadura, 14 FOR, 13 DEX, 15 VON, twin axes (d8+d8)\n- Ruthless warriors that derive their power from the skins they wear: bears, wolves, boars, etc.\n- Ignore the Morale rule and are never treated as part of a detachment.\n- Rage: A Berserker's first attack has both the enhanced and blast qualities.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_black-bear",
+        "nome": "Black Bear",
+        "vida": 6,
+        "defesa": 0,
+        "armadura": 0,
+        "ataque": "0",
+        "dano": "2d6kh1",
+        "texto": "6 PV, 14 FOR, 12 DEX, 6 VON, claws (d6+d6)\n- Waist-high bears that subsist mostly on berries and roots. Drawn to campsites in search of food.  \n- Aggressive if cornered or feel that their young are threatened. \n- Critical Damage: A large chunk of flesh is bitten off (d6 STR damage).\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_black-dragon",
+        "nome": "Black Dragon",
+        "vida": 16,
+        "defesa": 0,
+        "armadura": 1,
+        "ataque": "0",
+        "dano": "1d12",
+        "texto": "16 PV, 1 Armadura, 13 FOR, 18 DEX, 14 VON, bite (d12), claws (d10+d10), _detachment_\n- Amphibious dragons with glossy black scales and thick hides. Dwell in swamps or similarly dangerous and flooded environments.\n- Cruel and prone to violence. Make use of the dark and their surprising agility to separate their victims and kill them one by one.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_black-pudding",
+        "nome": "Black Pudding",
+        "vida": 12,
+        "defesa": 0,
+        "armadura": 0,
+        "ataque": "0",
+        "dano": "1d8",
+        "texto": "12 PV, 11 FOR, 5 DEX, 3 VON, devouring touch (d8)\n- Giant, brainless blobs of black jelly driven only by their insatiable hunger.\n- Moves along walls and across ceilings. Squeeze through holes and cracks with ease.\n- Immune to mundane attacks, save fire. Normal attacks splits the Black Pudding. creating two Puddings that share HP and STR.   \n- Critical Damage: Targets wearing non-metallic armor lose 1 point of Armor, and any STR loss to unarmored targets is permanent.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_blink-dog",
+        "nome": "Blink Dog",
+        "vida": 5,
+        "defesa": 0,
+        "armadura": 0,
+        "ataque": "0",
+        "dano": "1d6",
+        "texto": "5 PV, 11 FOR, 14 DEX, 5 VON, bite (d6)\n- Teleporting canines in service of a powerful master.\n- Can phase out of reality at will. Melee attacks against them are impaired.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_blood-elk",
+        "nome": "Blood Elk",
+        "vida": 4,
+        "defesa": 0,
+        "armadura": 0,
+        "ataque": "0",
+        "dano": "1d8",
+        "texto": "4 PV, 12 FOR, 13 DEX, 5 VON, horns (d8)\n- Born from violence resulting from a greedy or selfish act.\n- Kill their victims for sustenance, but gains no succor. They are always hungry.\n- Critical Damage: Gores its victims by ripping out their entrails.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_blue-dragon",
+        "nome": "Blue Dragon",
+        "vida": 14,
+        "defesa": 0,
+        "armadura": 3,
+        "ataque": "0",
+        "dano": "1d12",
+        "texto": "14 PV, 3 Armadura, 14 FOR, 16 DEX, 15 VON, bite (d12), claws (d10+d10), _detachment_\n- Enormous, centipede-like reptilian creatures that dwells in deserts and rocky drylands. \n- Proud and vain, they often keep victims as slaves. The more prestigious the better.\n- Thunderclap: Deals 4 STR damage against a single target. Targets wearing metal armor take double damage.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_boar",
+        "nome": "Boar",
+        "vida": 3,
+        "defesa": 0,
+        "armadura": 0,
+        "ataque": "0",
+        "dano": "1d6",
+        "texto": "3 PV, 12 FOR, 9 DEX, 6 VON, tusks (d6)\n- Omnivorous wild boars that dwell primarily in forests.\n- Not naturally aggressive, but dangerous if disturbed.\n- Critical Damage: Gores its victims, who bleed out very quickly.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_boggart",
+        "nome": "Boggart",
+        "vida": 3,
+        "defesa": 0,
+        "armadura": 0,
+        "ataque": "0",
+        "dano": "0",
+        "texto": "3 PV, 4 FOR, 17 DEX, 13 VON\n- Wild, hairy tricksters that prize shiny trinkets above coin.\n- Boggarts have true names that describe their true nature. Knowing these names gives a person control over them.\n- Magic: The Boggart can bring objects to life,  sow confusion, create magical disguises, use telekinesis, and teleport.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_bone-construct",
+        "nome": "Bone Construct",
+        "vida": 8,
+        "defesa": 0,
+        "armadura": 3,
+        "ataque": "0",
+        "dano": "2d8kh1",
+        "texto": "8 PV, 3 Armadura, 15 FOR, 5 DEX, 3 VON, sharpened arms (d8+d8), _detachment_\n- Gigantic, four-armed constructs made of bone and sorcery.\n- Mindless guardians that stand ready to attack any creature other than their creator.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_bronze-construct",
+        "nome": "Bronze Construct",
+        "vida": 3,
+        "defesa": 0,
+        "armadura": 3,
+        "ataque": "0",
+        "dano": "2d10kh1",
+        "texto": "3 PV, 3 Armadura, 18 FOR, 6 DEX, 0 VON, fists (d10+d10), _detachment_\n- Towering humanoid constructs made of pure bronze. Resemble old men with long beards and hair, and emanate a strong heat.\n- Immune to fire and heat.\n- If punctured, spurts a burning hot liquid dealing d6 STR damage to anyone nearby.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_bugbear",
+        "nome": "Bugbear",
+        "vida": 8,
+        "defesa": 0,
+        "armadura": 1,
+        "ataque": "0",
+        "dano": "1d8",
+        "texto": "8 PV, 1 Armadura, 14 FOR, 12 DEX, 11 VON, club (d8)\n- Large, goblin-like creatures covered in fur.\n- Prefer stealth and trickery to gain an advantage.\n- Often command parties of like creatures (typically goblins).\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_burrowing-horror",
+        "nome": "Burrowing Horror",
+        "vida": 6,
+        "defesa": 0,
+        "armadura": 1,
+        "ataque": "0",
+        "dano": "1d10",
+        "texto": "6 PV, 1 Armadura, 16 FOR, 11 DEX, 4 VON, bite (d10), acid squirt (d8, _blast_)\n- Huge insectoids with multiple legs and shiny black eyes. Subsist from dirt, roots, and flesh.\n- Burrow just beneath surfaces to ambush unsuspecting creatures.\n- Critical Damage: Target loses a body part. Roll 1d6. 1: Head, 2-4: Leg, 5-6: Arm.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_camel",
+        "nome": "Camel",
+        "vida": 3,
+        "defesa": 0,
+        "armadura": 0,
+        "ataque": "0",
+        "dano": "1d6",
+        "texto": "3 PV, 14 FOR, 13 DEX, 4 VON, bite or kick (d6)\n- Beasts of burden native to dry, arid lands.\n- Can survive without water for weeks at a time.\n- Moves through sand and broken ground without difficulty.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_catoblepas",
+        "nome": "Catoblepas",
+        "vida": 7,
+        "defesa": 0,
+        "armadura": 1,
+        "ataque": "0",
+        "dano": "1d8",
+        "texto": "7 PV, 1 Armadura, 16 FOR, 9 DEX, 13 VON, tail (d8)\n- A chimeric monstrosity bearing traits of buffalo, lizard, and boar. Its enormous head is always pointing towards the ground.\n- Paralyze: A single target is turned to stone. Moonlight reverses the effect.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_cave-locust",
+        "nome": "Cave Locust",
+        "vida": 2,
+        "defesa": 0,
+        "armadura": 0,
+        "ataque": "0",
+        "dano": "1d6",
+        "texto": "2 PV, 6 FOR, 12 DEX, 3 VON, bite (d6)\n- Giant plant-eating crickets that dwell in caves. Immune to most types of poison.\n- Their natural coloration allows them to blend in with the stone. They emit loud shrieks when threatened.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_centaur",
+        "nome": "Centaur",
+        "vida": 6,
+        "defesa": 0,
+        "armadura": 1,
+        "ataque": "0",
+        "dano": "1d8",
+        "texto": "6 PV, 1 Armadura, 14 FOR, 12 DEX, 14 VON, spear (d8) or short bow (d6)\n- Creatures with the lower body and legs of a horse, but a humanoid upper body.\n- Rarely found alone, preferring the company of their own.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_chimera",
+        "nome": "Chimera",
+        "vida": 10,
+        "defesa": 0,
+        "armadura": 0,
+        "ataque": "0",
+        "dano": "1d10",
+        "texto": "10 PV, 14 FOR, 11 DEX, 13 VON, bite (d10)\n- A flying, sorcerous hybrid of lion, goat, and dragon (pick one).\n- Dragon's Breath: The dragon's head spits acid, lightning, or fire depending on its type. d8 STR damage.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_cobblehounds",
+        "nome": "Cobblehounds",
+        "vida": 12,
+        "defesa": 0,
+        "armadura": 2,
+        "ataque": "0",
+        "dano": "1d10",
+        "texto": "12 PV, 2 Armadura, 14 FOR, 1 DEX, 8 VON, bite (d10)\n- Immobile constructs typically used as guardians to great tombs or artifacts.\n- Unaffected by mundane persuasion techniques, but love a good bone.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_cockatrice",
+        "nome": "Cockatrice",
+        "vida": 5,
+        "defesa": 0,
+        "armadura": 0,
+        "ataque": "0",
+        "dano": "1d6",
+        "texto": "5 PV, 8 FOR, 14 DEX, 4 VON, beak (d6)\n- Small, agile creatures resembling chickens with reptilian features.\n- Critical Damage: The target's injured area is covered in stone, which spreads to the rest of their body within three rounds. The stone can be chipped off.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_couatl",
+        "nome": "Couatl",
+        "vida": 9,
+        "defesa": 0,
+        "armadura": 0,
+        "ataque": "0",
+        "dano": "1d6",
+        "texto": "9 PV, 6 FOR, 12 DEX, 15 VON, bite (d6)\n- Long, feathered serpents with colorful wings. Live in hot jungles, and are considered divine by some civilizations.\n- Highly intelligent and magical, they are capable of speaking any language.\n- Can shapechange into the form of a person or small animal.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_creeping-vines",
+        "nome": "Creeping Vines",
+        "vida": 8,
+        "defesa": 0,
+        "armadura": 0,
+        "ataque": "0",
+        "dano": "0",
+        "texto": "8 PV, 10 FOR, 12 DEX, 2 VON, vines (d4, _blast_)\n- Appear as an inert, typical vine. Attacks passing creatures to use their corpses as fertilizer.\n- Critical Damage: Target is pulled into the air where they asphyxiate within a few minutes.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_crypt-guardian",
+        "nome": "Crypt Guardian",
+        "vida": 12,
+        "defesa": 0,
+        "armadura": 0,
+        "ataque": "0",
+        "dano": "2d8kh1",
+        "texto": "12 PV, 12 FOR, 11 DEX, 14 VON, ethereal claws (d8+d8)\n- Animated skeletons clothed in billowing robes. Their eye sockets are hypnotically red. Defend crypts and tombs, but will not attack if left undisturbed.\n- Non-magical attacks against them are impaired.\n- Can teleport any target in eyesight to a random room nearby.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_cyclops",
+        "nome": "Cyclops",
+        "vida": 9,
+        "defesa": 0,
+        "armadura": 0,
+        "ataque": "0",
+        "dano": "1d10",
+        "texto": "9 PV, 18 FOR, 8 DEX, 6 VON, club (d10)\n- Giant humanoids with a single large eye centered on the face. Dwell in caves and herd small animals.\n- Slow-witted and easily fooled.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_deep-one",
+        "nome": "Deep One",
+        "vida": 6,
+        "defesa": 0,
+        "armadura": 0,
+        "ataque": "0",
+        "dano": "1d8",
+        "texto": "6 PV, 14 FOR, 16 DEX, 12 VON, trident (d8)\n- Amphibious, fish-like humanoids that live in the deep sea. Highly resistant to magical effects.\n- Occasionally surface to trade with coastal settlements. On land their movement is slowed by half. \n- Can only reproduce with land-dwelling humanoids.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_dire-wolf",
+        "nome": "Dire Wolf",
+        "vida": 8,
+        "defesa": 0,
+        "armadura": 0,
+        "ataque": "0",
+        "dano": "1d10",
+        "texto": "8 PV, 14 FOR, 12 DEX, 8 VON, bite (d10)\n- Horse-sized, semi-intelligent wolves that roam the forests and mountains. Highly territorial.\n- Can be trained as pets if captured young.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_djinn",
+        "nome": "Djinn",
+        "vida": 15,
+        "defesa": 0,
+        "armadura": 0,
+        "ataque": "0",
+        "dano": "2d10kh1",
+        "texto": "15 PV, 16 FOR, 16 DEX, 18 VON, elemental fists (d10+d10), _detachment_\n- Magical, intelligent extraplanar beings. Can take any form, or none at all.\n- Can conjure mundane objects, sounds, and visions from nothing.\n- Whirlwind: Transforms into a building-sized vortex, destroying anything in its path (DEX save or take d12 STR damage).\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_draugr",
+        "nome": "Draugr",
+        "vida": 12,
+        "defesa": 0,
+        "armadura": 2,
+        "ataque": "0",
+        "dano": "1d8",
+        "texto": "12 PV, 2 Armadura, 15 FOR, 9 DEX, 13 VON, rusty broadsword (d8)\n- Undead horror made of withered flesh. Rises from those killed in battle and left to rot.\n- Critical Damage: target is instantly killed, only to rise later as a Thrall.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_driver-ant",
+        "nome": "Driver Ant",
+        "vida": 3,
+        "defesa": 0,
+        "armadura": 0,
+        "ataque": "0",
+        "dano": "1d6",
+        "texto": "3 PV, 4 FOR, 12 DEX, 1 VON, bite (d6)\n- Giant, omnivorous black ants that build colonies deep underground.\n- Consume any edible object in their path.\n- Often act as a hive mind. Two or more Driver Ants together is a detachment.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_dryad",
+        "nome": "Dryad",
+        "vida": 4,
+        "defesa": 0,
+        "armadura": 0,
+        "ataque": "0",
+        "dano": "1d6",
+        "texto": "4 PV, 8 FOR, 12 DEX, 14 VON, knotted arms (d6)\n- Shy, protective tree spirits that manifest as beautiful, green-skinned humanoids.\n- Unable to travel far from the tree they are bound to. They perish if the tree is destroyed.\n- Befuddle: Target becomes confused, gradually moving further and further away from the host tree. WIL save once per round to break free.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_dwarf",
+        "nome": "Dwarf",
+        "vida": 4,
+        "defesa": 0,
+        "armadura": 2,
+        "ataque": "0",
+        "dano": "1d8",
+        "texto": "4 PV, 2 Armadura, 14 FOR, 6 DEX, 13 VON, hammer (d8)\n- Short, humanoids with skin as tough as stone. Dwell in mountains and underground.\n- Highly resistant to poison and disease.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_earth-elemental",
+        "nome": "Earth Elemental",
+        "vida": 12,
+        "defesa": 0,
+        "armadura": 3,
+        "ataque": "0",
+        "dano": "1d10",
+        "texto": "12 PV, 3 Armadura, 16 FOR, 6 DEX, 5 VON, dirt clods (d10)\n- Enormous humanoid-shaped beings made of earth and stone. \n- Can move through the ground as if it were water.\n- Mudcannon: A wall of earth is raised and then quickly lowered beneath a target, dealing d8 STR damage.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_elephant",
+        "nome": "Elephant",
+        "vida": 9,
+        "defesa": 0,
+        "armadura": 0,
+        "ataque": "0",
+        "dano": "1d10",
+        "texto": "9 PV, 16 FOR, 6 DEX, 11 VON, tusks (d10)\n- Large, intelligent animals that dwell in deserts and plains, usually in herds.\n- Their tusks are worth 1000gp to the right buyer. There are some who consider taking the tusks as immoral. \n- Charge: Nearby targets must make a DEX save or be trampled underfoot (d12 STR damage, ignoring armor).\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_elf",
+        "nome": "Elf",
+        "vida": 4,
+        "defesa": 0,
+        "armadura": 1,
+        "ataque": "0",
+        "dano": "1d6",
+        "texto": "4 PV, 1 Armadura, 8 FOR, 12 DEX, 14 VON, shortsword (d6) or longbow (d8)\n- Long-lived, slender Fae with pointed ears preferring to live in harmony with nature.\n- Highly resistant to charming and mind-controlling effects.\n- Can cast the following spells at will: Charm, Pacify, Telepathy.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_estrie",
+        "nome": "Estrie",
+        "vida": 10,
+        "defesa": 0,
+        "armadura": 0,
+        "ataque": "0",
+        "dano": "1d8",
+        "texto": "10 PV, 11 FOR, 15 DEX, 14 VON, draining hair (d8)\n- Appears as a woman with long dark hair that extends all the way to her feet.\n- Can transform into owls, but only at night. Binding their hair prevents transformation. \n- Drinks the blood of small animals and sleeping travelers, who dream of feathers and the moon.\n- If killed they resurrect at the next full moon. This can be stopped by burying the head under ground and filling the mouth with sand.\n- Critical Damage: target falls unconscious for 1d6 hours.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_ettin",
+        "nome": "Ettin",
+        "vida": 10,
+        "defesa": 0,
+        "armadura": 0,
+        "ataque": "0",
+        "dano": "1d10",
+        "texto": "10 PV, 16 FOR, 8 DEX, 6 VON, club (d10)\n- The two-headed kin of giants. Prefer caves and underground hovels.\n- Cannot be surprised.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_eye-of-terror",
+        "nome": "Eye of Terror",
+        "vida": 15,
+        "defesa": 0,
+        "armadura": 0,
+        "ataque": "0",
+        "dano": "1d8",
+        "texto": "15 PV, 9 FOR, 8 DEX, 16 VON, bite (d8)\n- Floating spheres with large mouths, enormous eyes, and several small eyes set atop long stalks. \n- They are highly intelligent, intensely greedy, and completely insane. \n- Can cast the following spells at will: Charm, Phobia, Telekinesis, Sleep, Shuffle, Vision. Magic used against them requires a WIL save or it fizzles out.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_false-dragon",
+        "nome": "False Dragon",
+        "vida": 4,
+        "defesa": 0,
+        "armadura": 0,
+        "ataque": "0",
+        "dano": "1d6",
+        "texto": "4 PV, 8 FOR, 14 DEX, 12 VON, sting (d6)\n- Tiny winged draconic creatures with a sting-tipped tail and reddish scales. Commonly found in forests and caverns.\n- Can communicate telepathically with nearby creatures.\n- Critical Damage: Target is deprived for d6 days, unless purged of the sting's toxins.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_fire-beetle",
+        "nome": "Fire Beetle",
+        "vida": 2,
+        "defesa": 0,
+        "armadura": 1,
+        "ataque": "0",
+        "dano": "1d6",
+        "texto": "2 PV, 1 Armadura, 4 FOR, 14 DEX, 3 VON, bite (d6)\n- Dog-sized beetles that make their home deep underground. \n- Their organs produce a brilliant slime that glows for several days, making them highly valuable to alchemists and artists alike.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_fire-elemental",
+        "nome": "Fire Elemental",
+        "vida": 16,
+        "defesa": 0,
+        "armadura": 0,
+        "ataque": "0",
+        "dano": "0",
+        "texto": "16 PV, 8 FOR, 12 DEX, 14 VON, flare (d10, _blast_), _detachment_\n- Living columns of pure flame capable of changing shape at will.\n- Mundane attacks are ineffective, but water deals d12 STR damage upon contact.\n- Critical Damage: The target and all their non-metallic belongings are burnt to a crisp.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_fire-giant",
+        "nome": "Fire Giant",
+        "vida": 13,
+        "defesa": 0,
+        "armadura": 3,
+        "ataque": "0",
+        "dano": "1d10",
+        "texto": "13 PV, 3 Armadura, 17 FOR, 8 DEX, 5 VON, greatsword (d10)\n- Colossal, red-haired humanoids build their fortresses in or near volcanoes. They are immune to fire and heat.\n- They forge heavy armor made of brass, bronze, or copper and are masters of their craft.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_flesh-construct",
+        "nome": "Flesh Construct",
+        "vida": 9,
+        "defesa": 0,
+        "armadura": 1,
+        "ataque": "0",
+        "dano": "2d10kh1",
+        "texto": "9 PV, 1 Armadura, 15 FOR, 8 DEX, 8 VON, fists (d10+d10), _detachment_\n- Tall, bloated humanoid abominations made of stitched together flesh.\n- If destroyed, the construct slowly reassembles using parts from nearby corpses.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_foxwoman",
+        "nome": "Foxwoman",
+        "vida": 8,
+        "defesa": 0,
+        "armadura": 0,
+        "ataque": "0",
+        "dano": "2d6kh1",
+        "texto": "8 PV, 12 FOR, 14 DEX, 15 VON, claws (d6+d6), bite (d8)\n- Can take the form of a fox or a woman with a hidden fox leg.\n- Immune to attacks from metal weapons.\n- Critical damage: Victim is choked unconscious.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_frost-elf",
+        "nome": "Frost Elf",
+        "vida": 14,
+        "defesa": 0,
+        "armadura": 1,
+        "ataque": "0",
+        "dano": "1d6",
+        "texto": "14 PV, 1 Armadura, 8 FOR, 13 DEX, 14 VON, icicle dagger (d6)\n- Beautiful, amoral, and long-lived.\n- Resistant to most forms of magic.\n- Can cast the following spells at will: Sleep, Teleport, Detect Magic.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_frost-giant",
+        "nome": "Frost Giant",
+        "vida": 14,
+        "defesa": 0,
+        "armadura": 2,
+        "ataque": "0",
+        "dano": "1d12",
+        "texto": "14 PV, 2 Armadura, 18 FOR, 9 DEX, 12 VON, great axe (d12) or longbow (d8)\n- Colossal, pale-haired humanoids with blueish skin and pale hair. Unharmed by cold and ice. \n- Excellent trackers, they are often accompanied by dire wolves.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_gargoyle",
+        "nome": "Gargoyle",
+        "vida": 8,
+        "defesa": 0,
+        "armadura": 3,
+        "ataque": "0",
+        "dano": "2d8kh1",
+        "texto": "8 PV, 3 Armadura, 14 FOR, 4 DEX, 12 VON, claws (d8+d8)\n- Magical, slow-moving statues of monstrous winged creatures, typically employed as guards or watchdogs. \n- Prowls at night but fear the day, when the sun's light freezes them in place.\n- Immune to charms and magical sleep.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_gelatinous-ooze",
+        "nome": "Gelatinous Ooze",
+        "vida": 8,
+        "defesa": 0,
+        "armadura": 1,
+        "ataque": "0",
+        "dano": "1d8",
+        "texto": "8 PV, 1 Armadura, 15 FOR, 6 DEX, 3 VON, devouring touch (d8)\n- Large shapeless masses of transparent jelly. Mindlessly hunt for food in dungeons and underground caverns.\n- Critical Damage: The target is engulfed, losing d6 STR damage per round until they are consumed.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_ghost",
+        "nome": "Ghost",
+        "vida": 8,
+        "defesa": 0,
+        "armadura": 0,
+        "ataque": "0",
+        "dano": "1d6",
+        "texto": "8 PV, 14 FOR, 12 DEX, 15 VON, life drain (d6)\n- Incorporeal spirits of the restless dead, vulnerable only to magic and specific anointed rites.\n- Critical Damage: Target must save WIL or is possessed, acting only on behalf of the ghost's whims.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_ghoul",
+        "nome": "Ghoul",
+        "vida": 6,
+        "defesa": 0,
+        "armadura": 0,
+        "ataque": "0",
+        "dano": "2d6kh1",
+        "texto": "6 PV, 14 FOR, 8 DEX, 3 VON, elongated claws (d6+d6)\n- Grey-skinned man-things wearing shredded clothes that crave only the flesh of the living.\n- Critical Damage: Target is deprived from their necrotic wound, dying in d4 days unless treated by a priest or skilled healer. If the body is not burned it later rises as a Ghoul as well.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_giant-aquatic-spider",
+        "nome": "Giant Aquatic Spider",
+        "vida": 4,
+        "defesa": 0,
+        "armadura": 0,
+        "ataque": "0",
+        "dano": "1d8",
+        "texto": "4 PV, 13 FOR, 8 DEX, 4 VON, bite (d8)\n- Enormous spiders that dwell in large bodies of fresh water, building air-filled nests in the aquatic vegetation.\n- Lurk just below the water's surface, waiting to surprise their victims.\n- Critical Damage: Paralyzes their target, dealing an additional d4 DEX damage.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_giant-centipede",
+        "nome": "Giant Centipede",
+        "vida": 5,
+        "defesa": 0,
+        "armadura": 0,
+        "ataque": "0",
+        "dano": "1d6",
+        "texto": "5 PV, 6 FOR, 13 DEX, 3 VON, sting (d6)\n- Dog-sized centipedes that live in damp, underground places. They prefer to avoid combat if possible. \n- Critical Damage: Venom renders the target deprived. Save STR once per day to recover.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_giant-crab",
+        "nome": "Giant Crab",
+        "vida": 6,
+        "defesa": 0,
+        "armadura": 3,
+        "ataque": "0",
+        "dano": "2d8kh1",
+        "texto": "6 PV, 3 Armadura, 14 FOR, 3 DEX, 8 VON, pincers (d8+d8)\n- Huge crustaceans that live in coastal areas. \n- Their pincers ignore non-metallic armor completely.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_giant-crocodile",
+        "nome": "Giant Crocodile",
+        "vida": 15,
+        "defesa": 0,
+        "armadura": 3,
+        "ataque": "0",
+        "dano": "1d12",
+        "texto": "15 PV, 3 Armadura, 16 FOR, 6 DEX, 5 VON, bite (d12), _detachment_\n- Rare, gigantic reptiles from ancient times.\n- Natural hunters, they are attracted to the scent of blood in the water, even at great distances.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_giant-draco",
+        "nome": "Giant Draco",
+        "vida": 6,
+        "defesa": 0,
+        "armadura": 0,
+        "ataque": "0",
+        "dano": "1d10",
+        "texto": "6 PV, 14 FOR, 14 DEX, 5 VON, bite (d10)\n- Tall, carnivorous lizards that glide in the air on flaps of skin.\n- Wait atop tall natural formations to swing down and surprise their unsuspecting targets.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_giant-mantis",
+        "nome": "Giant Mantis",
+        "vida": 10,
+        "defesa": 0,
+        "armadura": 1,
+        "ataque": "0",
+        "dano": "2d8kh1",
+        "texto": "10 PV, 1 Armadura, 12 FOR, 14 DEX, 12 VON, forelegs (d8+d8)\n- Cow-sized insects with sharp forelimbs and slicing mandibles. Dwell in tropical forests and jungles.\n- Relies on its dark green coloration to camouflage in foliage and attack unsuspecting prey. \n- Critical Damage: Target loses a body part. Roll 1d6. 1: Head, 2-4: Leg, 5-6: Arm.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_giant-phase-spider",
+        "nome": "Giant Phase Spider",
+        "vida": 6,
+        "defesa": 0,
+        "armadura": 0,
+        "ataque": "0",
+        "dano": "1d6",
+        "texto": "6 PV, 13 FOR, 14 DEX, 12 VON, bite (d6), _detachment_\n- 8’ long, black spiders that have the ability to become intangible. Dwell in web-filled lairs and sometimes prey on humans.\n- Can freely shift in and out of its current plane, phasing back to attack. It cannot phase out again until its next turn. \n- Critical Damage: Without specialist healing the target begins to slowly phase out of reality over 1d6 days.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_giant-scorpion",
+        "nome": "Giant Scorpion",
+        "vida": 8,
+        "defesa": 0,
+        "armadura": 1,
+        "ataque": "0",
+        "dano": "2d10kh1",
+        "texto": "8 PV, 1 Armadura, 11 FOR, 12 DEX, 4 VON, claws (d10+d10)\n- Horse-sized arachnides commonly found in dry terrain or caverns.\n- Critical Damage: The stinger's poison liquifies the target's insides for an additional d8 STR damage. The STR loss is permanent.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_gnoll",
+        "nome": "Gnoll",
+        "vida": 6,
+        "defesa": 0,
+        "armadura": 1,
+        "ataque": "0",
+        "dano": "1d8",
+        "texto": "6 PV, 1 Armadura, 12 FOR, 14 DEX, 8 VON, spear (d8)\n- Ferocious humanoid hyenas spawned from arcane experiments long ago.   \n- Deadly warriors, they attack as a pack (as detachment) or on their own.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_gnome",
+        "nome": "Gnome",
+        "vida": 4,
+        "defesa": 0,
+        "armadura": 0,
+        "ataque": "0",
+        "dano": "0",
+        "texto": "4 PV, 8 FOR, 12 DEX, 14 VON, crossbow (d8, _bulky_)\n- Short humanoids with long noses and ears.   Live underground or deep in forests.\n- Intelligent tinkers, love messing with any kind of mechanism. Can easily be convinced by the promise of something novel or uncommon.\n- Can understand and communicate with small mammals like moles or squirrels.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_goblin",
+        "nome": "Goblin",
+        "vida": 4,
+        "defesa": 0,
+        "armadura": 0,
+        "ataque": "0",
+        "dano": "1d6",
+        "texto": "4 PV, 8 FOR, 12 DEX, 8 VON, dagger (d6) or sling (d6)\n- Small, grotesque humanoids with skin in earthly tones of green, brown, and grey.\n- Avoid combat, only attacking when advantageous, using hit-and-run tactics.\n- Sometimes are found using dire wolves as mounts.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_golem",
+        "nome": "Golem",
+        "vida": 12,
+        "defesa": 0,
+        "armadura": 3,
+        "ataque": "0",
+        "dano": "2d10kh1",
+        "texto": "12 PV, 3 Armadura, 18 FOR, 6 DEX, 0 VON, stone fists (d10+d10)\n- Immune to mental attacks. Damage from fire is enhanced.\n- Scratching off the first letter on its forehead or performing in reverse the ritual that created it reduces the Golem to mud.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_gorilla",
+        "nome": "Gorilla",
+        "vida": 3,
+        "defesa": 0,
+        "armadura": 0,
+        "ataque": "0",
+        "dano": "2d8kh1",
+        "texto": "3 PV, 14 FOR, 14 DEX, 9 VON, fists (d8+d8)\n- Large, muscular apes that dwell in hot jungles. Highly territorial.\n- Critical Damage: Breaks a limb, dealing 1d4 extra STR damage.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_great-white-shark",
+        "nome": "Great White Shark",
+        "vida": 8,
+        "defesa": 0,
+        "armadura": 0,
+        "ataque": "0",
+        "dano": "1d12",
+        "texto": "8 PV, 14 FOR, 14 DEX, 6 VON, bite (d12)\n- Enormous grey sharks that dwell in warm water, sometimes attacking smaller boats.\n- Can detect the smell of blood from many miles away.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_green-dragon",
+        "nome": "Green Dragon",
+        "vida": 12,
+        "defesa": 0,
+        "armadura": 2,
+        "ataque": "0",
+        "dano": "1d12",
+        "texto": "12 PV, 2 Armadura, 14 FOR, 15 DEX, 18 VON, bite (d12), _detachment_\n- Forest-dwelling snakes topped with tall green scales. Collect great hoards of treasure.\n- Use intelligence and cunning to manipulate the weak into their service.\n- Chlorine Gas: Anyone nearby must make a DEX save to escape its reach or lose 1d4 STR and become deprived.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_green-slime",
+        "nome": "Green Slime",
+        "vida": 3,
+        "defesa": 0,
+        "armadura": 0,
+        "ataque": "0",
+        "dano": "1d10",
+        "texto": "3 PV, 18 FOR, 6 DEX, 3 VON, acidic touch (d10)\n- Large blobs of green slime that stick to walls and ceiling. Immune to all damage except fire.\n- Drop Attack: As trap. Deals 1d6 STR damage per round, corroding metal, wood, and flesh. Flesh consumed in this way becomes more Green Slime.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_griffon",
+        "nome": "Griffon",
+        "vida": 7,
+        "defesa": 0,
+        "armadura": 0,
+        "ataque": "0",
+        "dano": "2d6kh1",
+        "texto": "7 PV, 14 FOR, 15 DEX, 12 VON, claws (d6+d6), _detachment_\n- Ravenous hybrids, with the head and wings of an eagle and the lower body of a lion.\n- Can be used as mounts if taken young and properly trained.\n- Fly and attack at astonishing speeds, diving in to scoop up their prey.\n- Critical Damage: Tears flesh and bone from its victim with its razor-sharp beak.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_grizzly-bear",
+        "nome": "Grizzly Bear",
+        "vida": 6,
+        "defesa": 0,
+        "armadura": 0,
+        "ataque": "0",
+        "dano": "2d8kh1",
+        "texto": "6 PV, 15 FOR, 13 DEX, 5 VON, claws (d8+d8)\n- Reddish-brown bears commonly found in mountains, woodlands, and prairies. \n- Prefer to eat fish and meat, and will attack the rare unfortunate who crosses their path.\n- Critical Damage: Bites the victim for an additional d6 STR damage. They bleed out very quickly.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_halfling",
+        "nome": "Halfling",
+        "vida": 4,
+        "defesa": 0,
+        "armadura": 0,
+        "ataque": "0",
+        "dano": "1d6",
+        "texto": "4 PV, 8 FOR, 14 DEX, 14 VON, shortsword (d6)\n- Small humanoids with hairy feet live in small settlements. Highly resistant to mental attacks.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_harpy",
+        "nome": "Harpy",
+        "vida": 8,
+        "defesa": 0,
+        "armadura": 0,
+        "ataque": "0",
+        "dano": "2d6kh1",
+        "texto": "8 PV, 7 FOR, 12 DEX, 14 VON, claws (d6+d6)\n- Hideous monstrosities with the body of a giant eagle and a humanoid head.\n- Their movements and flight are clumsy due to their disproportionate size. Rely on charmed victims to do anything of note. \n- Song: Anyone nearby must save WIL or be charmed by its voice, following the harpy and defending it from any threat.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_hellhound",
+        "nome": "Hellhound",
+        "vida": 8,
+        "defesa": 0,
+        "armadura": 0,
+        "ataque": "0",
+        "dano": "1d8",
+        "texto": "8 PV, 12 FOR, 15 DEX, 9 VON, bite (d8) or fire breath (d6, _blast_)\n- Monstrous, intelligent dogs that dwell near volcanoes.\n- Immune to fire and heat damage. Hot enough to melt iron simply by biting it.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_hobgoblin",
+        "nome": "Hobgoblin",
+        "vida": 6,
+        "defesa": 0,
+        "armadura": 2,
+        "ataque": "0",
+        "dano": "1d8",
+        "texto": "6 PV, 2 Armadura, 14 FOR, 8 DEX, 11 VON, mace (d8)\n- Large and burly relatives of goblins. Dwell in underground fortresses until called for war.\n- Automatically succeed in Morale Saves if a commander is present. \n- Trained to fight together. Damage dealt is enhanced if an ally is also engaged with the same enemy.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_hooded-men",
+        "nome": "Hooded Men",
+        "vida": 12,
+        "defesa": 0,
+        "armadura": 0,
+        "ataque": "0",
+        "dano": "1d8",
+        "texto": "12 PV, 9 FOR, 12 DEX, 14 VON, leystaff (d8)\n- The Watchers of the Wood; a cult that derive their power from leylines, rune stones, and the like.\n- Carries two of the following spellbooks: Charm, Hypnotize, Push/Pull, Shield.\n- Critical Damage: Leech a part of the victim's soul (1d4 WIL damage).\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_hunting-dog",
+        "nome": "Hunting Dog",
+        "vida": 3,
+        "defesa": 0,
+        "armadura": 0,
+        "ataque": "0",
+        "dano": "1d6",
+        "texto": "3 PV, 4 FOR, 12 DEX, 8 VON, bite (d6)\n- Domestic canines shaped into ferocious hunters, attacking only at their owner’s command.\n- Track by scent, relentlessly following their target.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_hydra",
+        "nome": "Hydra",
+        "vida": 12,
+        "defesa": 0,
+        "armadura": 2,
+        "ataque": "0",
+        "dano": "0",
+        "texto": "12 PV, 2 Armadura, 13 FOR, 7 DEX, 12 VON, bite (d12, _blast_), _detachment_\n- Large reptilians with nine serpentine heads. Very difficult to throw off once their quarry is detected.\n- On taking Critical Damage, the hydra loses one head. It then continues fighting until no heads remains.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_ifrit",
+        "nome": "Ifrit",
+        "vida": 10,
+        "defesa": 0,
+        "armadura": 0,
+        "ataque": "0",
+        "dano": "1d10",
+        "texto": "10 PV, 11 FOR, 13 DEX, 14 VON, flaming sword (d10)\n- Clever, djinn-like beings from the elemental plane of fire. Appear as giant humanoids. Wet weapons deal enhanced damage against them.\n- Often summoned through powerful magic in service to a wizard, but will subvert their orders whenever possible.\n- Pillar of Flame: Creates a column of flame as tall as a building, dealing d12 STR damage to all it touches. It can only do this once per day.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_invisible-stalker",
+        "nome": "Invisible Stalker",
+        "vida": 8,
+        "defesa": 0,
+        "armadura": 0,
+        "ataque": "0",
+        "dano": "2d4kh1",
+        "texto": "8 PV, 12 FOR, 12 DEX, 15 VON, fists (d4+d4)\n- Intelligent beings shaped into reality by a powerful wizard. Completely invisible and silent.\n- Attacks deal direct STR damage (subtracting Armor).\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_iron-construct",
+        "nome": "Iron Construct",
+        "vida": 8,
+        "defesa": 0,
+        "armadura": 3,
+        "ataque": "0",
+        "dano": "1d12",
+        "texto": "8 PV, 3 Armadura, 15 FOR, 5 DEX, 8 VON, giant sword (d12)\n- Tall, humanoid statues forged of metal, fire, and magic. Wield massive swords of iron.\n- Immune to mundane attacks, electricity, and cold. Fire damage is absorbed and heals any lost STR.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_killer-bees",
+        "nome": "Killer Bees",
+        "vida": 6,
+        "defesa": 0,
+        "armadura": 0,
+        "ataque": "0",
+        "dano": "1d6",
+        "texto": "6 PV, 6 FOR, 14 DEX, 8 VON, sting (d6), _detachment_\n- Oversized bees that build underground hives. Hyper-aggressive, attack anything that comes near.\n- Produce special honey that heals 1d6 STR. 3 uses.\n- When the bees cause STR damage, the stingers are lodged into the target, dealing d4 damage each round until removed.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_kobold",
+        "nome": "Kobold",
+        "vida": 3,
+        "defesa": 0,
+        "armadura": 0,
+        "ataque": "0",
+        "dano": "1d6",
+        "texto": "3 PV, 8 FOR, 13 DEX, 4 VON, bite (d6), spear (d8)\n- Hairless humanoids with canine-like features and scaly skin. Can see perfectly in the dark, but are harmed by direct sunlight. \n- Use traps and ambush to defeat opponents. Often act in service of a more powerful creatures.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_kraken",
+        "nome": "Kraken",
+        "vida": 16,
+        "defesa": 0,
+        "armadura": 0,
+        "ataque": "0",
+        "dano": "0",
+        "texto": "16 PV, 15 FOR, 13 DEX, 8 VON, arms (d10, _blast_)\n- Titanic, eight-armed saltwater monstrosities that build enormous \"castles\" deep below the ocean.\n- Terrorize ships and coastal cities alike in their obsessive search for building materials.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_lamia",
+        "nome": "Lamia",
+        "vida": 6,
+        "defesa": 0,
+        "armadura": 0,
+        "ataque": "0",
+        "dano": "1d8",
+        "texto": "6 PV, 11 FOR, 12 DEX, 16 VON, toothy bite (d8)\n- Centaur-like creatures that prey on the life force of others, seducing their victims through heightened charm and intelligence. Their upper bodies are typically humanoid, the lower half any number of animal hybrids.\n- Inherently magical. Can create illusions, charm creatures, and disguise themselves at will.\n- Critical Damage: The target takes d6 WIL damage as their spirit is slowly sapped away. They then become enthralled to the Lamia, obeying its every command while in its presence.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_lich",
+        "nome": "Lich",
+        "vida": 14,
+        "defesa": 0,
+        "armadura": 1,
+        "ataque": "0",
+        "dano": "1d8",
+        "texto": "14 PV, 1 Armadura, 8 FOR, 8 DEX, 18 VON, soul dagger (d8)\n- Powerful sorcerers that paid the ultimate price for immortality: their own life. Now their thirst for power knows no bounds.\n- Maintain unlife by binding themselves to an earthly artifact, which is typically protected by at least d6 other undead servants.\n- Carry up to six of the following spellbooks: Animate Object, Arcane Eye, Deafen, Disassemble, Elemental Wall, Frenzy, Gate, Hover, Hatred, Identify Owner, Knock, Pacify, Raise Dead, Raise Spirit, Shield, Sleep, Smoke Form, Telekinesis, Telepathy, Teleport, Vision, Wizard Mark.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_lion",
+        "nome": "Lion",
+        "vida": 5,
+        "defesa": 0,
+        "armadura": 0,
+        "ataque": "0",
+        "dano": "2d6kh1",
+        "texto": "5 PV, 12 FOR, 12 DEX, 11 VON, claws (d6+d6)\n- Carnivorous hunters that live in the savannah or other similarly dry lands.\n- Can follow the scent of blood over great distances.\n- Critical Damage: Delivers a killing bite to the throat (d6 STR damage).\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_manticore",
+        "nome": "Manticore",
+        "vida": 6,
+        "defesa": 0,
+        "armadura": 0,
+        "ataque": "0",
+        "dano": "2d6kh1",
+        "texto": "6 PV, 15 FOR, 14 DEX, 12 VON, claws (d6+d6) or tail spike (d8)\n- Spiteful monstrosities that wear a humanoid face, a lion's body, wings of a bat, and a scorpion's tail. Dwell in mountainous regions, abandoned castles, and forgotten dungeons.\n- Tail spikes act like darts, regrowing after a few days. A single spike is worth 150gp to a collector.\n- Critical Damage: Target is deprived until they get a good night's sleep. Until then, they act boorish, selfish, and cruel (or more so, if that already is their nature).\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_medusa",
+        "nome": "Medusa",
+        "vida": 10,
+        "defesa": 0,
+        "armadura": 0,
+        "ataque": "0",
+        "dano": "1d8",
+        "texto": "10 PV, 8 FOR, 12 DEX, 16 VON, snake bite (d8)\n- Magical creatures that resemble humanoid women, but have snakes in place of hair. Proud and territorial. \n- Gaze: Those who look into the eyes of the Medusa are quickly turned to stone (its reflection is harmless). Attacks against it are almost normally impaired.\n- If severed, a Medusa’s head maintains its powers for a full day.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_mimic",
+        "nome": "Mimic",
+        "vida": 9,
+        "defesa": 0,
+        "armadura": 2,
+        "ataque": "0",
+        "dano": "1d8",
+        "texto": "9 PV, 2 Armadura, 13 FOR, 6 DEX, 12 VON, bite (d8)\n- Malicious shape shifters that take on the form of inanimate objects commonly found in dungeons.\n- Remain motionless while in disguise, surprising anyone that comes near.\n- The mimic's saliva is extremely sticky and difficult to remove. Alchemists will pay up to 150gp for even the smallest vial.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_mind-lasher",
+        "nome": "Mind Lasher",
+        "vida": 12,
+        "defesa": 0,
+        "armadura": 0,
+        "ataque": "0",
+        "dano": "0",
+        "texto": "12 PV, 8 FOR, 12 DEX, 18 VON, tentacles (d6, _blast_)\n- Humanoid creatures with purple skin and squid-like heads. Dwell deep underground or in spacefaring vessels. Feed on the brains of other humanoids, absorbing their memories and life essence. Highly intelligent, but evil beyond belief.\n- Mind Blast: Nearby targets must save WIL or lose 1d4 WIL and become paralyzed.\n- Critical Damage: A tentacle rips the victim's brain out of their skull.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_minotaur",
+        "nome": "Minotaur",
+        "vida": 12,
+        "defesa": 0,
+        "armadura": 1,
+        "ataque": "0",
+        "dano": "1d10",
+        "texto": "12 PV, 1 Armadura, 16 FOR, 12 DEX, 8 VON, two-handed axe (d10) or charge (d12)\n- Large humanoids (typically male) with the head of a bull. Dwell in mazes or dungeons.\n- Extraordinary trackers with an excellent sense of smell and navigation skills.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_mummy",
+        "nome": "Mummy",
+        "vida": 6,
+        "defesa": 0,
+        "armadura": 0,
+        "ataque": "0",
+        "dano": "1d10",
+        "texto": "6 PV, 12 FOR, 8 DEX, 6 VON, necrotic touch (d10)\n- Undead humanoids wrapped in funerary cloth. Found in pyramids, ruins, temples, and tombs.\n- Critical Damage: Target is infected with mummy rot, and is unable to recover STR until they are cured by a specialist healer. The target is also deprived.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_naga",
+        "nome": "Naga",
+        "vida": 6,
+        "defesa": 0,
+        "armadura": 1,
+        "ataque": "0",
+        "dano": "1d6",
+        "texto": "6 PV, 1 Armadura, 14 FOR, 12 DEX, 14 VON, sword (d6), bite (d10)\n- Humanoids with the lower body, tail, and neck of snakes. Dwell in hot jungles and temples lost to time.\n- Use cunning and hypnosis to capture other creatures to be enslaved.\n- Gaze: A target facing the Naga is hypnotized, falling under its will. Its victims cannot be compelled to violence.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_night-cat",
+        "nome": "Night Cat",
+        "vida": 6,
+        "defesa": 0,
+        "armadura": 0,
+        "ataque": "0",
+        "dano": "2d6kh1",
+        "texto": "6 PV, 9 FOR, 14 DEX, 5 VON, claws (d6+d6)\n- Intelligent, nocturnal marsupials that make their homes in forests and swamps. Hunt in packs.\n- Critical Damage: The Night Cat begins to eat the target (d4 STR damage) while they are still alive.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_night-hag",
+        "nome": "Night Hag",
+        "vida": 8,
+        "defesa": 0,
+        "armadura": 0,
+        "ataque": "0",
+        "dano": "2d8kh1",
+        "texto": "8 PV, 9 FOR, 11 DEX, 16 VON, talons (d8+d8)\n- Hideous old women that dwell in dead forests, swamps, and bogs.\n- Carry three of the following spellbooks: Arcane Eye, Disguise, Fog Cloud, Identify Owner, Smoke Form.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_nightmare",
+        "nome": "Nightmare",
+        "vida": 8,
+        "defesa": 0,
+        "armadura": 0,
+        "ataque": "0",
+        "dano": "2d8kh1",
+        "texto": "8 PV, 15 FOR, 12 DEX, 8 VON, flaming hooves (d8+d8)\n- Intelligent, demonic horses with eyes like burning coals, smoldering nostrils, and flaming hooves.\n- Melee attacks against the Nightmare are impaired due to the thick clouds of smoke it produces.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_ogre",
+        "nome": "Ogre",
+        "vida": 6,
+        "defesa": 0,
+        "armadura": 1,
+        "ataque": "0",
+        "dano": "1d10",
+        "texto": "6 PV, 1 Armadura, 16 FOR, 8 DEX, 6 VON, club (d10)\n- Massive, gluttonous brutes of ill-spirit and low intelligence.\n- Easily impressed by shiny materials, keeping sacks of gold and treasure in their lairs.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_owlbear",
+        "nome": "Owlbear",
+        "vida": 9,
+        "defesa": 0,
+        "armadura": 0,
+        "ataque": "0",
+        "dano": "1d10",
+        "texto": "9 PV, 16 FOR, 12 DEX, 5 VON, beak (d10) or claws (d8+d8)\n- Bear-like carnivores with the face of an owl. Found in dense forests. Rumored spawn of a magical mishap.\n- Critical Damage: A piece of armor is rent and destroyed.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_panther",
+        "nome": "Panther",
+        "vida": 4,
+        "defesa": 0,
+        "armadura": 0,
+        "ataque": "0",
+        "dano": "2d6kh1",
+        "texto": "4 PV, 11 FOR, 14 DEX, 8 VON, claws (d6+d6)\n- Dark-furred cats that live in forests and plains. Hunt animals of almost any size, pouncing on unsuspecting targets from on high.\n- Critical Damage: Delivers a killing bite to the target's throat, dealing an extra d4 STR damage.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_phoenix",
+        "nome": "Phoenix",
+        "vida": 4,
+        "defesa": 0,
+        "armadura": 0,
+        "ataque": "0",
+        "dano": "2d10kh1",
+        "texto": "4 PV, 15 FOR, 13 DEX, 12 VON, talons (d10+d10)\n- Intelligent, hawk-like spirits of pure flame, found in isolated deserts and high mountains.\n- If killed, they explode in a burst of flames. They are reborn 1d3 days later from the ashes.\n- Their feathers are highly-sought after for their healing properties.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_pixie",
+        "nome": "Pixie",
+        "vida": 3,
+        "defesa": 0,
+        "armadura": 0,
+        "ataque": "0",
+        "dano": "0",
+        "texto": "3 PV, 3 FOR, 15 DEX, 13 VON\n- Tiny humanoids with insectoid wings. Naturally invisible.\n- Can cast Sleep and Masquerade at will.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_pseudodragon",
+        "nome": "Pseudodragon",
+        "vida": 4,
+        "defesa": 0,
+        "armadura": 0,
+        "ataque": "0",
+        "dano": "1d6",
+        "texto": "4 PV, 6 FOR, 14 DEX, 13 VON, bite (d6)\n- Winged, cat-sized reptiles capable of flight, speech, and high intelligence. Commonly found acting as familiars and spies. \n- Love treats, rubs, and good stories.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_purple-worm",
+        "nome": "Purple Worm",
+        "vida": 18,
+        "defesa": 0,
+        "armadura": 1,
+        "ataque": "0",
+        "dano": "1d12",
+        "texto": "18 PV, 1 Armadura, 18 FOR, 8 DEX, 6 VON, bite (d12), _detachment_\n- Gargantuan worms that lair in enormous burrows deep underground, only coming to the surface to eat. Found in high deserts and hot tundra.\n- Critical Damage: The target is devoured, taking d8 STR damage from the acid in the worm's stomach.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_red-cap",
+        "nome": "Red Cap",
+        "vida": 6,
+        "defesa": 0,
+        "armadura": 0,
+        "ataque": "0",
+        "dano": "2d6kh1",
+        "texto": "6 PV, 6 FOR, 12 DEX, 8 VON, dual sickles (d6+d6)\n- Born from blood left to rot in the land of Fairy. Their hats are a deep red from the blood they bathe in.\n- Ignore those with little to live for, as there is no pleasure in their murder.\n- Critical Damage: Target is eviscerated, the spray of their blood restoring STR loss suffered by the Red Cap.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_red-dragon",
+        "nome": "Red Dragon",
+        "vida": 18,
+        "defesa": 0,
+        "armadura": 3,
+        "ataque": "0",
+        "dano": "1d12",
+        "texto": "18 PV, 3 Armadura, 18 FOR, 12 DEX, 16 VON, bite (d12), _detachment_\n- Flaming titans of smoke and fire, boasting a greater wingspan than any of their brethren. Lair close to volcanos and lava flows.\n- Immune to fire damage of any kind. Ice and water evaporate on contact.\n- Fire Breath: Deals 8 STR damage to anyone nearby, destroying all mundane armor it touches in the process.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_reptilian",
+        "nome": "Reptilian",
+        "vida": 5,
+        "defesa": 0,
+        "armadura": 1,
+        "ataque": "0",
+        "dano": "1d8",
+        "texto": "5 PV, 1 Armadura, 14 FOR, 12 DEX, 5 VON, bone spear (d8)\n- Amphibian humanoids that live in large tribes near swamps and jungles.\n- Craft their armor and weapons from the bones of their prey. They will eat anything, including humanoids.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_roc",
+        "nome": "Roc",
+        "vida": 15,
+        "defesa": 0,
+        "armadura": 0,
+        "ataque": "0",
+        "dano": "0",
+        "texto": "15 PV, 16 FOR, 14 DEX, 12 VON, beak (d12, _blast_), _detachment_\n- Gargantuan birds of prey that roost in high plateau and distant mountain peaks. Powerful hunters, they will defend a clutch of eggs to the death.\n- Grab: Their powerful talons can scoop up entire groups of people (targets must all make a DEX save to escape). Victims are carried back to the nest to be eaten alive.\n- Critical Damage: Target is pierced through their middle, dying instantly.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_root-goblin",
+        "nome": "Root Goblin",
+        "vida": 4,
+        "defesa": 0,
+        "armadura": 0,
+        "ataque": "0",
+        "dano": "1d6",
+        "texto": "4 PV, 8 FOR, 14 DEX, 8 VON, spear (d6)\n- Avoid combat unless they have the advantage (such as greater numbers).\n- Guard their stolen goods to the death.\n- Root Goblins prize spellbooks and are always willing to trade.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_root-witch",
+        "nome": "Root Witch",
+        "vida": 8,
+        "defesa": 0,
+        "armadura": 0,
+        "ataque": "0",
+        "dano": "1d6",
+        "texto": "8 PV, 9 FOR, 16 DEX, 14 VON, tuber-fingers (d6)\n- Excellent tunnelers that hide underground near water. Wiggle tiny fronds into the air as lures.\n- Above-ground, appear vaguely humanoid with the face of a rotted tree stump.\n- Will exchange rare minerals for a “fresh corpse” of any kind.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_rust-monster",
+        "nome": "Rust Monster",
+        "vida": 5,
+        "defesa": 0,
+        "armadura": 0,
+        "ataque": "0",
+        "dano": "1d6",
+        "texto": "5 PV, 16 FOR, 13 DEX, 5 VON, bite (d6)\n- Armadillo-like creatures with club-like tails and long antennae. Feed on iron and rusted metal.\n- Any mundane metals their antennae touch instantly become rust. Can smell metal from a long distance away.\n- Critical Damage: Metal armor rusts into useless weight.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_sabre-toothed-cat",
+        "nome": "Sabre-Toothed Cat",
+        "vida": 8,
+        "defesa": 0,
+        "armadura": 0,
+        "ataque": "0",
+        "dano": "2d8kh1",
+        "texto": "8 PV, 15 FOR, 14 DEX, 3 VON, claws (d8+d8)\n- Huge, primeval cats with enormous fangs. Extremely rare, generally found in regions untouched by civilization.\n- Critical Damage: Punctures the flesh of its victim (d6 STR damage), resulting in extreme blood loss.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_satyr",
+        "nome": "Satyr",
+        "vida": 6,
+        "defesa": 0,
+        "armadura": 0,
+        "ataque": "0",
+        "dano": "1d6",
+        "texto": "6 PV, 11 FOR, 14 DEX, 16 VON, horns (d6)\n- Mythical humanoids with legs and horns of a goat that love to dance and drink. Found in deep forests. Immune to mind-altering magic.\n- Pipes: Anyone in earshot of their music must save WIL or fall asleep.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_sea-hag",
+        "nome": "Sea Hag",
+        "vida": 6,
+        "defesa": 0,
+        "armadura": 0,
+        "ataque": "0",
+        "dano": "2d6kh1",
+        "texto": "6 PV, 11 FOR, 15 DEX, 14 VON, long claws (d6+d6)\n- Ghostly, green-skinned hags that dwell in seaweed forests and warm shallow waters.\n- Immune to magic from spellbooks. \n- Hideous Gaze: A target is overcome with fear (HP drops to 0). WIL save each round to break the spell.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_shadow",
+        "nome": "Shadow",
+        "vida": 14,
+        "defesa": 0,
+        "armadura": 0,
+        "ataque": "0",
+        "dano": "0",
+        "texto": "14 PV, 1 FOR, 18 DEX, 14 VON, draining touch (d6, ignores armor) \n- Incorporeal monsters that look like animated shadows. Unharmed by mundane attacks, sleep or mind control.\n- Critical Damage: Target loses d4 STR. If reduced to 0 STR, they become a shadow as well.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_shambling-mound",
+        "nome": "Shambling Mound",
+        "vida": 9,
+        "defesa": 0,
+        "armadura": 0,
+        "ataque": "0",
+        "dano": "2d8kh1",
+        "texto": "9 PV, 15 FOR, 6 DEX, 8 VON, tendrils (d8+d8), _detachment_\n- Tall humanoids made of slimy vegetation. Dwell in dark swamps and damp undergrounds.\n- Critical Damage: Target is swallowed whole and dragged away.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_skeleton",
+        "nome": "Skeleton",
+        "vida": 5,
+        "defesa": 0,
+        "armadura": 1,
+        "ataque": "0",
+        "dano": "1d6",
+        "texto": "5 PV, 1 Armadura, 8 FOR, 13 DEX, 0 VON, rusty sword (d6) or bow (d6)\n- Frequently found serving a master or necromancer, often in groups of 3 or more.\n- Found wearing whatever was on them at the time of their death.\n- If a skeleton is killed and its bones are not scattered, it reforms.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_sky-giant",
+        "nome": "Sky Giant",
+        "vida": 12,
+        "defesa": 0,
+        "armadura": 1,
+        "ataque": "0",
+        "dano": "1d10",
+        "texto": "12 PV, 1 Armadura, 16 FOR, 12 DEX, 14 VON, mace (d10), _detachment_\n- Towering, white-skinned giants that live in castles high in the mountains.\n- Missile attacks against them are impaired due to the powerful winds surrounding them.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_sphinx",
+        "nome": "Sphinx",
+        "vida": 18,
+        "defesa": 0,
+        "armadura": 0,
+        "ataque": "0",
+        "dano": "1d10",
+        "texto": "18 PV, 12 FOR, 13 DEX, 18 VON, claws (d8+d8, _blast_), beak (d10)\n- Mythical beasts with the upper body and head of a human, the wings of an eagle, and the body of a lion. Immune to magic of any kind.\n- Poses riddles to anyone they meet. Failure to answer correctly is usually met with death. They know almost everything worth knowing.\n- Roar: Anyone in earshot must save WIL or flee in fear.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_storm-giant",
+        "nome": "Storm Giant",
+        "vida": 18,
+        "defesa": 0,
+        "armadura": 2,
+        "ataque": "0",
+        "dano": "1d12",
+        "texto": "18 PV, 2 Armadura, 18 FOR, 16 DEX, 18 VON, great sword (d12), _detachment_\n- Building-sized humanoids with bronze-hued skin and light-colored hair. Live on the highest mountain peaks and rockiest coastlines.\n- Unharmed by lightning, can summon storm clouds at their will. Can fly with the wind as their chariot.\n- Thunderclap: Deals 4 STR damage against a single target. Targets wearing metal armor take double damage.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_swine-thing",
+        "nome": "Swine Thing",
+        "vida": 9,
+        "defesa": 0,
+        "armadura": 0,
+        "ataque": "0",
+        "dano": "2d6kh1",
+        "texto": "9 PV, 16 FOR, 8 DEX, 13 VON, gore (d6+d6)\n- Obese humanoids that transform into massive porcine monstrosities to feast on human flesh.\n- Prefer to hunt in isolated settlements close to forests and wetlands. Can only shapeshift at night.\n- Charm: Target obeys the swine's every command until it is killed. WIL save once per round to break free.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_tiger",
+        "nome": "Tiger",
+        "vida": 6,
+        "defesa": 0,
+        "armadura": 0,
+        "ataque": "0",
+        "dano": "2d8kh1",
+        "texto": "6 PV, 14 FOR, 14 DEX, 6 VON, claws (d8+d8)\n- Striped, solitary felines found in temperate regions.\n- Use camouflage and stealth to surprise their prey. Drag away their victims for later consumption. \n- Critical Damage: Bites through flesh an bone alike (d6 STR damage).\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_titan",
+        "nome": "Titan",
+        "vida": 18,
+        "defesa": 0,
+        "armadura": 3,
+        "ataque": "0",
+        "dano": "1d12",
+        "texto": "18 PV, 3 Armadura, 16 FOR, 15 DEX, 18 VON, lightning sword (d12), _detachment_\n- Mythical, humanoid giants of radiant beauty and powerfully athletic bodies. Beneficent of character, but prone to megalomania. \n- Natives of other planes of existence, but sometimes have strongholds in the mortal world.\n- Can levitate, shapeshift, and sculpt elements at will.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_treant",
+        "nome": "Treant",
+        "vida": 10,
+        "defesa": 0,
+        "armadura": 3,
+        "ataque": "0",
+        "dano": "0",
+        "texto": "10 PV, 3 Armadura, 15 FOR, 3 DEX, 12 VON, roots (d8+d8, _blast_)\n- Sentient, bipedal trees with a vaguely humanoid face on their trunks. Found in the deepest part of the wood.\n- Speak slowly and ponderously, with a deep voice. Timeless, living for thousands of years.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_triton",
+        "nome": "Triton",
+        "vida": 6,
+        "defesa": 0,
+        "armadura": 0,
+        "ataque": "0",
+        "dano": "1d8",
+        "texto": "6 PV, 12 FOR, 15 DEX, 12 VON, trident (d8)\n- Aquatic humanoids with silvery skin, blue-green hair, and scaled legs ending in fins. Dwell in warmer waters close to land.\n- Lair in beautiful castles sculpted from sea rock and coral. Command vast schools of fish for both protection and food.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_troll",
+        "nome": "Troll",
+        "vida": 14,
+        "defesa": 0,
+        "armadura": 1,
+        "ataque": "0",
+        "dano": "2d8kh1",
+        "texto": "14 PV, 1 Armadura, 14 FOR, 12 DEX, 4 VON, claws (d8+d8), club (d10)\n- Giant, warty humanoids of flesh and bark. Dwell underground or in deep forests, as well as the ruined homes of their former victims. Carnivorous. \n- When taking Critical Damage, a Troll will continue fighting, despite loss of flesh and limb. Only when their STR is 0 are they truly killed. Unless their heads are bathed in acid, fire, or powerful magic, they will fully regenerate within 1d4 days.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_tyrannosaurus",
+        "nome": "Tyrannosaurus",
+        "vida": 15,
+        "defesa": 0,
+        "armadura": 1,
+        "ataque": "0",
+        "dano": "1d12",
+        "texto": "15 PV, 1 Armadura, 18 FOR, 12 DEX, 8 VON, bite (d12), _detachment_\n- Massive, two-legged, predatory reptiles with huge jaws. \n- Ferocious hunters, attacking the most threatening foe first.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_unicorn",
+        "nome": "Unicorn",
+        "vida": 6,
+        "defesa": 0,
+        "armadura": 0,
+        "ataque": "0",
+        "dano": "0",
+        "texto": "6 PV, 14 FOR, 12 DEX, 14 VON, horn (d10, ignores armor)\n- Magical horses with a single long horn on their foreheads. Timid, but proud and willful, are seen as divine beings.\n- Their hair is worth a small fortune due to its powerful healing properties.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_vampire-bat",
+        "nome": "Vampire Bat",
+        "vida": 3,
+        "defesa": 0,
+        "armadura": 0,
+        "ataque": "0",
+        "dano": "1d8",
+        "texto": "3 PV, 6 FOR, 14 DEX, 3 VON, bite (d8)\n- Large, nocturnal mammals that feed on live blood. \n- Use echolocation to navigate. Fear loud noises.\n- Critical Damage: Target is infected by disease and are deprived without specialist healing.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_vampire",
+        "nome": "Vampire",
+        "vida": 12,
+        "defesa": 0,
+        "armadura": 1,
+        "ataque": "0",
+        "dano": "1d10",
+        "texto": "12 PV, 1 Armadura, 14 FOR, 12 DEX, 16 VON, bite (d10)\n- Charming, undead creatures that drink the blood of mortals. Act at night and sleep in a coffin during the day. Can change into a bat at will.\n- Regeneration: A damaged vampire regains 6 HP when it bites a target that has blood. If killed, it becomes a cloud of gas and retreats to its coffin, reforming at the next nightfall. Can only be killed if exposed to sunlight or if the coffin is destroyed.\n- Critical Damage: The vampire drains the target's essence, dealing d12 damage to WIL. If the target reaches 0 WIL this way, it dies and is raised as a thrall of the vampire.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_viper",
+        "nome": "Viper",
+        "vida": 3,
+        "defesa": 0,
+        "armadura": 0,
+        "ataque": "0",
+        "dano": "1d6",
+        "texto": "3 PV, 5 FOR, 12 DEX, 3 VON, bite (d6)\n- Poisonous snakes often found in caves, pits, and other dark places. An antitoxin can be made from their poison sacs.\n- Use heat and smell to track their victims.\n- Critical Damage: Target is poisoned, dying in 1d12 hours without a cure.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_warp-panther",
+        "nome": "Warp Panther",
+        "vida": 8,
+        "defesa": 0,
+        "armadura": 0,
+        "ataque": "0",
+        "dano": "1d10",
+        "texto": "8 PV, 13 FOR, 16 DEX, 12 VON, tentacles (d8+d8, _blast_), bite (d10)\n- Grotesque panther-like predators with long razored tentacles growing out of their backs.\n- Resistant to magical attacks. Caster must make a WIL save for the intended effect to succeed.\n- Can teleport a short distance away at will. Hate Blink Dogs.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_warrior-snail",
+        "nome": "Warrior Snail",
+        "vida": 4,
+        "defesa": 0,
+        "armadura": 2,
+        "ataque": "0",
+        "dano": "2d8kh1",
+        "texto": "4 PV, 2 Armadura, 14 FOR, 6 DEX, 3 VON, tentacles (d8+d8)\n- Giant armored snails with heavy, club-like tentacles. \n- Some species have colorful shells that can reflect magical attacks.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_water-elemental",
+        "nome": "Water Elemental",
+        "vida": 14,
+        "defesa": 0,
+        "armadura": 0,
+        "ataque": "0",
+        "dano": "1d8",
+        "texto": "14 PV, 15 FOR, 16 DEX, 4 VON, spray (d8)\n- Rare spirits of lakes, rivers, and seas. \n- Mundane attacks against the Water Elemental are impaired.\n- Critical Damage: Target is enveloped by the water and drowns in three rounds.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_werewolf",
+        "nome": "Werewolf",
+        "vida": 8,
+        "defesa": 0,
+        "armadura": 0,
+        "ataque": "0",
+        "dano": "2d6kh1",
+        "texto": "8 PV, 15 FOR, 14 DEX, 6 VON, claws (d6+d6), bite (d8)\n- Ferocious lycanthropes that can transform into a wolf-shape at will.\n- Mundane attacks are impaired against werewolves, but attacks with weapons made of silver are enhanced.\n- Critical Damage: Target becomes infected with lycanthropy, transforming into a werewolf by the next full moon.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_white-ape",
+        "nome": "White Ape",
+        "vida": 6,
+        "defesa": 0,
+        "armadura": 0,
+        "ataque": "0",
+        "dano": "2d6kh1",
+        "texto": "6 PV, 14 FOR, 15 DEX, 12 VON, claws (d6+d6), rocks (d6, _blast_)\n- Nocturnal gorillas covered in snow-white hair.\n- Defend their territory with threatening gestures followed by sudden violence.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_white-dragon",
+        "nome": "White Dragon",
+        "vida": 16,
+        "defesa": 0,
+        "armadura": 1,
+        "ataque": "0",
+        "dano": "1d12",
+        "texto": "16 PV, 1 Armadura, 16 FOR, 16 DEX, 12 VON, bite (d12), _detachment_\n- A massive winged creature of frost that lairs comfortably in only the coldest regions. \n- Perpetually accompanied by a storm of ice and wind, the White Dragon is a manifestation of winter itself.\n- Frost Breath: Nearby targets must make a DEX save or are frozen solid, their breath turned to icicles in their lungs.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_wight",
+        "nome": "Wight",
+        "vida": 12,
+        "defesa": 0,
+        "armadura": 3,
+        "ataque": "0",
+        "dano": "1d10",
+        "texto": "12 PV, 3 Armadura, 16 FOR, 8 DEX, 12 VON, longsword (d10)\n- Grotesque, fallen warriors, raised from death for ill purpose. Often astride equally nightmarish steeds, leading lesser undead creatures into battle.\n- Critical Damage: On a fail, any STR loss is permanent.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_will-o-wisp",
+        "nome": "Will-o-Wisp",
+        "vida": 3,
+        "defesa": 0,
+        "armadura": 0,
+        "ataque": "0",
+        "dano": "0",
+        "texto": "3 PV, 6 FOR, 17 DEX, 12 VON\n- Nocturnal spirits of cool flame, commonly found in dense woodlands, marshes, and swamps.\n- Known to lead travelers astray, to a corpse, or back home again.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_wolf",
+        "nome": "Wolf",
+        "vida": 6,
+        "defesa": 0,
+        "armadura": 0,
+        "ataque": "0",
+        "dano": "1d8",
+        "texto": "6 PV, 12 FOR, 14 DEX, 8 VON, bite (d8)\n- Large canines that dwell primarily in forest or tundra. \n- Can be trained with effort if captured at a young age.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_wood-troll",
+        "nome": "Wood Troll",
+        "vida": 10,
+        "defesa": 0,
+        "armadura": 0,
+        "ataque": "0",
+        "dano": "1d8",
+        "texto": "10 PV, 15 FOR, 12 DEX, 7 VON, bite (d8), club (d10)\n- Large humanoids with elongated arms made of bark or root. They live in forests, sharing a deep connection with the vegetation around them.\n- If killed, they will slowly regenerate unless their corpse is taken out of the forest or burned with fire.\n- Critical Damage: Moss and twigs begin growing out of the target's wounds.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_wyvern",
+        "nome": "Wyvern",
+        "vida": 11,
+        "defesa": 0,
+        "armadura": 0,
+        "ataque": "0",
+        "dano": "1d10",
+        "texto": "11 PV, 15 FOR, 14 DEX, 13 VON, stinger (d10)\n- Large, intelligent, winged reptiles. Dwell in any terrain, but favor dry cliffs.\n- Shy away from other creatures, preferring to silently stalk their targets from afar.\n- Critical Damage: The victim is impaled and held in place. The wyvern then bites their head off.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      },
+      {
+        "id": "cairn_zombie",
+        "nome": "Zombie",
+        "vida": 2,
+        "defesa": 0,
+        "armadura": 0,
+        "ataque": "0",
+        "dano": "1d6",
+        "texto": "2 PV, 12 FOR, 6 DEX, 3 VON, jagged nails (d6)\n- Re-animated corpse brought back through necromantic ritual or fell influence. Immune to all mind-influencing effects.\n- If not utterly destroyed (by fire, complete dismemberment, etc.), the Zombie will rise again within a few minutes.\n- Critical Damage: Target is infected and becomes deprived. Without the services of a specialist or healer, they will become a zombie in d4 days.\nFonte: Cairn (cairnrpg.com), Yochai Gal e colaboradores, CC BY-SA 4.0."
+      }
     ]
-   },
-   {
-    "titulo": "Condições",
-    "bloco": "condicoes"
-   },
-   {
-    "titulo": "Anotações",
-    "bloco": "notas"
-   }
-  ]
- },
- "condicoes": [
-  {
-   "id": "privado",
-   "nome": "Privado",
-   "efeito": "Sem comida, água ou descanso: não recupera Proteção.",
-   "cor": "#a0785a"
-  },
-  {
-   "id": "fadiga",
-   "nome": "Fadiga",
-   "efeito": "Ocupa um espaço do inventário até descansar em lugar seguro.",
-   "cor": "#7f8c8d"
-  },
-  {
-   "id": "ferido",
-   "nome": "Dano crítico",
-   "efeito": "Dano chegou à Força: salvaguarda de FOR ou fica fora de combate.",
-   "cor": "#c0392b"
-  },
-  {
-   "id": "fora",
-   "nome": "Fora de combate",
-   "efeito": "Só pode rastejar; morre sem cuidados em uma hora.",
-   "cor": "#2c3e50"
   }
- ],
- "combate": {
-  "iniciativa": "1d20",
-  "ordem": "maior_primeiro",
-  "vida": "protecao",
-  "defesa": "defesa_auto",
-  "armadura": "armadura",
-  "acerto": "1",
-  "dano": "max(0, dano - armadura)",
-  "cobertura": {
-   "meia": 0,
-   "tres_quartos": 0,
-   "total": "impede"
-  },
-  "municao": false
- },
- "compendio": {
-  "itens": [
-   {
-    "id": "cota",
-    "nome": "Cota de malha",
-    "tipo": "armadura",
-    "armadura": 2
-   },
-   {
-    "id": "escudo",
-    "nome": "Escudo",
-    "tipo": "armadura",
-    "armadura": 1
-   },
-   {
-    "id": "tocha",
-    "nome": "Tocha",
-    "tipo": "equipamento",
-    "texto": "Ilumina perto. Dura uma hora."
-   }
-  ],
-  "magias": [
-   {
-    "id": "luz",
-    "nome": "Luz",
-    "custo": "Livro de feitiço",
-    "texto": "Um objeto brilha como uma tocha forte."
-   },
-   {
-    "id": "sono",
-    "nome": "Sono",
-    "custo": "Livro de feitiço",
-    "texto": "Uma criatura que você vê cai num sono leve."
-   }
-  ],
-  "monstros": [
-   {
-    "id": "lobo",
-    "nome": "Lobo",
-    "vida": 3,
-    "defesa": 0,
-    "armadura": 0,
-    "ataque": "0",
-    "dano": "1d6",
-    "texto": "FOR 12, DES 14, VON 8. Ataca em grupo."
-   },
-   {
-    "id": "bandido",
-    "nome": "Bandido",
-    "vida": 4,
-    "defesa": 0,
-    "armadura": 1,
-    "ataque": "0",
-    "dano": "1d6",
-    "texto": "FOR 10, DES 12, VON 8. Foge se o chefe cair."
-   },
-   {
-    "id": "troll",
-    "nome": "Troll da ponte",
-    "vida": 8,
-    "defesa": 0,
-    "armadura": 1,
-    "ataque": "0",
-    "dano": "1d10",
-    "texto": "FOR 16, DES 8, VON 6. Regenera, menos de fogo."
-   }
-  ]
- }
 }
