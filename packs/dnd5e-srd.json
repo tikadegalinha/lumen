@@ -2,7 +2,7 @@
   "formato": 1,
   "id": "dnd5e-srd",
   "nome": "SRD 5.2 (quinta edição)",
-  "versao": "1.2.0",
+  "versao": "1.3.0",
   "autor": "Wizards of the Coast (SRD 5.2), adaptado e traduzido pelo Lumen",
   "licenca": "CC BY 4.0. Este trabalho inclui material do System Reference Document 5.2 (\"SRD 5.2\") da Wizards of the Coast LLC, disponível em https://www.dndbeyond.com/srd. O SRD 5.2 é licenciado sob a Creative Commons Attribution 4.0 International License. O conteúdo foi modificado: nomes e textos foram traduzidos para o português e resumidos pelo Lumen, sem ligação com a Wizards of the Coast.",
   "descricao": "Regras básicas do SRD 5.2: d20 + modificador + proficiência contra CA ou CD.",
@@ -3349,6 +3349,18 @@
         }
       },
       {
+        "id": "barbante",
+        "nome": "Barbante",
+        "tipo": "equipamento",
+        "custo": "1 PP",
+        "texto": "3 m. Dá para dar um nó com uma ação de Usar Objeto.\nEm inglês: String.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Barbante"
+          }
+        }
+      },
+      {
         "id": "barraca",
         "nome": "Barraca",
         "tipo": "equipamento",
@@ -3614,6 +3626,29 @@
         }
       },
       {
+        "id": "garrafa_de_vidro",
+        "nome": "Garrafa de vidro",
+        "tipo": "equipamento",
+        "custo": "2 PO",
+        "texto": "Guarda até 0,7 litro.\nEm inglês: Glass Bottle.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Garrafa de vidro"
+          }
+        }
+      },
+      {
+        "id": "grimorio",
+        "nome": "Grimório",
+        "tipo": "equipamento",
+        "texto": "100 páginas; guarda as magias de Mago de 1º círculo ou mais do dono. Só o dono, ou quem conjura Identificar, consegue ler.\nEm inglês: Spellbook.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Grimório"
+          }
+        }
+      },
+      {
         "id": "isqueiro_de_pederneira",
         "nome": "Isqueiro de pederneira",
         "tipo": "equipamento",
@@ -3622,6 +3657,18 @@
         "aplicar": {
           "Equipamento": {
             "<<equipamento": "Isqueiro de pederneira"
+          }
+        }
+      },
+      {
+        "id": "jarro",
+        "nome": "Jarro",
+        "tipo": "equipamento",
+        "custo": "2 PC",
+        "texto": "Guarda até 4 litros.\nEm inglês: Jug.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Jarro"
           }
         }
       },
@@ -3818,6 +3865,18 @@
         }
       },
       {
+        "id": "racao_animal_1_dia",
+        "nome": "Ração animal (1 dia)",
+        "tipo": "equipamento",
+        "custo": "5 PC",
+        "texto": "Alimenta uma montaria por 1 dia.\nEm inglês: Feed (per day).",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Ração animal (1 dia)"
+          }
+        }
+      },
+      {
         "id": "racoes_1_dia",
         "nome": "Rações (1 dia)",
         "tipo": "equipamento",
@@ -3838,6 +3897,18 @@
         "aplicar": {
           "Equipamento": {
             "<<equipamento": "Rede"
+          }
+        }
+      },
+      {
+        "id": "robe",
+        "nome": "Robe",
+        "tipo": "equipamento",
+        "custo": "1 PO",
+        "texto": "Traje de ofício ou cerimônia. Alguns lugares e eventos só aceitam quem usa certas cores ou símbolos.\nEm inglês: Robe.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Robe"
           }
         }
       },
@@ -3910,6 +3981,18 @@
         "aplicar": {
           "Equipamento": {
             "<<equipamento": "Sela de montaria"
+          }
+        }
+      },
+      {
+        "id": "sela_exotica",
+        "nome": "Sela exótica",
+        "tipo": "equipamento",
+        "custo": "60 PO",
+        "texto": "Necessária para montar criaturas aquáticas ou voadoras. Vem com freio e rédeas.\nEm inglês: Exotic Saddle.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Sela exótica"
           }
         }
       },
@@ -3998,6 +4081,54 @@
         }
       },
       {
+        "id": "elixir_da_saude",
+        "nome": "Elixir da Saúde",
+        "tipo": "consumível",
+        "categoria": "Mágico, raro",
+        "texto": "Cura todos os contágios mágicos e encerra as condições Cego, Surdo, Paralisado e Envenenado.\nEm inglês: Elixir of Health.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Elixir da Saúde"
+          }
+        }
+      },
+      {
+        "id": "filtro_do_amor",
+        "nome": "Filtro do Amor",
+        "tipo": "consumível",
+        "categoria": "Mágico, incomum",
+        "texto": "Você fica Enfeitiçado por 1 hora pela próxima criatura que vir nos 10 minutos após beber.\nEm inglês: Philter of Love.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Filtro do Amor"
+          }
+        }
+      },
+      {
+        "id": "oleo_da_afiacao",
+        "nome": "Óleo da Afiação",
+        "tipo": "consumível",
+        "categoria": "Mágico, muito raro",
+        "texto": "Cobre uma arma corpo a corpo ou vinte munições comuns, Cortantes ou Perfurantes. Aplicar leva 1 minuto; ela passa a ter +3 no ataque e no dano, como arma ou munição +3.\nEm inglês: Oil of Sharpness.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Óleo da Afiação"
+          }
+        }
+      },
+      {
+        "id": "oleo_da_forma_eterea",
+        "nome": "Óleo da Forma Etérea",
+        "tipo": "consumível",
+        "categoria": "Mágico, raro",
+        "texto": "Aplicar leva 10 minutos e cobre uma criatura Média ou menor (um frasco a mais por categoria de tamanho). Efeito de Forma Etérea por 1 hora.\nEm inglês: Oil of Etherealness.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Óleo da Forma Etérea"
+          }
+        }
+      },
+      {
         "id": "oleo_escorregadio",
         "nome": "Óleo Escorregadio",
         "tipo": "consumível",
@@ -4006,6 +4137,198 @@
         "aplicar": {
           "Equipamento": {
             "<<equipamento": "Óleo Escorregadio"
+          }
+        }
+      },
+      {
+        "id": "pergaminho_de_magia_1_circulo",
+        "nome": "Pergaminho de Magia (1º círculo)",
+        "tipo": "consumível",
+        "categoria": "Mágico, comum",
+        "texto": "Traz uma magia deste círculo. Se ela estiver na lista da sua classe, você lê e a conjura sem componentes materiais, com CD 13 e +5 para acertar. Se for de círculo acima dos seus, faça um teste do seu atributo de conjuração, CD 10 + o círculo. Usado, vira pó. Um Mago pode copiar magia de Mago para o grimório com Inteligência (Arcanismo) na mesma CD, o que gasta o pergaminho.\nEm inglês: Spell Scroll (Level 1).",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Pergaminho de Magia (1º círculo)"
+          }
+        }
+      },
+      {
+        "id": "pergaminho_de_magia_2_circulo",
+        "nome": "Pergaminho de Magia (2º círculo)",
+        "tipo": "consumível",
+        "categoria": "Mágico, incomum",
+        "texto": "Traz uma magia deste círculo. Se ela estiver na lista da sua classe, você lê e a conjura sem componentes materiais, com CD 13 e +5 para acertar. Se for de círculo acima dos seus, faça um teste do seu atributo de conjuração, CD 10 + o círculo. Usado, vira pó. Um Mago pode copiar magia de Mago para o grimório com Inteligência (Arcanismo) na mesma CD, o que gasta o pergaminho.\nEm inglês: Spell Scroll (Level 2).",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Pergaminho de Magia (2º círculo)"
+          }
+        }
+      },
+      {
+        "id": "pergaminho_de_magia_3_circulo",
+        "nome": "Pergaminho de Magia (3º círculo)",
+        "tipo": "consumível",
+        "categoria": "Mágico, incomum",
+        "texto": "Traz uma magia deste círculo. Se ela estiver na lista da sua classe, você lê e a conjura sem componentes materiais, com CD 15 e +7 para acertar. Se for de círculo acima dos seus, faça um teste do seu atributo de conjuração, CD 10 + o círculo. Usado, vira pó. Um Mago pode copiar magia de Mago para o grimório com Inteligência (Arcanismo) na mesma CD, o que gasta o pergaminho.\nEm inglês: Spell Scroll (Level 3).",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Pergaminho de Magia (3º círculo)"
+          }
+        }
+      },
+      {
+        "id": "pergaminho_de_magia_4_circulo",
+        "nome": "Pergaminho de Magia (4º círculo)",
+        "tipo": "consumível",
+        "categoria": "Mágico, raro",
+        "texto": "Traz uma magia deste círculo. Se ela estiver na lista da sua classe, você lê e a conjura sem componentes materiais, com CD 15 e +7 para acertar. Se for de círculo acima dos seus, faça um teste do seu atributo de conjuração, CD 10 + o círculo. Usado, vira pó. Um Mago pode copiar magia de Mago para o grimório com Inteligência (Arcanismo) na mesma CD, o que gasta o pergaminho.\nEm inglês: Spell Scroll (Level 4).",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Pergaminho de Magia (4º círculo)"
+          }
+        }
+      },
+      {
+        "id": "pergaminho_de_magia_5_circulo",
+        "nome": "Pergaminho de Magia (5º círculo)",
+        "tipo": "consumível",
+        "categoria": "Mágico, raro",
+        "texto": "Traz uma magia deste círculo. Se ela estiver na lista da sua classe, você lê e a conjura sem componentes materiais, com CD 17 e +9 para acertar. Se for de círculo acima dos seus, faça um teste do seu atributo de conjuração, CD 10 + o círculo. Usado, vira pó. Um Mago pode copiar magia de Mago para o grimório com Inteligência (Arcanismo) na mesma CD, o que gasta o pergaminho.\nEm inglês: Spell Scroll (Level 5).",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Pergaminho de Magia (5º círculo)"
+          }
+        }
+      },
+      {
+        "id": "pergaminho_de_magia_6_circulo",
+        "nome": "Pergaminho de Magia (6º círculo)",
+        "tipo": "consumível",
+        "categoria": "Mágico, muito raro",
+        "texto": "Traz uma magia deste círculo. Se ela estiver na lista da sua classe, você lê e a conjura sem componentes materiais, com CD 17 e +9 para acertar. Se for de círculo acima dos seus, faça um teste do seu atributo de conjuração, CD 10 + o círculo. Usado, vira pó. Um Mago pode copiar magia de Mago para o grimório com Inteligência (Arcanismo) na mesma CD, o que gasta o pergaminho.\nEm inglês: Spell Scroll (Level 6).",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Pergaminho de Magia (6º círculo)"
+          }
+        }
+      },
+      {
+        "id": "pergaminho_de_magia_7_circulo",
+        "nome": "Pergaminho de Magia (7º círculo)",
+        "tipo": "consumível",
+        "categoria": "Mágico, muito raro",
+        "texto": "Traz uma magia deste círculo. Se ela estiver na lista da sua classe, você lê e a conjura sem componentes materiais, com CD 18 e +10 para acertar. Se for de círculo acima dos seus, faça um teste do seu atributo de conjuração, CD 10 + o círculo. Usado, vira pó. Um Mago pode copiar magia de Mago para o grimório com Inteligência (Arcanismo) na mesma CD, o que gasta o pergaminho.\nEm inglês: Spell Scroll (Level 7).",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Pergaminho de Magia (7º círculo)"
+          }
+        }
+      },
+      {
+        "id": "pergaminho_de_magia_8_circulo",
+        "nome": "Pergaminho de Magia (8º círculo)",
+        "tipo": "consumível",
+        "categoria": "Mágico, muito raro",
+        "texto": "Traz uma magia deste círculo. Se ela estiver na lista da sua classe, você lê e a conjura sem componentes materiais, com CD 18 e +10 para acertar. Se for de círculo acima dos seus, faça um teste do seu atributo de conjuração, CD 10 + o círculo. Usado, vira pó. Um Mago pode copiar magia de Mago para o grimório com Inteligência (Arcanismo) na mesma CD, o que gasta o pergaminho.\nEm inglês: Spell Scroll (Level 8).",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Pergaminho de Magia (8º círculo)"
+          }
+        }
+      },
+      {
+        "id": "pergaminho_de_magia_9_circulo",
+        "nome": "Pergaminho de Magia (9º círculo)",
+        "tipo": "consumível",
+        "categoria": "Mágico, lendário",
+        "texto": "Traz uma magia deste círculo. Se ela estiver na lista da sua classe, você lê e a conjura sem componentes materiais, com CD 19 e +11 para acertar. Se for de círculo acima dos seus, faça um teste do seu atributo de conjuração, CD 10 + o círculo. Usado, vira pó. Um Mago pode copiar magia de Mago para o grimório com Inteligência (Arcanismo) na mesma CD, o que gasta o pergaminho.\nEm inglês: Spell Scroll (Level 9).",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Pergaminho de Magia (9º círculo)"
+          }
+        }
+      },
+      {
+        "id": "pergaminho_de_magia_truque",
+        "nome": "Pergaminho de Magia (Truque)",
+        "tipo": "consumível",
+        "categoria": "Mágico, comum",
+        "texto": "Traz uma magia deste círculo. Se ela estiver na lista da sua classe, você lê e a conjura sem componentes materiais, com CD 13 e +5 para acertar. Se for de círculo acima dos seus, faça um teste do seu atributo de conjuração, CD 10 + o círculo. Usado, vira pó. Um Mago pode copiar magia de Mago para o grimório com Inteligência (Arcanismo) na mesma CD, o que gasta o pergaminho.\nEm inglês: Spell Scroll (Cantrip).",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Pergaminho de Magia (Truque)"
+          }
+        }
+      },
+      {
+        "id": "pocao_da_forca_do_gigante_colina",
+        "nome": "Poção da Força do Gigante (colina)",
+        "tipo": "consumível",
+        "categoria": "Mágico, incomum",
+        "texto": "Sua Força passa a ser 21 por 1 hora, se já não for igual ou maior.\nEm inglês: Potion of Giant Strength (hill).",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Poção da Força do Gigante (colina)"
+          }
+        }
+      },
+      {
+        "id": "pocao_da_forca_do_gigante_fogo",
+        "nome": "Poção da Força do Gigante (fogo)",
+        "tipo": "consumível",
+        "categoria": "Mágico, raro",
+        "texto": "Sua Força passa a ser 25 por 1 hora, se já não for igual ou maior.\nEm inglês: Potion of Giant Strength (fire).",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Poção da Força do Gigante (fogo)"
+          }
+        }
+      },
+      {
+        "id": "pocao_da_forca_do_gigante_gelo",
+        "nome": "Poção da Força do Gigante (gelo)",
+        "tipo": "consumível",
+        "categoria": "Mágico, raro",
+        "texto": "Sua Força passa a ser 23 por 1 hora, se já não for igual ou maior.\nEm inglês: Potion of Giant Strength (frost).",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Poção da Força do Gigante (gelo)"
+          }
+        }
+      },
+      {
+        "id": "pocao_da_forca_do_gigante_nuvens",
+        "nome": "Poção da Força do Gigante (nuvens)",
+        "tipo": "consumível",
+        "categoria": "Mágico, muito raro",
+        "texto": "Sua Força passa a ser 27 por 1 hora, se já não for igual ou maior.\nEm inglês: Potion of Giant Strength (cloud).",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Poção da Força do Gigante (nuvens)"
+          }
+        }
+      },
+      {
+        "id": "pocao_da_forca_do_gigante_pedra",
+        "nome": "Poção da Força do Gigante (pedra)",
+        "tipo": "consumível",
+        "categoria": "Mágico, raro",
+        "texto": "Sua Força passa a ser 23 por 1 hora, se já não for igual ou maior.\nEm inglês: Potion of Giant Strength (stone).",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Poção da Força do Gigante (pedra)"
+          }
+        }
+      },
+      {
+        "id": "pocao_da_forca_do_gigante_tempestade",
+        "nome": "Poção da Força do Gigante (tempestade)",
+        "tipo": "consumível",
+        "categoria": "Mágico, lendário",
+        "texto": "Sua Força passa a ser 29 por 1 hora, se já não for igual ou maior.\nEm inglês: Potion of Giant Strength (storm).",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Poção da Força do Gigante (tempestade)"
           }
         }
       },
@@ -4022,6 +4345,18 @@
         }
       },
       {
+        "id": "pocao_da_longevidade",
+        "nome": "Poção da Longevidade",
+        "tipo": "consumível",
+        "categoria": "Mágico, muito raro",
+        "texto": "Sua idade física diminui 1d6 + 6 anos, até o mínimo de 13. A cada nova poção, 10% cumulativos de chance de envelhecer 1d6 + 6 anos em vez disso.\nEm inglês: Potion of Longevity.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Poção da Longevidade"
+          }
+        }
+      },
+      {
         "id": "pocao_de_amizade_animal",
         "nome": "Poção de Amizade Animal",
         "tipo": "consumível",
@@ -4030,6 +4365,18 @@
         "aplicar": {
           "Equipamento": {
             "<<equipamento": "Poção de Amizade Animal"
+          }
+        }
+      },
+      {
+        "id": "pocao_de_clarividencia",
+        "nome": "Poção de Clarividência",
+        "tipo": "consumível",
+        "categoria": "Mágico, raro",
+        "texto": "Efeito de Clarividência, sem Concentração.\nEm inglês: Potion of Clairvoyance.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Poção de Clarividência"
           }
         }
       },
@@ -4147,6 +4494,18 @@
         }
       },
       {
+        "id": "pocao_de_invulnerabilidade",
+        "nome": "Poção de Invulnerabilidade",
+        "tipo": "consumível",
+        "categoria": "Mágico, raro",
+        "texto": "Por 1 minuto, você tem Resistência a todos os tipos de dano.\nEm inglês: Potion of Invulnerability.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Poção de Invulnerabilidade"
+          }
+        }
+      },
+      {
         "id": "pocao_de_ler_mentes",
         "nome": "Poção de Ler Mentes",
         "tipo": "consumível",
@@ -4208,6 +4567,18 @@
         }
       },
       {
+        "id": "pocao_de_vitalidade",
+        "nome": "Poção de Vitalidade",
+        "tipo": "consumível",
+        "categoria": "Mágico, muito raro",
+        "texto": "Remove toda a Exaustão e a condição Envenenado. Por 24 horas, cada Dado de Vida que você gasta recupera o máximo.\nEm inglês: Potion of Vitality.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Poção de Vitalidade"
+          }
+        }
+      },
+      {
         "id": "pocao_de_voo",
         "nome": "Poção de Voo",
         "tipo": "consumível",
@@ -4229,6 +4600,54 @@
         "aplicar": {
           "Equipamento": {
             "<<equipamento": "Veneno básico"
+          }
+        }
+      },
+      {
+        "id": "foco_arcano_bastao",
+        "nome": "Foco arcano: bastão",
+        "tipo": "foco de conjuração",
+        "custo": "10 PO",
+        "texto": "Foco de Conjuração para Feiticeiros, Bruxos e Magos.\nEm inglês: Rod.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Foco arcano: bastão"
+          }
+        }
+      },
+      {
+        "id": "foco_arcano_cristal",
+        "nome": "Foco arcano: cristal",
+        "tipo": "foco de conjuração",
+        "custo": "10 PO",
+        "texto": "Foco de Conjuração para Feiticeiros, Bruxos e Magos.\nEm inglês: Crystal.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Foco arcano: cristal"
+          }
+        }
+      },
+      {
+        "id": "foco_arcano_orbe",
+        "nome": "Foco arcano: orbe",
+        "tipo": "foco de conjuração",
+        "custo": "20 PO",
+        "texto": "Foco de Conjuração para Feiticeiros, Bruxos e Magos.\nEm inglês: Orb.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Foco arcano: orbe"
+          }
+        }
+      },
+      {
+        "id": "foco_arcano_varinha",
+        "nome": "Foco arcano: varinha",
+        "tipo": "foco de conjuração",
+        "custo": "10 PO",
+        "texto": "Foco de Conjuração para Feiticeiros, Bruxos e Magos.\nEm inglês: Wand.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Foco arcano: varinha"
           }
         }
       },
@@ -4377,6 +4796,18 @@
         }
       },
       {
+        "id": "ferramentas_de_joalheiro",
+        "nome": "Ferramentas de joalheiro",
+        "tipo": "ferramenta",
+        "custo": "25 PO",
+        "texto": "Atributo: Inteligência. Descobrir o valor de uma gema (CD 15). Fabrica: foco arcano e símbolo sagrado.\nEm inglês: Jeweler's Tools.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Ferramentas de joalheiro"
+          }
+        }
+      },
+      {
         "id": "ferramentas_de_ladrao",
         "nome": "Ferramentas de ladrão",
         "tipo": "ferramenta",
@@ -4401,6 +4832,18 @@
         }
       },
       {
+        "id": "ferramentas_de_oleiro",
+        "nome": "Ferramentas de oleiro",
+        "tipo": "ferramenta",
+        "custo": "10 PO",
+        "texto": "Atributo: Inteligência. Descobrir o que um objeto de cerâmica guardou nas últimas 24 horas (CD 15). Fabrica: jarro e lamparina.\nEm inglês: Potter's Tools.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Ferramentas de oleiro"
+          }
+        }
+      },
+      {
         "id": "ferramentas_de_pedreiro",
         "nome": "Ferramentas de pedreiro",
         "tipo": "ferramenta",
@@ -4409,6 +4852,42 @@
         "aplicar": {
           "Equipamento": {
             "<<equipamento": "Ferramentas de pedreiro"
+          }
+        }
+      },
+      {
+        "id": "ferramentas_de_sapateiro",
+        "nome": "Ferramentas de sapateiro",
+        "tipo": "ferramenta",
+        "custo": "5 PO",
+        "texto": "Atributo: Destreza. Ajustar um calçado para dar Vantagem no próximo teste de Destreza (Acrobacia) de quem o usa (CD 10). Fabrica: kit de escalada.\nEm inglês: Cobbler's Tools.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Ferramentas de sapateiro"
+          }
+        }
+      },
+      {
+        "id": "ferramentas_de_tecelao",
+        "nome": "Ferramentas de tecelão",
+        "tipo": "ferramenta",
+        "custo": "1 PO",
+        "texto": "Atributo: Destreza. Remendar roupa (CD 10) ou costurar um desenho Minúsculo (CD 10). Fabrica: armadura acolchoada, cesto, saco de dormir, cobertor, roupas, rede, robe, corda, saco e barraca.\nEm inglês: Weaver's Tools.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Ferramentas de tecelão"
+          }
+        }
+      },
+      {
+        "id": "ferramentas_de_vidreiro",
+        "nome": "Ferramentas de vidreiro",
+        "tipo": "ferramenta",
+        "custo": "30 PO",
+        "texto": "Atributo: Inteligência. Descobrir o que um objeto de vidro guardou nas últimas 24 horas (CD 15). Fabrica: garrafa de vidro, lupa, luneta e frasquinho.\nEm inglês: Glassblower's Tools.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Ferramentas de vidreiro"
           }
         }
       },
@@ -4425,6 +4904,18 @@
         }
       },
       {
+        "id": "instrumento_charamela",
+        "nome": "Instrumento: charamela",
+        "tipo": "ferramenta",
+        "custo": "2 PO",
+        "texto": "Atributo: Carisma. Tocar uma melodia conhecida (CD 10) ou improvisar uma canção (CD 15).\nEm inglês: Shawm.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Instrumento: charamela"
+          }
+        }
+      },
+      {
         "id": "instrumento_flauta",
         "nome": "Instrumento: flauta",
         "tipo": "ferramenta",
@@ -4433,6 +4924,30 @@
         "aplicar": {
           "Equipamento": {
             "<<equipamento": "Instrumento: flauta"
+          }
+        }
+      },
+      {
+        "id": "instrumento_flauta_de_pa",
+        "nome": "Instrumento: flauta de Pã",
+        "tipo": "ferramenta",
+        "custo": "12 PO",
+        "texto": "Atributo: Carisma. Tocar uma melodia conhecida (CD 10) ou improvisar uma canção (CD 15).\nEm inglês: Pan Flute.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Instrumento: flauta de Pã"
+          }
+        }
+      },
+      {
+        "id": "instrumento_gaita_de_foles",
+        "nome": "Instrumento: gaita de foles",
+        "tipo": "ferramenta",
+        "custo": "30 PO",
+        "texto": "Atributo: Carisma. Tocar uma melodia conhecida (CD 10) ou improvisar uma canção (CD 15).\nEm inglês: Bagpipes.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Instrumento: gaita de foles"
           }
         }
       },
@@ -4449,6 +4964,18 @@
         }
       },
       {
+        "id": "instrumento_salterio",
+        "nome": "Instrumento: saltério",
+        "tipo": "ferramenta",
+        "custo": "25 PO",
+        "texto": "Atributo: Carisma. Tocar uma melodia conhecida (CD 10) ou improvisar uma canção (CD 15).\nEm inglês: Dulcimer.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Instrumento: saltério"
+          }
+        }
+      },
+      {
         "id": "instrumento_tambor",
         "nome": "Instrumento: tambor",
         "tipo": "ferramenta",
@@ -4457,6 +4984,42 @@
         "aplicar": {
           "Equipamento": {
             "<<equipamento": "Instrumento: tambor"
+          }
+        }
+      },
+      {
+        "id": "instrumento_trompa",
+        "nome": "Instrumento: trompa",
+        "tipo": "ferramenta",
+        "custo": "3 PO",
+        "texto": "Atributo: Carisma. Tocar uma melodia conhecida (CD 10) ou improvisar uma canção (CD 15).\nEm inglês: Horn.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Instrumento: trompa"
+          }
+        }
+      },
+      {
+        "id": "instrumento_viola",
+        "nome": "Instrumento: viola",
+        "tipo": "ferramenta",
+        "custo": "30 PO",
+        "texto": "Atributo: Carisma. Tocar uma melodia conhecida (CD 10) ou improvisar uma canção (CD 15).\nEm inglês: Viol.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Instrumento: viola"
+          }
+        }
+      },
+      {
+        "id": "jogo_aposta_dos_tres_dragoes",
+        "nome": "Jogo: aposta dos Três Dragões",
+        "tipo": "ferramenta",
+        "custo": "1 PO",
+        "texto": "Atributo: Sabedoria. Perceber trapaça (CD 10) ou vencer a partida (CD 20).\nEm inglês: Three-Dragon Ante.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Jogo: aposta dos Três Dragões"
           }
         }
       },
@@ -4481,6 +5044,18 @@
         "aplicar": {
           "Equipamento": {
             "<<equipamento": "Jogo: dados"
+          }
+        }
+      },
+      {
+        "id": "jogo_xadrez_do_dragao",
+        "nome": "Jogo: xadrez do dragão",
+        "tipo": "ferramenta",
+        "custo": "1 PO",
+        "texto": "Atributo: Sabedoria. Perceber trapaça (CD 10) ou vencer a partida (CD 20).\nEm inglês: Dragonchess.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Jogo: xadrez do dragão"
           }
         }
       },
@@ -4589,6 +5164,18 @@
         "aplicar": {
           "Equipamento": {
             "<<equipamento": "Suprimentos de cervejeiro"
+          }
+        }
+      },
+      {
+        "id": "suprimentos_de_pintor",
+        "nome": "Suprimentos de pintor",
+        "tipo": "ferramenta",
+        "custo": "10 PO",
+        "texto": "Atributo: Sabedoria. Pintar uma imagem reconhecível de algo que você viu (CD 10). Fabrica: foco druídico e símbolo sagrado.\nEm inglês: Painter's Supplies.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Suprimentos de pintor"
           }
         }
       },
@@ -4845,6 +5432,30 @@
         }
       },
       {
+        "id": "aljava_eficiente",
+        "nome": "Aljava Eficiente",
+        "tipo": "item mágico",
+        "categoria": "Mágico, incomum",
+        "texto": "Três compartimentos extradimensionais; nunca pesa mais de 1 kg. Guarda até 60 flechas ou virotes, 18 azagaias e 6 objetos longos, como arcos, bordões ou lanças. Você saca os itens como de uma aljava comum.\nEm inglês: Efficient Quiver.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Aljava Eficiente"
+          }
+        }
+      },
+      {
+        "id": "amuleto_contra_deteccao_e_localizacao",
+        "nome": "Amuleto contra Detecção e Localização",
+        "tipo": "item mágico",
+        "categoria": "Mágico, incomum, exige sintonização",
+        "texto": "Enquanto o usa, você não pode ser alvo de magias de Adivinhação nem ser percebido por sensores mágicos de vidência, a menos que permita.\nEm inglês: Amulet of Proof against Detection and Location.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Amuleto contra Detecção e Localização"
+          }
+        }
+      },
+      {
         "id": "amuleto_da_saude",
         "nome": "Amuleto da Saúde",
         "tipo": "item mágico",
@@ -4853,6 +5464,18 @@
         "aplicar": {
           "Equipamento": {
             "<<equipamento": "Amuleto da Saúde"
+          }
+        }
+      },
+      {
+        "id": "amuleto_dos_planos",
+        "nome": "Amuleto dos Planos",
+        "tipo": "item mágico",
+        "categoria": "Mágico, muito raro, exige sintonização",
+        "texto": "Ação de Magia: nomeie um local conhecido em outro plano e faça um teste de Inteligência (Arcanismo) CD 15. Sucesso: você conjura Viagem Planar. Falha: você e tudo a até 4,5 m vão para um destino aleatório (1d100: 01–60 lugar do plano nomeado; 61–70 Plano Interior; 71–90 Plano Exterior; 91–00 Plano Astral).\nEm inglês: Amulet of the Planes.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Amuleto dos Planos"
           }
         }
       },
@@ -4881,6 +5504,18 @@
         }
       },
       {
+        "id": "anel_da_influencia_animal",
+        "nome": "Anel da Influência Animal",
+        "tipo": "item mágico",
+        "categoria": "Mágico, raro",
+        "texto": "3 cargas; recupera 1d3 ao amanhecer. Gaste 1 carga para conjurar (CD 13) Amizade Animal, Medo (só afeta Bestas) ou Falar com Animais.\nEm inglês: Ring of Animal Influence.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Anel da Influência Animal"
+          }
+        }
+      },
+      {
         "id": "anel_da_invisibilidade",
         "nome": "Anel da Invisibilidade",
         "tipo": "item mágico",
@@ -4893,6 +5528,18 @@
         }
       },
       {
+        "id": "anel_da_invocacao_do_djinni",
+        "nome": "Anel da Invocação do Djinni",
+        "tipo": "item mágico",
+        "categoria": "Mágico, lendário, exige sintonização",
+        "texto": "Ação de Magia: invoque um Djinni a até 36 m. Ele obedece a você enquanto durar sua Concentração, até 1 hora ou 0 PV. Só pode ser invocado de novo após 24 horas; se morrer, o anel perde a magia.\nEm inglês: Ring of Djinni Summoning.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Anel da Invocação do Djinni"
+          }
+        }
+      },
+      {
         "id": "anel_da_natacao",
         "nome": "Anel da Natação",
         "tipo": "item mágico",
@@ -4901,6 +5548,18 @@
         "aplicar": {
           "Equipamento": {
             "<<equipamento": "Anel da Natação"
+          }
+        }
+      },
+      {
+        "id": "anel_da_protecao_mental",
+        "nome": "Anel da Proteção Mental",
+        "tipo": "item mágico",
+        "categoria": "Mágico, incomum, exige sintonização",
+        "texto": "Magia não lê seus pensamentos, não revela se você mente nem mostra seu alinhamento ou tipo de criatura. Telepatia só com sua permissão. Se você morrer com ele, sua alma pode ficar no anel.\nEm inglês: Ring of Mind Shielding.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Anel da Proteção Mental"
           }
         }
       },
@@ -4937,6 +5596,55 @@
         "aplicar": {
           "Equipamento": {
             "<<equipamento": "Anel da Resistência"
+          }
+        }
+      },
+      {
+        "id": "anel_da_reversao_de_magias",
+        "nome": "Anel da Reversão de Magias",
+        "tipo": "item mágico",
+        "categoria": "Mágico, lendário, exige sintonização",
+        "texto": "Vantagem em salvaguardas contra magias. Se passar contra uma de até 7º círculo, ela não afeta você; se mirava só você e não criava área, use sua reação para devolvê-la ao conjurador.\nEm inglês: Ring of Spell Turning.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Anel da Reversão de Magias"
+          }
+        }
+      },
+      {
+        "id": "anel_da_telecinese",
+        "nome": "Anel da Telecinese",
+        "tipo": "item mágico",
+        "categoria": "Mágico, muito raro, exige sintonização",
+        "texto": "Você pode conjurar Telecinese.\nEm inglês: Ring of Telekinesis.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Anel da Telecinese"
+          }
+        }
+      },
+      {
+        "id": "anel_da_visao_de_raio_x",
+        "nome": "Anel da Visão de Raio X",
+        "tipo": "item mágico",
+        "categoria": "Mágico, raro, exige sintonização",
+        "texto": "Ação de Magia: por 1 minuto, você vê através de objetos sólidos a até 9 m (30 cm de pedra, 2,5 cm de metal comum ou 90 cm de madeira ou terra; chumbo bloqueia). Usar de novo antes de um Descanso Longo exige Constituição CD 15 para não ganhar 1 nível de Exaustão.\nEm inglês: Ring of X-ray Vision.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Anel da Visão de Raio X"
+          }
+        }
+      },
+      {
+        "id": "anel_das_estrelas_cadentes",
+        "nome": "Anel das Estrelas Cadentes",
+        "tipo": "item mágico",
+        "categoria": "Mágico, muito raro, exige sintonização",
+        "dano": "5d4",
+        "texto": "Conjura Luzes Dançantes ou Luz. 6 cargas; recupera 1d6 ao amanhecer: Fogo das Fadas (1 carga), esferas de relâmpago a até 36 m (2 cargas) ou estrelas cadentes, 5d4 de dano radiante em um Cubo de 4,5 m a até 18 m, Destreza CD 15 (1 a 3 cargas, uma por estrela).\nEm inglês: Ring of Shooting Stars.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Anel das Estrelas Cadentes"
           }
         }
       },
@@ -5001,6 +5709,18 @@
         }
       },
       {
+        "id": "anel_do_comando_elemental",
+        "nome": "Anel do Comando Elemental",
+        "tipo": "item mágico",
+        "categoria": "Mágico, lendário, exige sintonização",
+        "texto": "Ligado a um plano (Ar, Terra, Fogo ou Água). Vantagem para atacar Elementais, e Desvantagem para eles atacarem você. Ação de Magia: um Elemental a até 18 m faz salvaguarda de Sabedoria CD 18 ou fica Enfeitiçado e age como você decidir até o início do seu próximo turno. Dá benefícios e magias do plano (5 cargas; recupera 1d4 + 1 ao amanhecer; CD 18).\nEm inglês: Ring of Elemental Command.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Anel do Comando Elemental"
+          }
+        }
+      },
+      {
         "id": "anel_do_salto",
         "nome": "Anel do Salto",
         "tipo": "item mágico",
@@ -5009,6 +5729,30 @@
         "aplicar": {
           "Equipamento": {
             "<<equipamento": "Anel do Salto"
+          }
+        }
+      },
+      {
+        "id": "anel_dos_tres_desejos",
+        "nome": "Anel dos Três Desejos",
+        "tipo": "item mágico",
+        "categoria": "Mágico, lendário",
+        "texto": "3 cargas, sem recarga. Gaste 1 para conjurar Desejo. Vira um anel comum após a última.\nEm inglês: Ring of Three Wishes.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Anel dos Três Desejos"
+          }
+        }
+      },
+      {
+        "id": "aparato_do_caranguejo",
+        "nome": "Aparato do Caranguejo",
+        "tipo": "item mágico",
+        "categoria": "Mágico, lendário",
+        "texto": "Barril de ferro de 250 kg com um trinco oculto: Inteligência (Investigação) CD 20. Dentro cabem duas criaturas Médias ou menores e há dez alavancas que o transformam em uma lagosta mecânica Grande: CA 20, 200 PV, Deslocamento 9 m, Natação 9 m, Imunidade a dano de veneno e psíquico.\nEm inglês: Apparatus of the Crab.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Aparato do Caranguejo"
           }
         }
       },
@@ -5073,6 +5817,30 @@
         }
       },
       {
+        "id": "armadura_mais_2",
+        "nome": "Armadura +2",
+        "tipo": "item mágico",
+        "categoria": "Mágico, muito raro",
+        "texto": "+2 na CA, além do valor da armadura. Existe para qualquer armadura.\nEm inglês: Armor (+2).",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Armadura +2"
+          }
+        }
+      },
+      {
+        "id": "armadura_mais_3",
+        "nome": "Armadura +3",
+        "tipo": "item mágico",
+        "categoria": "Mágico, lendário",
+        "texto": "+3 na CA, além do valor da armadura. Existe para qualquer armadura.\nEm inglês: Armor (+3).",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Armadura +3"
+          }
+        }
+      },
+      {
         "id": "armadura_de_adamante",
         "nome": "Armadura de Adamante",
         "tipo": "item mágico",
@@ -5121,6 +5889,102 @@
         }
       },
       {
+        "id": "baralho_das_ilusoes",
+        "nome": "Baralho das Ilusões",
+        "tipo": "item mágico",
+        "categoria": "Mágico, incomum",
+        "texto": "Baralho completo de 34 cartas (os encontrados costumam ter 1d20 − 1 a menos). Ação de Magia: tire uma carta e jogue-a a até 9 m para criar a ilusão de uma criatura, que dura até ser dissipada. A até 36 m, você pode movê-la com uma ação de Magia. Investigação CD 15 revela que é ilusão.\nEm inglês: Deck of Illusions.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Baralho das Ilusões"
+          }
+        }
+      },
+      {
+        "id": "baralho_misterioso",
+        "nome": "Baralho Misterioso",
+        "tipo": "item mágico",
+        "categoria": "Mágico, lendário",
+        "texto": "Declare quantas cartas vai tirar e tire-as ao acaso, com até 1 hora entre uma e outra. Cada carta tem um efeito poderoso, de um desejo à prisão da sua alma. Há versões de 13 e de 22 cartas; o mestre consulta a tabela do SRD.\nEm inglês: Mysterious Deck.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Baralho Misterioso"
+          }
+        }
+      },
+      {
+        "id": "barco_dobravel",
+        "nome": "Barco Dobrável",
+        "tipo": "item mágico",
+        "categoria": "Mágico, raro",
+        "texto": "Caixa de madeira de 30 × 15 × 15 cm e 2 kg, que flutua. Três palavras de comando, cada uma com uma ação de Magia: vira um bote a remo, vira um barco de quilha, ou volta a ser caixa se não houver criaturas a bordo.\nEm inglês: Folding Boat.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Barco Dobrável"
+          }
+        }
+      },
+      {
+        "id": "bastao_da_absorcao",
+        "nome": "Bastão da Absorção",
+        "tipo": "item mágico",
+        "categoria": "Mágico, muito raro, exige sintonização",
+        "texto": "Reação: absorva uma magia que mire só você e não crie área; ela é cancelada, e a energia fica no bastão (até 50 círculos na existência dele). Um conjurador pode usar essa energia como espaços de magia de até 5º círculo.\nEm inglês: Rod of Absorption.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Bastão da Absorção"
+          }
+        }
+      },
+      {
+        "id": "bastao_da_ressurreicao",
+        "nome": "Bastão da Ressurreição",
+        "tipo": "item mágico",
+        "categoria": "Mágico, lendário, exige sintonização",
+        "texto": "5 cargas; recupera 1 ao amanhecer. Conjura Cura Completa (1 carga) ou Ressurreição (5 cargas). Ao gastar a última carga, role 1d20: com 1, o bastão desaparece.\nEm inglês: Rod of Resurrection.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Bastão da Ressurreição"
+          }
+        }
+      },
+      {
+        "id": "bastao_da_seguranca",
+        "nome": "Bastão da Segurança",
+        "tipo": "item mágico",
+        "categoria": "Mágico, muito raro",
+        "texto": "Ação de Magia: leva você e até 199 criaturas voluntárias a um semiplano seguro, com comida e água, por até 200 dias divididos pelo número de criaturas. Cada hora lá recupera PV como se gastasse 1 Dado de Vida. Volta a funcionar após 10 dias.\nEm inglês: Rod of Security.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Bastão da Segurança"
+          }
+        }
+      },
+      {
+        "id": "bastao_da_soberania",
+        "nome": "Bastão da Soberania",
+        "tipo": "item mágico",
+        "categoria": "Mágico, raro, exige sintonização",
+        "texto": "Ação de Magia, um uso por amanhecer: criaturas à sua escolha a até 36 m fazem salvaguarda de Sabedoria CD 15 ou ficam Enfeitiçadas por 8 horas e veem você como líder. Termina se forem feridas por você ou aliados ou receberem ordens contra a natureza delas.\nEm inglês: Rod of Rulership.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Bastão da Soberania"
+          }
+        }
+      },
+      {
+        "id": "bastao_do_alerta",
+        "nome": "Bastão do Alerta",
+        "tipo": "item mágico",
+        "categoria": "Mágico, muito raro, exige sintonização",
+        "texto": "Vantagem em Sabedoria (Percepção) e em Iniciativa. Conjura Detectar o Bem e o Mal, Detectar Magia, Detectar Veneno e Doença e Ver o Invisível. Ação de Magia, um uso por amanhecer: fincado no chão, brilha por 10 minutos em 18 m; na luz, você e aliados têm +1 na CA e nas salvaguardas e percebem criaturas Invisíveis.\nEm inglês: Rod of Alertness.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Bastão do Alerta"
+          }
+        }
+      },
+      {
         "id": "bastao_imovel",
         "nome": "Bastão Imóvel",
         "tipo": "item mágico",
@@ -5145,6 +6009,42 @@
         }
       },
       {
+        "id": "bola_de_cristal_da_leitura_mental",
+        "nome": "Bola de Cristal da Leitura Mental",
+        "tipo": "item mágico",
+        "categoria": "Mágico, lendário, exige sintonização",
+        "texto": "Tocando o orbe, você pode conjurar Vidência (CD 17) e também Detectar Pensamentos (CD 17) em criaturas que veja a até 9 m do sensor, sem precisar de Concentração para esta última.\nEm inglês: Crystal Ball of Mind Reading.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Bola de Cristal da Leitura Mental"
+          }
+        }
+      },
+      {
+        "id": "bola_de_cristal_da_telepatia",
+        "nome": "Bola de Cristal da Telepatia",
+        "tipo": "item mágico",
+        "categoria": "Mágico, lendário, exige sintonização",
+        "texto": "Tocando o orbe, você pode conjurar Vidência (CD 17) e falar por telepatia com criaturas que veja a até 9 m do sensor. Também pode conjurar Sugestão (CD 17) pelo sensor em uma delas, um uso por amanhecer.\nEm inglês: Crystal Ball of Telepathy.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Bola de Cristal da Telepatia"
+          }
+        }
+      },
+      {
+        "id": "bola_de_cristal_da_visao_verdadeira",
+        "nome": "Bola de Cristal da Visão Verdadeira",
+        "tipo": "item mágico",
+        "categoria": "Mágico, lendário, exige sintonização",
+        "texto": "Tocando o orbe, você pode conjurar Vidência (CD 17) e tem Visão Verdadeira de 36 m centrada no sensor.\nEm inglês: Crystal Ball of True Seeing.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Bola de Cristal da Visão Verdadeira"
+          }
+        }
+      },
+      {
         "id": "bolsa_de_truques",
         "nome": "Bolsa de Truques",
         "tipo": "item mágico",
@@ -5153,6 +6053,18 @@
         "aplicar": {
           "Equipamento": {
             "<<equipamento": "Bolsa de Truques"
+          }
+        }
+      },
+      {
+        "id": "bolsa_devoradora",
+        "nome": "Bolsa Devoradora",
+        "tipo": "item mágico",
+        "categoria": "Mágico, muito raro",
+        "texto": "Parece uma Bolsa Espaçosa, mas é a boca de uma criatura extradimensional. Matéria animal ou vegetal posta inteira nela é devorada. Quem põe uma parte do corpo dentro tem 50% de chance de ser puxado: escapar exige Força (Atletismo) CD 15; puxar alguém de fora, CD 20. Quem começa o turno dentro é devorado.\nEm inglês: Bag of Devouring.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Bolsa Devoradora"
           }
         }
       },
@@ -5265,6 +6177,18 @@
         }
       },
       {
+        "id": "braseiro_de_comando_de_elementais_do_fogo",
+        "nome": "Braseiro de Comando de Elementais do Fogo",
+        "tipo": "item mágico",
+        "categoria": "Mágico, raro",
+        "texto": "A até 1,5 m do braseiro, ação de Magia: invoque um Elemental do Fogo. Ele obedece a você, age logo depois do seu turno e some após 1 hora, ao morrer ou quando dispensado. Um uso por amanhecer.\nEm inglês: Brazier of Commanding Fire Elementals.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Braseiro de Comando de Elementais do Fogo"
+          }
+        }
+      },
+      {
         "id": "broche_de_protecao",
         "nome": "Broche de Proteção",
         "tipo": "item mágico",
@@ -5349,6 +6273,18 @@
         }
       },
       {
+        "id": "chapeu_das_muitas_magias",
+        "nome": "Chapéu das Muitas Magias",
+        "tipo": "item mágico",
+        "categoria": "Mágico, muito raro, exige sintonização por Mago",
+        "texto": "Serve de Foco de Conjuração para Magos. Você pode tentar uma magia de Mago que não conhece: gaste o espaço e faça Inteligência (Arcanismo) CD 10 + o círculo. Sucesso: conjura, e só pode tentar de novo após um Descanso Curto ou Longo. Falha: acontece um efeito aleatório.\nEm inglês: Hat of Many Spells.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Chapéu das Muitas Magias"
+          }
+        }
+      },
+      {
         "id": "chapeu_do_disfarce",
         "nome": "Chapéu do Disfarce",
         "tipo": "item mágico",
@@ -5373,6 +6309,66 @@
         }
       },
       {
+        "id": "cinto_da_forca_do_gigante_da_pedra",
+        "nome": "Cinto da Força do Gigante da Pedra",
+        "tipo": "item mágico",
+        "categoria": "Mágico, muito raro, exige sintonização",
+        "texto": "Sua Força passa a ser 23 enquanto você usa o cinturão. Não faz efeito se ela já for igual ou maior.\nEm inglês: Belt of Stone Giant Strength.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Cinto da Força do Gigante da Pedra"
+          }
+        }
+      },
+      {
+        "id": "cinto_da_forca_do_gigante_da_tempestade",
+        "nome": "Cinto da Força do Gigante da Tempestade",
+        "tipo": "item mágico",
+        "categoria": "Mágico, lendário, exige sintonização",
+        "texto": "Sua Força passa a ser 29 enquanto você usa o cinturão. Não faz efeito se ela já for igual ou maior.\nEm inglês: Belt of Storm Giant Strength.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Cinto da Força do Gigante da Tempestade"
+          }
+        }
+      },
+      {
+        "id": "cinto_da_forca_do_gigante_das_nuvens",
+        "nome": "Cinto da Força do Gigante das Nuvens",
+        "tipo": "item mágico",
+        "categoria": "Mágico, lendário, exige sintonização",
+        "texto": "Sua Força passa a ser 27 enquanto você usa o cinturão. Não faz efeito se ela já for igual ou maior.\nEm inglês: Belt of Cloud Giant Strength.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Cinto da Força do Gigante das Nuvens"
+          }
+        }
+      },
+      {
+        "id": "cinto_da_forca_do_gigante_do_fogo",
+        "nome": "Cinto da Força do Gigante do Fogo",
+        "tipo": "item mágico",
+        "categoria": "Mágico, muito raro, exige sintonização",
+        "texto": "Sua Força passa a ser 25 enquanto você usa o cinturão. Não faz efeito se ela já for igual ou maior.\nEm inglês: Belt of Fire Giant Strength.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Cinto da Força do Gigante do Fogo"
+          }
+        }
+      },
+      {
+        "id": "cinto_da_forca_do_gigante_do_gelo",
+        "nome": "Cinto da Força do Gigante do Gelo",
+        "tipo": "item mágico",
+        "categoria": "Mágico, muito raro, exige sintonização",
+        "texto": "Sua Força passa a ser 23 enquanto você usa o cinturão. Não faz efeito se ela já for igual ou maior.\nEm inglês: Belt of Frost Giant Strength.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Cinto da Força do Gigante do Gelo"
+          }
+        }
+      },
+      {
         "id": "cinto_dos_anoes",
         "nome": "Cinto dos Anões",
         "tipo": "item mágico",
@@ -5381,6 +6377,18 @@
         "aplicar": {
           "Equipamento": {
             "<<equipamento": "Cinto dos Anões"
+          }
+        }
+      },
+      {
+        "id": "cola_soberana",
+        "nome": "Cola Soberana",
+        "tipo": "item mágico",
+        "categoria": "Mágico, lendário",
+        "texto": "1d6 + 1 doses de 30 ml; cada uma cobre um quadrado de 30 cm. Seca em 1 minuto e cola para sempre. Só Solvente Universal, Óleo da Forma Etérea ou Desejo desfaz.\nEm inglês: Sovereign Glue.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Cola Soberana"
           }
         }
       },
@@ -5410,6 +6418,30 @@
         }
       },
       {
+        "id": "colar_de_contas_de_oracao",
+        "nome": "Colar de Contas de Oração",
+        "tipo": "item mágico",
+        "categoria": "Mágico, raro, exige sintonização por Clérigo, Druida ou Paladino",
+        "texto": "1d4 + 2 contas mágicas diferentes; cada uma conjura sua magia com uma ação bônus, um uso por amanhecer: Bênção, Curar Ferimentos de 2º círculo, Restauração Maior, Destruição Brilhante, Guardião da Fé ou Caminhar no Vento.\nEm inglês: Necklace of Prayer Beads.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Colar de Contas de Oração"
+          }
+        }
+      },
+      {
+        "id": "conta_da_nutricao",
+        "nome": "Conta da Nutrição",
+        "tipo": "item mágico",
+        "categoria": "Mágico, comum",
+        "texto": "Conta gelatinosa sem sabor que se dissolve na língua e alimenta como 1 dia de rações.\nEm inglês: Bead of Nourishment.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Conta da Nutrição"
+          }
+        }
+      },
+      {
         "id": "conta_de_forca",
         "nome": "Conta de Força",
         "tipo": "item mágico",
@@ -5431,6 +6463,30 @@
         "aplicar": {
           "Equipamento": {
             "<<equipamento": "Corda de Escalada"
+          }
+        }
+      },
+      {
+        "id": "corda_do_enredamento",
+        "nome": "Corda do Enredamento",
+        "tipo": "item mágico",
+        "categoria": "Mágico, raro",
+        "texto": "9 m. Ação de Magia: uma criatura a até 6 m faz salvaguarda de Destreza CD 15 ou fica Contida. Escapa com uma ação e Força (Atletismo) ou Destreza (Acrobacia) CD 15.\nEm inglês: Rope of Entanglement.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Corda do Enredamento"
+          }
+        }
+      },
+      {
+        "id": "cubo_de_energia",
+        "nome": "Cubo de Energia",
+        "tipo": "item mágico",
+        "categoria": "Mágico, raro, exige sintonização",
+        "texto": "10 cargas; recupera 1d6 ao amanhecer. Aperte uma face para conjurar (CD 17): Armadura Arcana (1 carga), Escudo Arcano (1), Cabana Minúscula (3), Santuário Particular (4), Esfera Resiliente (4) ou Muralha de Energia (5).\nEm inglês: Cube of Force.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Cubo de Energia"
           }
         }
       },
@@ -5471,6 +6527,42 @@
         }
       },
       {
+        "id": "elmo_do_brilho",
+        "nome": "Elmo do Brilho",
+        "tipo": "item mágico",
+        "categoria": "Mágico, muito raro, exige sintonização",
+        "texto": "Cravejado com 1d10 diamantes, 2d10 rubis, 3d10 opalas de fogo e 4d10 opalas. Com diamante: luz que causa 1d6 de dano radiante a Mortos-vivos em 9 m. Com rubi: Resistência a dano de fogo. Com opala de fogo: sua arma arde e causa +1d6 de fogo. Gaste gemas para conjurar (CD 18): Luz do Dia (opala), Bola de Fogo (opala de fogo), Rajada Prismática (diamante) ou Muralha de Fogo (rubi).\nEm inglês: Helm of Brilliance.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Elmo do Brilho"
+          }
+        }
+      },
+      {
+        "id": "elmo_do_teletransporte",
+        "nome": "Elmo do Teletransporte",
+        "tipo": "item mágico",
+        "categoria": "Mágico, raro, exige sintonização",
+        "texto": "3 cargas; recupera 1d3 ao amanhecer. Gaste 1 carga para conjurar Teleporte.\nEm inglês: Helm of Teleportation.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Elmo do Teletransporte"
+          }
+        }
+      },
+      {
+        "id": "escaravelho_da_protecao",
+        "nome": "Escaravelho da Proteção",
+        "tipo": "item mágico",
+        "categoria": "Mágico, lendário, exige sintonização",
+        "texto": "+1 na CA e Vantagem em salvaguardas contra magias. 12 cargas, sem recarga: ao falhar contra magia de Necromancia ou efeito nocivo de Morto-vivo, use sua reação e 1 carga para passar.\nEm inglês: Scarab of Protection.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Escaravelho da Proteção"
+          }
+        }
+      },
+      {
         "id": "escudo_1",
         "nome": "Escudo +1",
         "tipo": "item mágico",
@@ -5479,6 +6571,30 @@
         "aplicar": {
           "Equipamento": {
             "<<equipamento": "Escudo +1"
+          }
+        }
+      },
+      {
+        "id": "escudo_mais_2",
+        "nome": "Escudo +2",
+        "tipo": "item mágico",
+        "categoria": "Mágico, raro",
+        "texto": "+2 na CA, além do bônus normal do escudo.\nEm inglês: Shield (+2).",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Escudo +2"
+          }
+        }
+      },
+      {
+        "id": "escudo_mais_3",
+        "nome": "Escudo +3",
+        "tipo": "item mágico",
+        "categoria": "Mágico, muito raro",
+        "texto": "+3 na CA, além do bônus normal do escudo.\nEm inglês: Shield (+3).",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Escudo +3"
           }
         }
       },
@@ -5495,6 +6611,19 @@
         }
       },
       {
+        "id": "esfera_da_aniquilacao",
+        "nome": "Esfera da Aniquilação",
+        "tipo": "item mágico",
+        "categoria": "Mágico, lendário",
+        "dano": "8d10",
+        "texto": "Esfera negra de 60 cm que destrói a matéria que a atravessa, exceto Artefatos. A até 18 m, ação de Magia e Inteligência (Arcanismo) CD 25 para controlá-la até o início do seu próximo turno; depois, ação bônus a move. Criatura tocada: salvaguarda de Destreza CD 19 ou 8d10 de dano de força; quem chega a 0 PV é obliterado.\nEm inglês: Sphere of Annihilation.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Esfera da Aniquilação"
+          }
+        }
+      },
+      {
         "id": "espada_vorpal_espada_longa",
         "nome": "Espada Vorpal (espada longa)",
         "tipo": "item mágico",
@@ -5507,6 +6636,186 @@
         }
       },
       {
+        "id": "espelho_da_prisao",
+        "nome": "Espelho da Prisão",
+        "tipo": "item mágico",
+        "categoria": "Mágico, muito raro",
+        "texto": "Espelho de 1,2 m por 60 cm (CA 11, 10 PV). Ativado com palavra de comando, quem vê o próprio reflexo a até 9 m faz salvaguarda de Carisma CD 15 ou fica preso em uma de suas doze celas. Quebrar o espelho solta todos.\nEm inglês: Mirror of Life Trapping.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Espelho da Prisão"
+          }
+        }
+      },
+      {
+        "id": "estatueta_maravilhosa_cabras_de_marfim",
+        "nome": "Estatueta Maravilhosa (Cabras de Marfim)",
+        "tipo": "item mágico",
+        "categoria": "Mágico, raro",
+        "texto": "Ação de Magia: jogue a estatueta a até 18 m e ela ganha vida, amiga e obediente a você, até o tempo acabar, chegar a 0 PV ou você tocá-la com outra ação de Magia. Trio de cabras, cada uma com um uso: a do Terror, cujos chifres viram uma lança de justa +1 e uma espada longa +2 e que amedronta inimigos em uma Emanação de 9 m (Sabedoria CD 15); a do Trabalho, uma cabra gigante de carga; e a da Viagem, uma montaria veloz.\nEm inglês: Figurine of Wondrous Power (Ivory Goats).",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Estatueta Maravilhosa (Cabras de Marfim)"
+          }
+        }
+      },
+      {
+        "id": "estatueta_maravilhosa_cao_de_onix",
+        "nome": "Estatueta Maravilhosa (Cão de Ônix)",
+        "tipo": "item mágico",
+        "categoria": "Mágico, raro",
+        "texto": "Ação de Magia: jogue a estatueta a até 18 m e ela ganha vida, amiga e obediente a você, até o tempo acabar, chegar a 0 PV ou você tocá-la com outra ação de Magia. Vira um Mastim por até 6 horas, com Inteligência 8, que fala Comum e tem Visão às Cegas de 18 m. Volta a funcionar após 7 dias.\nEm inglês: Figurine of Wondrous Power (Onyx Dog).",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Estatueta Maravilhosa (Cão de Ônix)"
+          }
+        }
+      },
+      {
+        "id": "estatueta_maravilhosa_corcel_de_obsidiana",
+        "nome": "Estatueta Maravilhosa (Corcel de Obsidiana)",
+        "tipo": "item mágico",
+        "categoria": "Mágico, muito raro",
+        "texto": "Ação de Magia: jogue a estatueta a até 18 m e ela ganha vida, amiga e obediente a você, até o tempo acabar, chegar a 0 PV ou você tocá-la com outra ação de Magia. Vira um Pesadelo por até 24 horas, que só luta para se defender. Volta a funcionar após 5 dias. A cada uso, 10% de chance de ignorar suas ordens; se você o montar assim, os dois vão parar no plano de Hades.\nEm inglês: Figurine of Wondrous Power (Obsidian Steed).",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Estatueta Maravilhosa (Corcel de Obsidiana)"
+          }
+        }
+      },
+      {
+        "id": "estatueta_maravilhosa_coruja_de_serpentina",
+        "nome": "Estatueta Maravilhosa (Coruja de Serpentina)",
+        "tipo": "item mágico",
+        "categoria": "Mágico, raro",
+        "texto": "Ação de Magia: jogue a estatueta a até 18 m e ela ganha vida, amiga e obediente a você, até o tempo acabar, chegar a 0 PV ou você tocá-la com outra ação de Magia. Vira uma Coruja Gigante por até 8 horas, que fala com você por telepatia a qualquer distância no mesmo plano. Volta a funcionar após 2 dias.\nEm inglês: Figurine of Wondrous Power (Serpentine Owl).",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Estatueta Maravilhosa (Coruja de Serpentina)"
+          }
+        }
+      },
+      {
+        "id": "estatueta_maravilhosa_corvo_de_prata",
+        "nome": "Estatueta Maravilhosa (Corvo de Prata)",
+        "tipo": "item mágico",
+        "categoria": "Mágico, incomum",
+        "texto": "Ação de Magia: jogue a estatueta a até 18 m e ela ganha vida, amiga e obediente a você, até o tempo acabar, chegar a 0 PV ou você tocá-la com outra ação de Magia. Vira um Corvo por até 12 horas, e você pode conjurar Mensageiro Animal nele. Volta a funcionar após 2 dias.\nEm inglês: Figurine of Wondrous Power (Silver Raven).",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Estatueta Maravilhosa (Corvo de Prata)"
+          }
+        }
+      },
+      {
+        "id": "estatueta_maravilhosa_elefante_de_marmore",
+        "nome": "Estatueta Maravilhosa (Elefante de Mármore)",
+        "tipo": "item mágico",
+        "categoria": "Mágico, raro",
+        "texto": "Ação de Magia: jogue a estatueta a até 18 m e ela ganha vida, amiga e obediente a você, até o tempo acabar, chegar a 0 PV ou você tocá-la com outra ação de Magia. Vira um Elefante por até 24 horas. Volta a funcionar após 7 dias.\nEm inglês: Figurine of Wondrous Power (Marble Elephant).",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Estatueta Maravilhosa (Elefante de Mármore)"
+          }
+        }
+      },
+      {
+        "id": "estatueta_maravilhosa_grifo_de_bronze",
+        "nome": "Estatueta Maravilhosa (Grifo de Bronze)",
+        "tipo": "item mágico",
+        "categoria": "Mágico, raro",
+        "texto": "Ação de Magia: jogue a estatueta a até 18 m e ela ganha vida, amiga e obediente a você, até o tempo acabar, chegar a 0 PV ou você tocá-la com outra ação de Magia. Vira um Grifo por até 6 horas. Volta a funcionar após 5 dias.\nEm inglês: Figurine of Wondrous Power (Bronze Griffon).",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Estatueta Maravilhosa (Grifo de Bronze)"
+          }
+        }
+      },
+      {
+        "id": "estatueta_maravilhosa_leoes_de_ouro",
+        "nome": "Estatueta Maravilhosa (Leões de Ouro)",
+        "tipo": "item mágico",
+        "categoria": "Mágico, raro",
+        "texto": "Ação de Magia: jogue a estatueta a até 18 m e ela ganha vida, amiga e obediente a você, até o tempo acabar, chegar a 0 PV ou você tocá-la com outra ação de Magia. Vêm em par; cada uma vira um Leão por até 1 hora. Cada leão volta a funcionar após 7 dias.\nEm inglês: Figurine of Wondrous Power (Golden Lions).",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Estatueta Maravilhosa (Leões de Ouro)"
+          }
+        }
+      },
+      {
+        "id": "estatueta_maravilhosa_mosca_de_ebano",
+        "nome": "Estatueta Maravilhosa (Mosca de Ébano)",
+        "tipo": "item mágico",
+        "categoria": "Mágico, raro",
+        "texto": "Ação de Magia: jogue a estatueta a até 18 m e ela ganha vida, amiga e obediente a você, até o tempo acabar, chegar a 0 PV ou você tocá-la com outra ação de Magia. Vira uma Mosca Gigante por até 12 horas, que pode ser montada (CA 11, 19 PV, Deslocamento 9 m, Voo 18 m). Volta a funcionar após 2 dias.\nEm inglês: Figurine of Wondrous Power (Ebony Fly).",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Estatueta Maravilhosa (Mosca de Ébano)"
+          }
+        }
+      },
+      {
+        "id": "faixas_de_ferro",
+        "nome": "Faixas de Ferro",
+        "tipo": "item mágico",
+        "categoria": "Mágico, raro",
+        "texto": "Ação de Magia: lance a esfera em uma criatura Enorme ou menor a até 18 m, com ataque à distância usando Destreza + Bônus de Proficiência. Se acertar, o alvo fica Contido até você soltá-lo com uma ação bônus. Força (Atletismo) CD 20 quebra as faixas. Um uso por amanhecer.\nEm inglês: Iron Bands.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Faixas de Ferro"
+          }
+        }
+      },
+      {
+        "id": "ferraduras_da_velocidade",
+        "nome": "Ferraduras da Velocidade",
+        "tipo": "item mágico",
+        "categoria": "Mágico, raro",
+        "texto": "Jogo de quatro. Com as quatro postas, o Deslocamento do animal aumenta em 9 m.\nEm inglês: Horseshoes of Speed.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Ferraduras da Velocidade"
+          }
+        }
+      },
+      {
+        "id": "ferraduras_do_zefiro",
+        "nome": "Ferraduras do Zéfiro",
+        "tipo": "item mágico",
+        "categoria": "Mágico, muito raro",
+        "texto": "Jogo de quatro. O cavalo flutua 10 cm acima do chão: atravessa água ou lava, não deixa rastro, ignora Terreno Difícil e viaja até 12 horas por dia sem Exaustão.\nEm inglês: Horseshoes of a Zephyr.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Ferraduras do Zéfiro"
+          }
+        }
+      },
+      {
+        "id": "flauta_assombrada",
+        "nome": "Flauta Assombrada",
+        "tipo": "item mágico",
+        "categoria": "Mágico, incomum",
+        "texto": "3 cargas; recupera 1d3 ao amanhecer. Ação de Magia e 1 carga: criaturas à sua escolha a até 9 m fazem salvaguarda de Sabedoria CD 15 ou ficam Amedrontadas por 1 minuto, repetindo no fim de cada turno.\nEm inglês: Pipes of Haunting.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Flauta Assombrada"
+          }
+        }
+      },
+      {
+        "id": "flauta_dos_esgotos",
+        "nome": "Flauta dos Esgotos",
+        "tipo": "item mágico",
+        "categoria": "Mágico, incomum, exige sintonização",
+        "texto": "Ratos são indiferentes a você. 3 cargas; recupera 1d3 ao amanhecer. Toque e gaste de 1 a 3 cargas para chamar um Enxame de Ratos por carga, se houver ratos a até 750 m. Um enxame a até 9 m que falhe em Sabedoria CD 15 obedece a você enquanto a flauta tocar.\nEm inglês: Pipes of the Sewers.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Flauta dos Esgotos"
+          }
+        }
+      },
+      {
         "id": "fortaleza_instantanea",
         "nome": "Fortaleza Instantânea",
         "tipo": "item mágico",
@@ -5515,6 +6824,18 @@
         "aplicar": {
           "Equipamento": {
             "<<equipamento": "Fortaleza Instantânea"
+          }
+        }
+      },
+      {
+        "id": "frasco_de_ferro",
+        "nome": "Frasco de Ferro",
+        "tipo": "item mágico",
+        "categoria": "Mágico, lendário",
+        "texto": "Ação de Magia: uma criatura a até 18 m, nativa de outro plano, faz salvaguarda de Sabedoria CD 17 ou fica presa no frasco, que comporta uma. Ao abri-lo, a criatura obedece a você por 1 hora.\nEm inglês: Iron Flask.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Frasco de Ferro"
           }
         }
       },
@@ -5543,6 +6864,18 @@
         }
       },
       {
+        "id": "garrafa_do_efreeti",
+        "nome": "Garrafa do Efreeti",
+        "tipo": "item mágico",
+        "categoria": "Mágico, muito raro",
+        "texto": "Ação de Magia: destampe e um Efreeti aparece a até 9 m. Na primeira vez, role 1d10: 1, ele ataca você; 2–9, obedece por 1 hora e volta à garrafa, que fica fechada por 24 horas, e isso se repete nas duas próximas aberturas; 10, ele conjura Desejo uma vez para você e desaparece.\nEm inglês: Efreeti Bottle.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Garrafa do Efreeti"
+          }
+        }
+      },
+      {
         "id": "gema_da_visao",
         "nome": "Gema da Visão",
         "tipo": "item mágico",
@@ -5551,6 +6884,90 @@
         "aplicar": {
           "Equipamento": {
             "<<equipamento": "Gema da Visão"
+          }
+        }
+      },
+      {
+        "id": "gema_do_brilho",
+        "nome": "Gema do Brilho",
+        "tipo": "item mágico",
+        "categoria": "Mágico, incomum",
+        "texto": "50 cargas, sem recarga. Ação de Magia: luz de 9 m (mais 9 m de Penumbra), sem gastar carga; ou 1 carga, feixe em uma criatura a até 18 m, Constituição CD 15 ou Cega por 1 minuto; ou 5 cargas, Cone de 9 m com o mesmo efeito. Vazia, vira uma joia comum de 50 PO.\nEm inglês: Gem of Brightness.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Gema do Brilho"
+          }
+        }
+      },
+      {
+        "id": "gema_elemental_corindon_vermelho",
+        "nome": "Gema Elemental (Coríndon Vermelho)",
+        "tipo": "item mágico",
+        "categoria": "Mágico, incomum",
+        "texto": "Ação de Usar Objeto: quebre a gema para invocar um Elemental do Fogo, que obedece a você por 1 hora ou até morrer ou ser dispensado.\nEm inglês: Elemental Gem (Red Corundum).",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Gema Elemental (Coríndon Vermelho)"
+          }
+        }
+      },
+      {
+        "id": "gema_elemental_diamante_amarelo",
+        "nome": "Gema Elemental (Diamante Amarelo)",
+        "tipo": "item mágico",
+        "categoria": "Mágico, incomum",
+        "texto": "Ação de Usar Objeto: quebre a gema para invocar um Elemental da Terra, que obedece a você por 1 hora ou até morrer ou ser dispensado.\nEm inglês: Elemental Gem (Yellow Diamond).",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Gema Elemental (Diamante Amarelo)"
+          }
+        }
+      },
+      {
+        "id": "gema_elemental_esmeralda",
+        "nome": "Gema Elemental (Esmeralda)",
+        "tipo": "item mágico",
+        "categoria": "Mágico, incomum",
+        "texto": "Ação de Usar Objeto: quebre a gema para invocar um Elemental da Água, que obedece a você por 1 hora ou até morrer ou ser dispensado.\nEm inglês: Elemental Gem (Emerald).",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Gema Elemental (Esmeralda)"
+          }
+        }
+      },
+      {
+        "id": "gema_elemental_safira_azul",
+        "nome": "Gema Elemental (Safira Azul)",
+        "tipo": "item mágico",
+        "categoria": "Mágico, incomum",
+        "texto": "Ação de Usar Objeto: quebre a gema para invocar um Elemental do Ar, que obedece a você por 1 hora ou até morrer ou ser dispensado.\nEm inglês: Elemental Gem (Blue Sapphire).",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Gema Elemental (Safira Azul)"
+          }
+        }
+      },
+      {
+        "id": "grilhoes_dimensionais",
+        "nome": "Grilhões Dimensionais",
+        "tipo": "item mágico",
+        "categoria": "Mágico, raro",
+        "texto": "Ação de Usar Objeto: prenda uma criatura Incapacitada de Pequena a Grande. Ela não pode se teletransportar nem viajar entre planos, mas ainda atravessa portais. A cada 30 dias pode tentar Força (Atletismo) CD 30 para quebrá-los.\nEm inglês: Dimensional Shackles.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Grilhões Dimensionais"
+          }
+        }
+      },
+      {
+        "id": "incensario_de_controle_de_elementais_do_ar",
+        "nome": "Incensário de Controle de Elementais do Ar",
+        "tipo": "item mágico",
+        "categoria": "Mágico, raro",
+        "texto": "Balançando o incensário, ação de Magia: invoque um Elemental do Ar. Ele obedece a você, age logo depois do seu turno e some após 1 hora, ao morrer ou quando dispensado. Um uso por amanhecer.\nEm inglês: Censer of Controlling Air Elementals.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Incensário de Controle de Elementais do Ar"
           }
         }
       },
@@ -5579,6 +6996,18 @@
         }
       },
       {
+        "id": "leque_do_vento",
+        "nome": "Leque do Vento",
+        "tipo": "item mágico",
+        "categoria": "Mágico, incomum",
+        "texto": "Você pode conjurar Lufada de Vento (CD 13). Cada uso extra antes do amanhecer soma 20% de chance de falhar e rasgar o leque.\nEm inglês: Wind Fan.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Leque do Vento"
+          }
+        }
+      },
+      {
         "id": "lingua_de_fogo_espada_longa",
         "nome": "Língua de Fogo (espada longa)",
         "tipo": "item mágico",
@@ -5587,6 +7016,18 @@
         "aplicar": {
           "Equipamento": {
             "<<equipamento": "Língua de Fogo (espada longa)"
+          }
+        }
+      },
+      {
+        "id": "luvas_da_ladinagem",
+        "nome": "Luvas da Ladinagem",
+        "tipo": "item mágico",
+        "categoria": "Mágico, incomum",
+        "texto": "Invisíveis quando vestidas. +5 em Destreza (Prestidigitação).\nEm inglês: Gloves of Thievery.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Luvas da Ladinagem"
           }
         }
       },
@@ -5635,6 +7076,42 @@
         "aplicar": {
           "Equipamento": {
             "<<equipamento": "Manoplas da Força do Ogro"
+          }
+        }
+      },
+      {
+        "id": "manto_aracnideo",
+        "nome": "Manto Aracnídeo",
+        "tipo": "item mágico",
+        "categoria": "Mágico, muito raro, exige sintonização",
+        "texto": "Você tem Resistência a dano de veneno, Escalada igual ao seu Deslocamento (inclusive em paredes e tetos, com as mãos livres), não fica preso em teias e pode conjurar Teia (CD 13), com o dobro da área, uma vez por amanhecer.\nEm inglês: Cloak of Arachnida.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Manto Aracnídeo"
+          }
+        }
+      },
+      {
+        "id": "manto_da_arraia",
+        "nome": "Manto da Arraia",
+        "tipo": "item mágico",
+        "categoria": "Mágico, incomum, exige sintonização",
+        "texto": "Você respira debaixo d'água e tem Natação de 18 m.\nEm inglês: Cloak of the Manta Ray.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Manto da Arraia"
+          }
+        }
+      },
+      {
+        "id": "manto_da_invisibilidade",
+        "nome": "Manto da Invisibilidade",
+        "tipo": "item mágico",
+        "categoria": "Mágico, lendário, exige sintonização",
+        "texto": "3 cargas; recupera 1d3 ao amanhecer. Ação de Magia e 1 carga: puxe o capuz e fique Invisível por 1 hora. Termina se você baixar o capuz ou tirar o manto.\nEm inglês: Cloak of Invisibility.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Manto da Invisibilidade"
           }
         }
       },
@@ -5711,6 +7188,54 @@
         }
       },
       {
+        "id": "manual_da_rapidez_de_acao",
+        "nome": "Manual da Rapidez de Ação",
+        "tipo": "item mágico",
+        "categoria": "Mágico, muito raro",
+        "texto": "Estude 48 horas ao longo de até 6 dias: sua Destreza aumenta em 2, até 30. O livro perde a magia por um século.\nEm inglês: Manual of Quickness of Action.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Manual da Rapidez de Ação"
+          }
+        }
+      },
+      {
+        "id": "manual_da_saude_corporal",
+        "nome": "Manual da Saúde Corporal",
+        "tipo": "item mágico",
+        "categoria": "Mágico, muito raro",
+        "texto": "Estude 48 horas ao longo de até 6 dias: sua Constituição aumenta em 2, até 30. O livro perde a magia por um século.\nEm inglês: Manual of Bodily Health.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Manual da Saúde Corporal"
+          }
+        }
+      },
+      {
+        "id": "manual_dos_exercicios_proveitosos",
+        "nome": "Manual dos Exercícios Proveitosos",
+        "tipo": "item mágico",
+        "categoria": "Mágico, muito raro",
+        "texto": "Estude 48 horas ao longo de até 6 dias: sua Força aumenta em 2, até 30. O livro perde a magia por um século.\nEm inglês: Manual of Gainful Exercise.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Manual dos Exercícios Proveitosos"
+          }
+        }
+      },
+      {
+        "id": "manual_dos_golens",
+        "nome": "Manual dos Golens",
+        "tipo": "item mágico",
+        "categoria": "Mágico, muito raro",
+        "texto": "Ensina a criar um golem; exige um conjurador com dois espaços de 5º círculo, e quem não pode usá-lo sofre 6d6 de dano psíquico ao ler. Argila: 30 dias, 65.000 PO. Carne: 60 dias, 50.000 PO. Ferro: 120 dias, 100.000 PO. Pedra: 90 dias, 80.000 PO. O livro é consumido.\nEm inglês: Manual of Golems.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Manual dos Golens"
+          }
+        }
+      },
+      {
         "id": "marca_gelida_espada_longa",
         "nome": "Marca Gélida (espada longa)",
         "tipo": "item mágico",
@@ -5783,6 +7308,30 @@
         }
       },
       {
+        "id": "municao_mais_2",
+        "nome": "Munição +2",
+        "tipo": "item mágico",
+        "categoria": "Mágico, raro",
+        "texto": "+2 no ataque e no dano. Perde a magia ao acertar o alvo.\nEm inglês: Ammunition (+2).",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Munição +2"
+          }
+        }
+      },
+      {
+        "id": "municao_mais_3",
+        "nome": "Munição +3",
+        "tipo": "item mágico",
+        "categoria": "Mágico, muito raro",
+        "texto": "+3 no ataque e no dano. Perde a magia ao acertar o alvo.\nEm inglês: Ammunition (+3).",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Munição +3"
+          }
+        }
+      },
+      {
         "id": "oculos_da_noite",
         "nome": "Óculos da Noite",
         "tipo": "item mágico",
@@ -5807,6 +7356,42 @@
         }
       },
       {
+        "id": "olhos_da_visao_minuciosa",
+        "nome": "Olhos da Visão Minuciosa",
+        "tipo": "item mágico",
+        "categoria": "Mágico, incomum",
+        "texto": "A até 30 cm, você tem Visão no Escuro e Vantagem em Inteligência (Investigação) para examinar algo.\nEm inglês: Eyes of Minute Seeing.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Olhos da Visão Minuciosa"
+          }
+        }
+      },
+      {
+        "id": "olhos_do_encantamento",
+        "nome": "Olhos do Encantamento",
+        "tipo": "item mágico",
+        "categoria": "Mágico, incomum, exige sintonização",
+        "texto": "3 cargas; recupera todas ao amanhecer. Gaste 1 ou mais cargas para conjurar Enfeitiçar Pessoa (CD 13); cada carga extra aumenta a magia em um círculo.\nEm inglês: Eyes of Charming.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Olhos do Encantamento"
+          }
+        }
+      },
+      {
+        "id": "orbe_dos_dragoes",
+        "nome": "Orbe dos Dragões",
+        "tipo": "item mágico",
+        "categoria": "Mágico, artefato, exige sintonização",
+        "texto": "Ação de Magia: olhe para o orbe e faça salvaguarda de Carisma CD 15. Sucesso: você o controla. Falha: fica Enfeitiçado, e ele conjura Sugestão (CD 18) em você à vontade. 7 cargas; recupera 1d4 + 3 ao amanhecer: Curar Ferimentos de 9º círculo (4 cargas), Luz do Dia (1), Proteção contra a Morte (2), Detectar Magia (0) ou Vidência CD 18 (3). Também chama dragões cromáticos a até 60 km. CA 20; só uma arma +3 ou Desintegrar o destrói.\nEm inglês: Dragon Orb.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Orbe dos Dragões"
+          }
+        }
+      },
+      {
         "id": "pedra_da_boa_sorte",
         "nome": "Pedra da Boa Sorte",
         "tipo": "item mágico",
@@ -5815,6 +7400,271 @@
         "aplicar": {
           "Equipamento": {
             "<<equipamento": "Pedra da Boa Sorte"
+          }
+        }
+      },
+      {
+        "id": "pedra_de_controle_de_elementais_da_terra",
+        "nome": "Pedra de Controle de Elementais da Terra",
+        "tipo": "item mágico",
+        "categoria": "Mágico, raro",
+        "texto": "Encoste a pedra no chão, ação de Magia: invoque um Elemental da Terra a até 9 m. Ele obedece a você e some após 1 hora, ao morrer ou quando dispensado. Um uso por amanhecer.\nEm inglês: Stone of Controlling Earth Elementals.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Pedra de Controle de Elementais da Terra"
+          }
+        }
+      },
+      {
+        "id": "pedra_ionica_absorcao_maior",
+        "nome": "Pedra Iônica (Absorção Maior)",
+        "tipo": "item mágico",
+        "categoria": "Mágico, lendário, exige sintonização",
+        "texto": "Ação de Magia: lance-a ao ar e ela orbita sua cabeça (até três ao mesmo tempo), desviando de quem tenta atacá-la ou pegá-la. Reação: cancele uma magia de até 8º círculo de uma criatura que você veja. Após cancelar 20 círculos de magia, perde o poder.\nEm inglês: Ioun Stone (Greater Absorption).",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Pedra Iônica (Absorção Maior)"
+          }
+        }
+      },
+      {
+        "id": "pedra_ionica_absorcao",
+        "nome": "Pedra Iônica (Absorção)",
+        "tipo": "item mágico",
+        "categoria": "Mágico, muito raro, exige sintonização",
+        "texto": "Ação de Magia: lance-a ao ar e ela orbita sua cabeça (até três ao mesmo tempo), desviando de quem tenta atacá-la ou pegá-la. Reação: cancele uma magia de até 4º círculo de uma criatura que você veja. Após cancelar 20 círculos de magia, perde o poder.\nEm inglês: Ioun Stone (Absorption).",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Pedra Iônica (Absorção)"
+          }
+        }
+      },
+      {
+        "id": "pedra_ionica_agilidade",
+        "nome": "Pedra Iônica (Agilidade)",
+        "tipo": "item mágico",
+        "categoria": "Mágico, muito raro, exige sintonização",
+        "texto": "Ação de Magia: lance-a ao ar e ela orbita sua cabeça (até três ao mesmo tempo), desviando de quem tenta atacá-la ou pegá-la. Sua Destreza aumenta em 2, até 20.\nEm inglês: Ioun Stone (Agility).",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Pedra Iônica (Agilidade)"
+          }
+        }
+      },
+      {
+        "id": "pedra_ionica_atencao",
+        "nome": "Pedra Iônica (Atenção)",
+        "tipo": "item mágico",
+        "categoria": "Mágico, raro, exige sintonização",
+        "texto": "Ação de Magia: lance-a ao ar e ela orbita sua cabeça (até três ao mesmo tempo), desviando de quem tenta atacá-la ou pegá-la. Vantagem em Iniciativa e em Sabedoria (Percepção).\nEm inglês: Ioun Stone (Awareness).",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Pedra Iônica (Atenção)"
+          }
+        }
+      },
+      {
+        "id": "pedra_ionica_discernimento",
+        "nome": "Pedra Iônica (Discernimento)",
+        "tipo": "item mágico",
+        "categoria": "Mágico, muito raro, exige sintonização",
+        "texto": "Ação de Magia: lance-a ao ar e ela orbita sua cabeça (até três ao mesmo tempo), desviando de quem tenta atacá-la ou pegá-la. Sua Sabedoria aumenta em 2, até 20.\nEm inglês: Ioun Stone (Insight).",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Pedra Iônica (Discernimento)"
+          }
+        }
+      },
+      {
+        "id": "pedra_ionica_forca",
+        "nome": "Pedra Iônica (Força)",
+        "tipo": "item mágico",
+        "categoria": "Mágico, muito raro, exige sintonização",
+        "texto": "Ação de Magia: lance-a ao ar e ela orbita sua cabeça (até três ao mesmo tempo), desviando de quem tenta atacá-la ou pegá-la. Sua Força aumenta em 2, até 20.\nEm inglês: Ioun Stone (Strength).",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Pedra Iônica (Força)"
+          }
+        }
+      },
+      {
+        "id": "pedra_ionica_fortitude",
+        "nome": "Pedra Iônica (Fortitude)",
+        "tipo": "item mágico",
+        "categoria": "Mágico, muito raro, exige sintonização",
+        "texto": "Ação de Magia: lance-a ao ar e ela orbita sua cabeça (até três ao mesmo tempo), desviando de quem tenta atacá-la ou pegá-la. Sua Constituição aumenta em 2, até 20.\nEm inglês: Ioun Stone (Fortitude).",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Pedra Iônica (Fortitude)"
+          }
+        }
+      },
+      {
+        "id": "pedra_ionica_intelecto",
+        "nome": "Pedra Iônica (Intelecto)",
+        "tipo": "item mágico",
+        "categoria": "Mágico, muito raro, exige sintonização",
+        "texto": "Ação de Magia: lance-a ao ar e ela orbita sua cabeça (até três ao mesmo tempo), desviando de quem tenta atacá-la ou pegá-la. Sua Inteligência aumenta em 2, até 20.\nEm inglês: Ioun Stone (Intellect).",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Pedra Iônica (Intelecto)"
+          }
+        }
+      },
+      {
+        "id": "pedra_ionica_lideranca",
+        "nome": "Pedra Iônica (Liderança)",
+        "tipo": "item mágico",
+        "categoria": "Mágico, muito raro, exige sintonização",
+        "texto": "Ação de Magia: lance-a ao ar e ela orbita sua cabeça (até três ao mesmo tempo), desviando de quem tenta atacá-la ou pegá-la. Seu Carisma aumenta em 2, até 20.\nEm inglês: Ioun Stone (Leadership).",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Pedra Iônica (Liderança)"
+          }
+        }
+      },
+      {
+        "id": "pedra_ionica_maestria",
+        "nome": "Pedra Iônica (Maestria)",
+        "tipo": "item mágico",
+        "categoria": "Mágico, lendário, exige sintonização",
+        "texto": "Ação de Magia: lance-a ao ar e ela orbita sua cabeça (até três ao mesmo tempo), desviando de quem tenta atacá-la ou pegá-la. Seu Bônus de Proficiência aumenta em 1.\nEm inglês: Ioun Stone (Mastery).",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Pedra Iônica (Maestria)"
+          }
+        }
+      },
+      {
+        "id": "pedra_ionica_protecao",
+        "nome": "Pedra Iônica (Proteção)",
+        "tipo": "item mágico",
+        "categoria": "Mágico, raro, exige sintonização",
+        "texto": "Ação de Magia: lance-a ao ar e ela orbita sua cabeça (até três ao mesmo tempo), desviando de quem tenta atacá-la ou pegá-la. +1 na CA.\nEm inglês: Ioun Stone (Protection).",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Pedra Iônica (Proteção)"
+          }
+        }
+      },
+      {
+        "id": "pedra_ionica_regeneracao",
+        "nome": "Pedra Iônica (Regeneração)",
+        "tipo": "item mágico",
+        "categoria": "Mágico, lendário, exige sintonização",
+        "texto": "Ação de Magia: lance-a ao ar e ela orbita sua cabeça (até três ao mesmo tempo), desviando de quem tenta atacá-la ou pegá-la. Você recupera 15 PV no fim de cada hora, se tiver pelo menos 1 PV.\nEm inglês: Ioun Stone (Regeneration).",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Pedra Iônica (Regeneração)"
+          }
+        }
+      },
+      {
+        "id": "pedra_ionica_reserva",
+        "nome": "Pedra Iônica (Reserva)",
+        "tipo": "item mágico",
+        "categoria": "Mágico, raro, exige sintonização",
+        "texto": "Ação de Magia: lance-a ao ar e ela orbita sua cabeça (até três ao mesmo tempo), desviando de quem tenta atacá-la ou pegá-la. Guarda até 4 círculos de magias, postas nela por quem a tocar ao conjurar. Você pode conjurá-las com a CD e o bônus do conjurador original.\nEm inglês: Ioun Stone (Reserve).",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Pedra Iônica (Reserva)"
+          }
+        }
+      },
+      {
+        "id": "pedra_ionica_sustento",
+        "nome": "Pedra Iônica (Sustento)",
+        "tipo": "item mágico",
+        "categoria": "Mágico, raro, exige sintonização",
+        "texto": "Ação de Magia: lance-a ao ar e ela orbita sua cabeça (até três ao mesmo tempo), desviando de quem tenta atacá-la ou pegá-la. Você não precisa comer nem beber.\nEm inglês: Ioun Stone (Sustenance).",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Pedra Iônica (Sustento)"
+          }
+        }
+      },
+      {
+        "id": "pedras_mensageiras",
+        "nome": "Pedras Mensageiras",
+        "tipo": "item mágico",
+        "categoria": "Mágico, incomum",
+        "texto": "Vêm em par. Tocando uma, você conjura Enviar Mensagem para quem carrega a outra. Um uso por amanhecer para o par. Se uma for destruída, a outra perde a magia.\nEm inglês: Sending Stones.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Pedras Mensageiras"
+          }
+        }
+      },
+      {
+        "id": "pena_magica_ancora",
+        "nome": "Pena Mágica (Âncora)",
+        "tipo": "item mágico",
+        "categoria": "Mágico, incomum",
+        "texto": "Ação de Magia: encoste em um barco ou navio e ele não pode ser movido por 24 horas. Tocar de novo encerra. A pena some no fim.\nEm inglês: Feather Token (Anchor).",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Pena Mágica (Âncora)"
+          }
+        }
+      },
+      {
+        "id": "pena_magica_arvore",
+        "nome": "Pena Mágica (Árvore)",
+        "tipo": "item mágico",
+        "categoria": "Mágico, incomum",
+        "texto": "Ao ar livre, ação de Magia: encoste no chão livre e nasce um carvalho comum de 18 m de altura, tronco de 1,5 m de diâmetro e copa de 6 m de raio.\nEm inglês: Feather Token (Tree).",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Pena Mágica (Árvore)"
+          }
+        }
+      },
+      {
+        "id": "pena_magica_barco_cisne",
+        "nome": "Pena Mágica (Barco Cisne)",
+        "tipo": "item mágico",
+        "categoria": "Mágico, raro",
+        "texto": "Ação de Magia: encoste na água, em um corpo de pelo menos 18 m de diâmetro. Surge um barco em forma de cisne, de 15 m por 6 m, que se move sozinho a 9 km/h e dura 24 horas.\nEm inglês: Feather Token (Swan Boat).",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Pena Mágica (Barco Cisne)"
+          }
+        }
+      },
+      {
+        "id": "pena_magica_chicote",
+        "nome": "Pena Mágica (Chicote)",
+        "tipo": "item mágico",
+        "categoria": "Mágico, raro",
+        "dano": "1d6+5",
+        "texto": "Ação de Magia: lance a até 3 m e surge um chicote flutuante. Ação bônus: ele voa até 6 m e ataca uma criatura a até 3 m dele, +9 para acertar, 1d6 + 5 de dano de força. Dura 1 hora.\nEm inglês: Feather Token (Whip).",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Pena Mágica (Chicote)"
+          }
+        }
+      },
+      {
+        "id": "pena_magica_leque",
+        "nome": "Pena Mágica (Leque)",
+        "tipo": "item mágico",
+        "categoria": "Mágico, incomum",
+        "texto": "Em um barco, ação de Magia: jogue a pena e surge um leque gigante que sopra as velas e aumenta a velocidade em 7,5 km/h por 8 horas.\nEm inglês: Feather Token (Fan).",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Pena Mágica (Leque)"
+          }
+        }
+      },
+      {
+        "id": "pena_magica_passaro",
+        "nome": "Pena Mágica (Pássaro)",
+        "tipo": "item mágico",
+        "categoria": "Mágico, raro",
+        "texto": "Ação de Magia: jogue a pena 1,5 m para cima e surge um pássaro enorme com as estatísticas de um Roca, que não ataca, mas obedece a você e carrega até 250 kg a 24 km/h (até 216 km por dia) ou 500 kg à metade disso. Some após voar a distância máxima do dia ou a 0 PV.\nEm inglês: Feather Token (Bird).",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Pena Mágica (Pássaro)"
           }
         }
       },
@@ -5868,6 +7718,31 @@
         }
       },
       {
+        "id": "pigmentos_maravilhosos",
+        "nome": "Pigmentos Maravilhosos",
+        "tipo": "item mágico",
+        "categoria": "Mágico, muito raro",
+        "texto": "1d4 potes e um pincel. Gaste 1 pote e 10 minutos de Concentração para pintar, em um Cubo de 6 m, objetos e elementos do terreno que se tornam reais. Nada criado vale mais de 25 PO.\nEm inglês: Marvelous Pigments.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Pigmentos Maravilhosos"
+          }
+        }
+      },
+      {
+        "id": "po_da_secura",
+        "nome": "Pó da Secura",
+        "tipo": "item mágico",
+        "categoria": "Mágico, incomum",
+        "dano": "10d6",
+        "texto": "1d6 + 4 pitadas. Uma pitada transforma um Cubo de água de até 4,5 m em uma bolinha; quebrá-la solta a água. Jogada em um Elemental feito de água a até 1,5 m: salvaguarda de Constituição CD 13, 10d6 de dano necrótico ou metade em um sucesso.\nEm inglês: Dust of Dryness.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Pó da Secura"
+          }
+        }
+      },
+      {
         "id": "po_do_desaparecimento",
         "nome": "Pó do Desaparecimento",
         "tipo": "item mágico",
@@ -5876,6 +7751,103 @@
         "aplicar": {
           "Equipamento": {
             "<<equipamento": "Pó do Desaparecimento"
+          }
+        }
+      },
+      {
+        "id": "po_do_espirro_e_da_asfixia",
+        "nome": "Pó do Espirro e da Asfixia",
+        "tipo": "item mágico",
+        "categoria": "Mágico, incomum",
+        "texto": "Parece Pó do Desaparecimento. Um uso: você e cada criatura em uma Emanação de 9 m fazem salvaguarda de Constituição CD 15 ou espirram sem parar, Incapacitados e sufocando. Repetem no fim de cada turno. Restauração Menor também encerra. Constructos, Elementais, Limos, Plantas e Mortos-vivos passam automaticamente.\nEm inglês: Dust of Sneezing and Choking.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Pó do Espirro e da Asfixia"
+          }
+        }
+      },
+      {
+        "id": "poco_dos_muitos_mundos",
+        "nome": "Poço dos Muitos Mundos",
+        "tipo": "item mágico",
+        "categoria": "Mágico, lendário",
+        "texto": "Pano que se abre em um círculo de 1,8 m de diâmetro. Ação de Magia: posto em superfície sólida, vira um portal de mão dupla para outro mundo ou plano, à escolha do mestre. Fechado, só abre de novo após 1d8 horas.\nEm inglês: Well of Many Worlds.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Poço dos Muitos Mundos"
+          }
+        }
+      },
+      {
+        "id": "portal_cubico",
+        "nome": "Portal Cúbico",
+        "tipo": "item mágico",
+        "categoria": "Mágico, lendário",
+        "texto": "3 cargas; recupera 1d3 ao amanhecer. Cada uma das seis faces está ligada a um plano, sendo uma ao Plano Material. Ação de Magia e 1 carga: aperte uma vez para conjurar Portal, ou duas vezes para Viagem Planar, sempre para o plano daquela face.\nEm inglês: Cubic Gate.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Portal Cúbico"
+          }
+        }
+      },
+      {
+        "id": "robe_das_cores_cintilantes",
+        "nome": "Robe das Cores Cintilantes",
+        "tipo": "item mágico",
+        "categoria": "Mágico, muito raro, exige sintonização",
+        "texto": "3 cargas; recupera 1d3 ao amanhecer. Ação de Magia e 1 carga: até o fim do seu próximo turno, quem vê você tem Desvantagem para atacá-lo, e quem está na Luz Plena de 9 m faz salvaguarda de Sabedoria CD 15 ou fica Atordoado até o efeito acabar.\nEm inglês: Robe of Scintillating Colors.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Robe das Cores Cintilantes"
+          }
+        }
+      },
+      {
+        "id": "robe_das_estrelas",
+        "nome": "Robe das Estrelas",
+        "tipo": "item mágico",
+        "categoria": "Mágico, muito raro, exige sintonização",
+        "texto": "+1 nas salvaguardas. Seis estrelas: ação de Magia, gaste uma para conjurar Mísseis Mágicos de 5º círculo; voltam 1d6 ao anoitecer. Outra ação de Magia leva você ao Plano Astral, e mais uma traz de volta.\nEm inglês: Robe of Stars.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Robe das Estrelas"
+          }
+        }
+      },
+      {
+        "id": "robe_dos_itens_uteis",
+        "nome": "Robe dos Itens Úteis",
+        "tipo": "item mágico",
+        "categoria": "Mágico, incomum",
+        "texto": "Ação de Magia: tire um remendo e ele vira o que representa. Tem dois de cada: lanterna de foco acesa, adaga, espelho, vara, corda e saco; mais 4d4 remendos sorteados, como escada, porta de ferro, cavalo, barco ou poções.\nEm inglês: Robe of Useful Items.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Robe dos Itens Úteis"
+          }
+        }
+      },
+      {
+        "id": "robe_dos_olhos",
+        "nome": "Robe dos Olhos",
+        "tipo": "item mágico",
+        "categoria": "Mágico, raro, exige sintonização",
+        "texto": "Vantagem em Sabedoria (Percepção) que dependa da visão; Visão no Escuro e Visão Verdadeira de 36 m. Luz no robe, ou Luz do Dia a até 1,5 m dele, deixa você Cego por 1 minuto (Constituição CD 11 ou 15 no fim de cada turno).\nEm inglês: Robe of Eyes.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Robe dos Olhos"
+          }
+        }
+      },
+      {
+        "id": "saco_de_feijoes",
+        "nome": "Saco de Feijões",
+        "tipo": "item mágico",
+        "categoria": "Mágico, raro",
+        "dano": "5d4",
+        "texto": "Contém 3d4 feijões. Despejados, explodem em uma Esfera de 3 m de raio: salvaguarda de Destreza CD 15, 5d4 de dano de força ou metade em um sucesso. Um feijão plantado e regado produz, 1 minuto depois, um efeito mágico escolhido ou sorteado pelo mestre.\nEm inglês: Bag of Beans.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Saco de Feijões"
           }
         }
       },
@@ -5904,6 +7876,56 @@
         }
       },
       {
+        "id": "solvente_universal",
+        "nome": "Solvente Universal",
+        "tipo": "item mágico",
+        "categoria": "Mágico, lendário",
+        "texto": "1d6 + 1 doses de 30 ml. Cada dose dissolve na hora um quadrado de 30 cm de cola, inclusive Cola Soberana.\nEm inglês: Universal Solvent.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Solvente Universal"
+          }
+        }
+      },
+      {
+        "id": "talisma_da_esfera",
+        "nome": "Talismã da Esfera",
+        "tipo": "item mágico",
+        "categoria": "Mágico, lendário, exige sintonização",
+        "texto": "Vantagem em Inteligência (Arcanismo) para controlar uma Esfera da Aniquilação. Se começar o turno no controle, ação de Magia a move 3 m + 3 m por ponto do seu modificador de Inteligência.\nEm inglês: Talisman of the Sphere.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Talismã da Esfera"
+          }
+        }
+      },
+      {
+        "id": "talisma_do_bem_puro",
+        "nome": "Talismã do Bem Puro",
+        "tipo": "item mágico",
+        "categoria": "Mágico, lendário, exige sintonização por Clérigo ou Paladino",
+        "dano": "8d6",
+        "texto": "Ínferos e Mortos-vivos que o tocam sofrem 8d6 de dano radiante. Serve de Símbolo Sagrado e dá +2 em ataques mágicos. 7 cargas, sem recarga: abre uma fenda sob uma criatura no chão a até 36 m; Destreza CD 20 ou ela cai e é destruída (Ínferos e Mortos-vivos têm Desvantagem).\nEm inglês: Talisman of Pure Good.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Talismã do Bem Puro"
+          }
+        }
+      },
+      {
+        "id": "talisma_do_mal_supremo",
+        "nome": "Talismã do Mal Supremo",
+        "tipo": "item mágico",
+        "categoria": "Mágico, lendário, exige sintonização",
+        "dano": "8d6",
+        "texto": "Quem não é Ínfero nem Morto-vivo e o toca sofre 8d6 de dano necrótico. Serve de Símbolo Sagrado e dá +2 em ataques mágicos. 6 cargas, sem recarga: abre uma fenda sob uma criatura no chão a até 36 m; Destreza CD 20 ou ela cai e é destruída (Celestiais têm Desvantagem).\nEm inglês: Talisman of Ultimate Evil.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Talismã do Mal Supremo"
+          }
+        }
+      },
+      {
         "id": "tapete_voador",
         "nome": "Tapete Voador",
         "tipo": "item mágico",
@@ -5928,6 +7950,54 @@
         }
       },
       {
+        "id": "tigela_de_comando_de_elementais_da_agua",
+        "nome": "Tigela de Comando de Elementais da Água",
+        "tipo": "item mágico",
+        "categoria": "Mágico, raro",
+        "texto": "Com a tigela cheia de água e a até 1,5 m dela, ação de Magia: invoque um Elemental da Água. Ele obedece a você, age logo depois do seu turno e some após 1 hora, ao morrer ou quando dispensado. Um uso por amanhecer.\nEm inglês: Bowl of Commanding Water Elementals.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Tigela de Comando de Elementais da Água"
+          }
+        }
+      },
+      {
+        "id": "tomo_da_compreensao",
+        "nome": "Tomo da Compreensão",
+        "tipo": "item mágico",
+        "categoria": "Mágico, muito raro",
+        "texto": "Estude 48 horas ao longo de até 6 dias: sua Sabedoria aumenta em 2, até 30. O livro perde a magia por um século.\nEm inglês: Tome of Understanding.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Tomo da Compreensão"
+          }
+        }
+      },
+      {
+        "id": "tomo_da_lideranca_e_influencia",
+        "nome": "Tomo da Liderança e Influência",
+        "tipo": "item mágico",
+        "categoria": "Mágico, muito raro",
+        "texto": "Estude 48 horas ao longo de até 6 dias: seu Carisma aumenta em 2, até 30. O livro perde a magia por um século.\nEm inglês: Tome of Leadership and Influence.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Tomo da Liderança e Influência"
+          }
+        }
+      },
+      {
+        "id": "tomo_do_pensamento_claro",
+        "nome": "Tomo do Pensamento Claro",
+        "tipo": "item mágico",
+        "categoria": "Mágico, muito raro",
+        "texto": "Estude 48 horas ao longo de até 6 dias: sua Inteligência aumenta em 2, até 30. O livro perde a magia por um século.\nEm inglês: Tome of Clear Thought.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Tomo do Pensamento Claro"
+          }
+        }
+      },
+      {
         "id": "trombeta_da_explosao",
         "nome": "Trombeta da Explosão",
         "tipo": "item mágico",
@@ -5941,6 +8011,78 @@
         }
       },
       {
+        "id": "trombeta_de_valhalla_bronze",
+        "nome": "Trombeta de Valhalla (Bronze)",
+        "tipo": "item mágico",
+        "categoria": "Mágico, muito raro",
+        "texto": "Ação de Magia: 4 espíritos guerreiros (Berserker) surgem a até 18 m por 1 hora ou até 0 PV. Exige treino com todas as armaduras médias; sem isso, eles atacam você. Volta a funcionar após 7 dias.\nEm inglês: Horn of Valhalla (Bronze).",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Trombeta de Valhalla (Bronze)"
+          }
+        }
+      },
+      {
+        "id": "trombeta_de_valhalla_ferro",
+        "nome": "Trombeta de Valhalla (Ferro)",
+        "tipo": "item mágico",
+        "categoria": "Mágico, lendário",
+        "texto": "Ação de Magia: 5 espíritos guerreiros (Berserker) surgem a até 18 m por 1 hora ou até 0 PV. Exige proficiência com todas as armas marciais; sem isso, eles atacam você. Volta a funcionar após 7 dias.\nEm inglês: Horn of Valhalla (Iron).",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Trombeta de Valhalla (Ferro)"
+          }
+        }
+      },
+      {
+        "id": "trombeta_de_valhalla_latao",
+        "nome": "Trombeta de Valhalla (Latão)",
+        "tipo": "item mágico",
+        "categoria": "Mágico, raro",
+        "texto": "Ação de Magia: 3 espíritos guerreiros (Berserker) surgem a até 18 m por 1 hora ou até 0 PV. Exige proficiência com todas as armas simples; sem isso, eles atacam você. Volta a funcionar após 7 dias.\nEm inglês: Horn of Valhalla (Brass).",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Trombeta de Valhalla (Latão)"
+          }
+        }
+      },
+      {
+        "id": "trombeta_de_valhalla_prata",
+        "nome": "Trombeta de Valhalla (Prata)",
+        "tipo": "item mágico",
+        "categoria": "Mágico, raro",
+        "texto": "Ação de Magia: 2 espíritos guerreiros (Berserker) surgem a até 18 m e lutam por você por 1 hora ou até 0 PV. Sem requisito. Volta a funcionar após 7 dias.\nEm inglês: Horn of Valhalla (Silver).",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Trombeta de Valhalla (Prata)"
+          }
+        }
+      },
+      {
+        "id": "varinha_da_deteccao_de_inimigos",
+        "nome": "Varinha da Detecção de Inimigos",
+        "tipo": "item mágico",
+        "categoria": "Mágico, raro, exige sintonização",
+        "texto": "7 cargas; recupera 1d6 + 1 ao amanhecer. Ao gastar a última, role 1d20: com 1, a varinha vira cinzas. Ação de Magia e 1 carga: por 1 minuto, você sabe a direção da criatura Hostil mais próxima a até 18 m, mesmo Invisível, etérea, disfarçada ou escondida.\nEm inglês: Wand of Enemy Detection.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Varinha da Detecção de Inimigos"
+          }
+        }
+      },
+      {
+        "id": "varinha_da_metamorfose",
+        "nome": "Varinha da Metamorfose",
+        "tipo": "item mágico",
+        "categoria": "Mágico, muito raro, exige sintonização",
+        "texto": "7 cargas; recupera 1d6 + 1 ao amanhecer. Ao gastar a última, role 1d20: com 1, a varinha vira cinzas. Gaste 1 carga para conjurar Metamorfose (CD 15).\nEm inglês: Wand of Polymorph.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Varinha da Metamorfose"
+          }
+        }
+      },
+      {
         "id": "varinha_da_paralisia",
         "nome": "Varinha da Paralisia",
         "tipo": "item mágico",
@@ -5949,6 +8091,18 @@
         "aplicar": {
           "Equipamento": {
             "<<equipamento": "Varinha da Paralisia"
+          }
+        }
+      },
+      {
+        "id": "varinha_das_maravilhas",
+        "nome": "Varinha das Maravilhas",
+        "tipo": "item mágico",
+        "categoria": "Mágico, raro, exige sintonização",
+        "texto": "7 cargas; recupera 1d6 + 1 ao amanhecer. Ao gastar a última, role 1d20: com 1, a varinha vira cinzas. Ação de Magia e 1 carga: escolha um ponto a até 36 m e o mestre rola na tabela do SRD, com efeitos que vão de Bola de Fogo a uma nuvem de 600 borboletas (CD 15).\nEm inglês: Wand of Wonder.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Varinha das Maravilhas"
           }
         }
       },
@@ -6016,6 +8170,18 @@
         }
       },
       {
+        "id": "varinha_do_aprisionamento",
+        "nome": "Varinha do Aprisionamento",
+        "tipo": "item mágico",
+        "categoria": "Mágico, raro, exige sintonização",
+        "texto": "7 cargas; recupera 1d6 + 1 ao amanhecer. Ao gastar a última, role 1d20: com 1, a varinha vira cinzas. Conjura (CD 17) Imobilizar Monstro (5 cargas) ou Imobilizar Pessoa (2 cargas).\nEm inglês: Wand of Binding.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Varinha do Aprisionamento"
+          }
+        }
+      },
+      {
         "id": "varinha_do_mago_de_guerra_1",
         "nome": "Varinha do Mago de Guerra +1",
         "tipo": "item mágico",
@@ -6024,6 +8190,42 @@
         "aplicar": {
           "Equipamento": {
             "<<equipamento": "Varinha do Mago de Guerra +1"
+          }
+        }
+      },
+      {
+        "id": "varinha_do_mago_de_guerra_mais_2",
+        "nome": "Varinha do Mago de Guerra +2",
+        "tipo": "item mágico",
+        "categoria": "Mágico, raro, exige sintonização",
+        "texto": "+2 em ataques mágicos, e você ignora Cobertura Parcial ao fazê-los.\nEm inglês: Wand of the War Mage +2.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Varinha do Mago de Guerra +2"
+          }
+        }
+      },
+      {
+        "id": "varinha_do_mago_de_guerra_mais_3",
+        "nome": "Varinha do Mago de Guerra +3",
+        "tipo": "item mágico",
+        "categoria": "Mágico, muito raro, exige sintonização",
+        "texto": "+3 em ataques mágicos, e você ignora Cobertura Parcial ao fazê-los.\nEm inglês: Wand of the War Mage +3.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Varinha do Mago de Guerra +3"
+          }
+        }
+      },
+      {
+        "id": "varinha_do_medo",
+        "nome": "Varinha do Medo",
+        "tipo": "item mágico",
+        "categoria": "Mágico, raro, exige sintonização",
+        "texto": "7 cargas; recupera 1d6 + 1 ao amanhecer. Ao gastar a última, role 1d20: com 1, a varinha vira cinzas. Conjura (CD 15) Comando, só \"fuja\" ou \"rasteje\" (1 carga), ou Medo, Cone de 18 m (3 cargas).\nEm inglês: Wand of Fear.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Varinha do Medo"
           }
         }
       },
@@ -6048,6 +8250,18 @@
         "aplicar": {
           "Equipamento": {
             "<<equipamento": "Vassoura Voadora"
+          }
+        }
+      },
+      {
+        "id": "vela_da_invocacao",
+        "nome": "Vela da Invocação",
+        "tipo": "item mágico",
+        "categoria": "Mágico, muito raro, exige sintonização",
+        "texto": "Acesa, dura 4 horas ao todo e emite Penumbra em um raio de 9 m. Nessa luz, você tem Vantagem em Testes de D20, e Clérigos e Druidas conjuram magias preparadas de 1º círculo sem gastar espaços. Ou, ao acendê-la pela primeira vez, você pode conjurar Portal, o que destrói a vela.\nEm inglês: Candle of Invocation.",
+        "aplicar": {
+          "Equipamento": {
+            "<<equipamento": "Vela da Invocação"
           }
         }
       },
