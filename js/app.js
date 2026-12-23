@@ -487,7 +487,7 @@ $('#ficha').addEventListener('change', (e) => {
 
 const NOMES_SECAO = { itens: 'Itens', magias: 'Magias e feitiços', monstros: 'Monstros', classes: 'Classes', poderes: 'Poderes de classe', heroicos: 'Poderes heroicos', qualidades: 'Características de itens raros' };
 const NOMES_CAMPO = { tipo: 'Tipo', classe: 'Classe', categoria: 'Categoria', requisito: 'Requisitos', beneficio: 'Benefícios iniciais', poderes: 'Poderes', np: 'NP máximo',
-  pm: 'PM', alvo: 'Alvo', duracao: 'Duração', precisao: 'Precisão', dano: 'Dano', maos: 'Mãos', distancia: 'Alcance', alcance: 'Alcance', armadura: 'Armadura',
+  pm: 'PM', alvo: 'Alvo', duracao: 'Duração', precisao: 'Precisão', dano: 'Dano', cura: 'Cura', maos: 'Mãos', distancia: 'Alcance', alcance: 'Alcance', armadura: 'Armadura',
   custo: 'Custo', defesa: 'Defesa', defesa_m: 'Def. Mágica', iniciativa: 'Iniciativa', vida: 'Vida', ataque: 'Ataque', municao: 'Munição', livro: 'Livro' };
 
 // personagem que recebe o que vem do Manual: a ficha aberta, senão o "falar como", senão o primeiro seu
@@ -522,6 +522,7 @@ function renderCompendio() {
         ${i.texto ? `<p>${esc(i.texto)}</p>` : ''}
         <div class="linha-acoes">
           ${i.dano ? `<button data-comp-rolar="${esc(i.dano)}" data-rotulo="${esc(i.nome)}">Rolar dano</button>` : ''}
+          ${i.cura ? `<button data-comp-rolar="${esc(i.cura)}" data-rotulo="${esc(i.nome)}: cura">Rolar cura</button>` : ''}
           ${i.ataque ? `<button data-comp-rolar="${esc(i.ataque)}" data-rotulo="${esc(i.nome)}: ataque">Rolar ataque</button>` : ''}
           ${secao === 'monstros' ? `<button data-comp-token="${esc(i.id || i.nome)}">Colocar no mapa</button>` : ''}
           ${i.aplicar ? Object.keys(i.aplicar).map(op => `<button class="primario" data-comp-aplicar="${esc(secao)}|${esc(i.id)}|${esc(op)}">${esc(op === 'Aprender' || op === 'Vestir' ? op : 'Pôr na ficha: ' + op)}</button>`).join('') : ''}
