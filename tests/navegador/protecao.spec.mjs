@@ -112,3 +112,16 @@ test('os dados de um token escondido não chegam ao jogador', async ({ abrir }) 
   await expect.poll(doBanco).not.toContain('Guardião de musgo');
   await expect.poll(() => bia.evaluate(async () => JSON.stringify((await import('/js/store.js')).estado.mesa))).not.toContain('Guardião de musgo');
 });
+
+test('o jogador só pede dano em nome próprio, nunca cura, e não vê nem apaga pedidos', async ({ abrir }) => {
+  const { mestre, codigo, pessoas: [bia] } = await abrirMesa(abrir, 'Bia');
+  const danos = `mesas/${codigo}/danos`, eu = await uid(bia), certo = { uid: eu, tid: 'nenhum', valor: 3, hora: 1 };
+  expect(await noBanco(bia, 'gravar', `${danos}/a`, { ...certo, uid: await uid(mestre) }), 'no nome de outro').toEqual(NEGADO);
+  for (const valor of [-5, 0, '3', 1.5]) expect(await noBanco(bia, 'gravar', `${danos}/a`, { ...certo, valor }), `valor ${valor}`).toEqual(NEGADO);
+  expect(await noBanco(bia, 'listar', danos)).toEqual(NEGADO);
+  expect(await noBanco(bia, 'apagar', `${danos}/a`)).toEqual(NEGADO);
+  expect(await noBanco(bia, 'gravar', `${danos}/a`, certo)).toEqual({ ok: true });
+  const deFora = await abrir({ online: true });
+  await criarConta(deFora, 'Intruso');
+  expect(await noBanco(deFora, 'gravar', `${danos}/b`, { ...certo, uid: await uid(deFora) })).toEqual(NEGADO);
+});

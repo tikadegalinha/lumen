@@ -322,6 +322,25 @@ test.describe('celular', () => {
     expect(await p.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
   });
 
+  test('o menu mostra a aba escolhida, e a ficha nova não fica atrás do painel', async ({ abrir }) => {
+    const p = await abrir(CELULAR);
+    for (const [botao, alvo] of [['fichas', '#btn-novo-personagem'], ['online', '#aba-online'], ['manuais', '#busca-compendio']]) {
+      await p.locator('#btn-menu').tap();
+      await p.locator(`[data-menu="${botao}"]`).tap();
+      if (botao === 'manuais') await p.locator('[data-manual]').first().tap();
+      await expect(p.locator(alvo)).toBeInViewport();
+      await expect(p.locator('#btn-painel')).toHaveText('✕ Fechar painel');
+      await p.locator('#btn-painel').tap();
+      await expect(p.locator('.lateral')).not.toBeInViewport();
+    }
+    await p.locator('#btn-menu').tap();
+    await p.locator('[data-menu="fichas"]').tap();
+    await p.locator('#btn-novo-personagem').tap();
+    await expect(p.locator('.lateral')).not.toBeInViewport();
+    await p.locator('#ficha [data-fechar]').tap();
+    await expect(p.locator('#ficha')).toBeHidden();
+  });
+
   test('a ficha cabe na tela', async ({ abrir }) => {
     const p = await abrir(CELULAR);
     await irPara(p, 'personagens');

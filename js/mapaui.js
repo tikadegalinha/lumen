@@ -4,6 +4,7 @@ import { criarMesa, normalizarMapa, CORES, CHAOS, FORMAS, DESENHO } from './mesa
 import { escolherMapa, escolherImagem, imagemDeFundo, janela } from './biblioteca.js';
 import { calcularFicha } from './pack.js';
 import { rolar, avaliar, descrever, contextoDados } from './dice.js';
+import { codificar } from './dados3d.js';
 import { cobertura, paredesDe } from './visao.js';
 import { lerImagem, apagarImagem, idDaImagem, separarImagens, porNoLixo, lixoVencido } from './imagens.js';
 import { lerMapaVtt, desenhosDoVtt, MAX_CASAS } from './uvtt.js';
@@ -338,14 +339,23 @@ export function iniciarMapa(D) {
       <div class="linha">${p ? '<button data-tk="ficha">Abrir ficha</button>' : ''}<button data-tk="combate">Pôr no combate</button><button class="perigo" data-tk="remover">Tirar</button></div>`;
   }
 
-  function aplicarVida(t, delta) {
+  function aplicarVida(t, delta, secreta = false) {
+    if (D.vidaDeOutro?.(t)) { // na mesa online, quem muda a vida dos outros é o aparelho do mestre
+      if (delta < 0) D.pedirDano(t, -delta, secreta); else if (delta > 0) D.avisar('Só o mestre ou o dono pode curar esse token');
+      return;
+    }
     const p = t.cid && personagem(t.cid);
     const v = vidaDoToken(t);
     if (!v) return;
     const novo = Math.max(0, Math.min(v.max, v.atual + delta));
     if (p) { const rec = recursoVida(D.pacoteDe(p)); p.recursos[rec.id] = novo; mudou('personagens'); }
     else { t.pv = novo; mudou('mesa'); }
-    D.postar({ tipo: 'sistema', texto: `${nomeNoChat(t)} ${delta < 0 ? 'levou ' + -delta + ' de dano' : 'recuperou ' + delta} (${novo}/${v.max})${novo === 0 ? ' e caiu!' : ''}` });
+    D.postar({ tipo: 'sistema', texto: `${nomeNoChat(t)} ${delta < 0 ? 'levou ' + -delta + ' de dano' : 'recuperou ' + delta} (${novo}/${v.max})${novo === 0 ? ' e caiu!' : ''}` }, secreta);
+  }
+  // dano que um jogador causou, chegando ao mestre
+  function receberDano({ tid, valor, secreta }) {
+    const t = estado.mesa.tokens.find(x => x.id === tid);
+    if (t && valor > 0) aplicarVida(t, -valor, !!secreta); // ataque secreto: o texto do dano fica só com o mestre
   }
   function alternarCond(t, id, forcar) {
     const p = t.cid && personagem(t.cid), alvo = p || t;
@@ -436,10 +446,11 @@ export function iniciarMapa(D) {
     const falha = !!ev(cb.falha_critica, { ...cx, ataque: ra.total }, 0);
     const acertou = falha ? false : defesa === null ? true : !!ev(cb.acerto || 'ataque >= defesa', { ...cx, ataque: ra.total, defesa, critico: critico ? 1 : 0 }, ra.total >= defesa);
     const detalhes = ra.rolagens.map(descrever);
-    let resultado = '', danoFinal = null;
+    let resultado = '', danoFinal = null, dadosDoDano = [];
     if (acertou && atk.dano) {
       try {
         const rd = rolar(atk.dano, { ...va, ataque_total: ra.total, ataque_maior: cx.maior, ataque_menor: cx.menor, ataque_d1: cx.d1 ?? 0, ataque_d2: cx.d2 ?? 0, ataque_natural: natural, ataque_critico: critico ? 1 : 0 });
+        dadosDoDano = rd.rolagens;
         detalhes.push('dano: ' + rd.rolagens.map(descrever).join(' + ') + ` = ${rd.total}`);
         let dano = rd.total;
         if (critico && cb.dano_critico) dano = ev(cb.dano_critico, { dano }, dano);
@@ -450,8 +461,8 @@ export function iniciarMapa(D) {
       } catch (e) { resultado = 'Acertou, mas o dano não rolou: ' + e.message; }
     } else resultado = acertou ? 'Acertou.' : falha ? 'Falha crítica.' : `Errou${defesa !== null ? ` (defesa ${defesa})` : ''}.`;
     D.postar({ tipo: 'rolagem', autor: nomeNoChat(a), rotulo: `${atk.nome} em ${nomeNoChat(alvo)}${cob !== 'nenhuma' ? ' · cobertura ' + ({ meia: 'meia', tres_quartos: 'três quartos' })[cob] : ''}`,
-      expressao: atk.ataque, total: ra.total, detalhes: [...detalhes, resultado], marca: critico ? 'critico' : acertou ? '' : 'falha' });
-    if (danoFinal !== null && vidaDoToken(alvo)) aplicarVida(alvo, -danoFinal);
+      expressao: atk.ataque, total: ra.total, detalhes: [...detalhes, resultado], marca: critico ? 'critico' : acertou ? '' : 'falha', dados3d: codificar(ra.rolagens, dadosDoDano) });
+    if (danoFinal !== null && (vidaDoToken(alvo) || D.vidaDeOutro?.(alvo))) aplicarVida(alvo, -danoFinal, D.modoSecreto()); // a vida muda para todos; o texto segue a rolagem
     mudou('personagens'); mudou('mesa');
   }
 
@@ -495,7 +506,9 @@ export function iniciarMapa(D) {
       </section>`;
     const vez = $('#vez');
     vez.hidden = !(cb.ativo && atual);
-    if (cb.ativo && atual) vez.innerHTML = `Rodada ${cb.rodada} · Vez de <b>${esc(atual.nome)}</b> <button data-c="proximo">Próximo ▶</button>`;
+    const minha = !!atual && !!D.jogador?.() && D.minhaVez(atual);
+    vez.classList.toggle('minha', minha);
+    if (cb.ativo && atual) vez.innerHTML = `Rodada ${cb.rodada} · ${minha ? 'Sua vez:' : 'Vez de'} <b>${esc(atual.nome)}</b> <button data-c="proximo">Próximo ▶</button>`;
   }
   async function acaoCombate(e) {
     const b = e.target.closest('button'); if (!b) return;
@@ -566,5 +579,5 @@ export function iniciarMapa(D) {
   }
 
   renderMontar(); renderCombate(); usarModo('mover');
-  return { mesa, aoMudar, colocarMonstro, entrarNoCombate, novoMapa };
+  return { mesa, aoMudar, colocarMonstro, entrarNoCombate, novoMapa, receberDano };
 }

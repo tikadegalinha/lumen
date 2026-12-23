@@ -1,4 +1,4 @@
-// Lumen: menu principal (continuar, mapa novo, manuais, fichas, mesas online e livros em PDF do próprio aparelho).
+// Lumen: tela inicial (continuar, últimas fichas, mapa novo, manuais, fichas, mesas online e livros em PDF do próprio aparelho).
 import { estado, mudou } from './store.js';
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -22,13 +22,26 @@ const guardarLivro = (l) => tx('readwrite', st => st.put(l));
 const apagarLivro = (id) => tx('readwrite', st => st.delete(id));
 
 export function iniciarMenu(D) {
-  // D: { pacotes(), usarPacote(id), irParaAba(nome), novoMapa(pronto), abrirDemo(), abrirGaleria(), abrirSugestoes(), avisar }
+  // D: { abrirFicha(id), pacotes(), usarPacote(id), irParaAba(nome), novoMapa(pronto), abrirDemo(), abrirGaleria(), abrirSugestoes(), avisar }
   const el = $('#menu-inicial'), det = $('#menu-detalhe');
   if (estado.menuAoAbrir === undefined) estado.menuAoAbrir = true;
   $('#menu-ao-abrir').checked = estado.menuAoAbrir;
   $('#menu-ao-abrir').addEventListener('change', (e) => { estado.menuAoAbrir = e.target.checked; mudou('menu'); });
 
+  // nos apps instalados não há o que baixar de novo: eles abrem o site, e o botão Atualizar basta
+  const instalado = /Electron\//.test(navigator.userAgent) || !!window.Capacitor?.isNativePlatform?.();
+  $('#menu-baixar').hidden = instalado || !location.protocol.startsWith('http');
+
+  function renderFichas() {
+    const fichas = estado.personagens.filter(p => !p.demo).slice(-4).reverse();
+    $('#menu-fichas').hidden = !fichas.length;
+    $('#menu-fichas').innerHTML = `<h2>Suas fichas</h2><div>${fichas.map(p => `<button data-abrir-ficha="${esc(p.id)}">
+      ${p.retrato ? `<img src="${esc(p.retrato)}" alt="">` : `<i aria-hidden="true">${esc([...(p.nome || '?')][0].toUpperCase())}</i>`}<span>${esc(p.nome || 'Sem nome')}</span></button>`).join('')}</div>`;
+  }
+
   function abrir() {
+    $('#menu-ola').textContent = estado.jogador ? `Olá, ${estado.jogador}! O que vamos jogar hoje?` : 'Mesa virtual para qualquer sistema';
+    renderFichas();
     const n = estado.mesa?.tokens?.length || 0;
     $('#menu-mesa-atual').textContent = `${estado.mesa?.fundoNome || 'Mapa atual'} · ${n} ${n === 1 ? 'token' : 'tokens'}`;
     // quem é novo e ainda não pôs nada no mapa: a demonstração vem primeiro e em destaque
@@ -50,6 +63,7 @@ export function iniciarMenu(D) {
     if (m === 'demo') { fechar(); D.abrirDemo(); }
     if (m === 'mapa-novo') det.innerHTML = `<div class="menu-linha"><b>Mapa novo</b><button data-novo="branco">Em branco</button><button class="primario" data-novo="pronto">Escolher mapa pronto</button></div>
       <p class="ajuda">O mapa atual fica guardado em Mapa › Cenas, se tiver alguma coisa nele.</p>`;
+    if (d.abrirFicha) { fechar(); D.abrirFicha(d.abrirFicha); }
     if (d.novo) { fechar(); D.irParaAba('montar'); D.novoMapa(d.novo === 'pronto'); }
     if (m === 'manuais') det.innerHTML = `<div class="menu-sistemas">${D.pacotes().map(p => `<button data-manual="${esc(p.id)}"><b>${esc(p.nome)}</b><small>${esc(p.licenca || '')}</small></button>`).join('')}</div>`;
     if (d.manual) { D.usarPacote(d.manual); D.irParaAba('compendio'); fechar(); }

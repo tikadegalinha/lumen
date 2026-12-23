@@ -10,6 +10,8 @@ test('a versão é a mesma no pacote, no cache e no menu', () => {
   const cache = ler('sw.js').match(/const VERSAO = 'lumen-(\d+\.\d+\.\d+)(-\d+)?'/);
   assert.equal(cache?.[1], v);
   assert.ok(ler('index.html').includes(`Versão ${v.replace(/\.0$/, '')}<`));
+  // o botão Atualizar compara este valor com o do sw.js publicado: se forem diferentes, ele avisa versão nova para sempre
+  assert.equal(ler('index.html').match(/data-cache="([^"]+)"/)?.[1], ler('sw.js').match(/const VERSAO = '([^']+)'/)[1]);
 });
 
 test('sem internet, o app tem todos os arquivos: sw.js está inteiro e lista cada um que existe', () => {

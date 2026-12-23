@@ -16,9 +16,10 @@
 //   mesas/{mid}/ocultos/{tid}        { j, donos }  tokens escondidos (só o mestre lê)
 //   mesas/{mid}/segredos/mapa        { j }  armadilhas escondidas (só o mestre lê)
 //   mesas/{mid}/segredos/combate     { j }  quem são os escondidos do combate (só o mestre lê)
+//   mesas/{mid}/danos/{id}           { uid, tid, valor, hora, secreta? }  dano pedido por um jogador; o mestre aplica e apaga
 //   mesas/{mid}/fichas/{cid}         { uid, jogador, j }
 //   mesas/{mid}/eventos/{id}         mensagens, rolagens e sinais
-//   mesas/{mid}/privado/{id}         sussurros e entregas { de, para, ... }
+//   mesas/{mid}/privado/{id}         sussurros, entregas e rolagens secretas { de, para, ... }
 import { estado, mudou, ouvir } from './store.js';
 import { validarPacote } from './pack.js';
 import { lerImagem, gravarImagem, apagarImagem, imagensDasCenas, separarImagens, lixoVencido } from './imagens.js';
@@ -81,11 +82,14 @@ export async function iniciarNuvem() {
 const timers = {};
 function agendar(k, f, ms) {
   clearTimeout(timers[k]);
-  timers[k] = setTimeout(() => f().catch(e => {
+  timers[k] = setTimeout(() => { timers[k] = null; enviar(k, f); }, ms);
+}
+function enviar(k, f) {
+  return f().catch(e => {
     console.warn('[nuvem]', k, e);
     if (/exceed|too large|maximum/i.test(e?.message || '')) avisar('erro:A imagem é grande demais para a mesa online. Use uma menor ou um mapa pronto.');
     else erro(e);
-  }), ms);
+  });
 }
 const uid = () => NUVEM.user?.uid;
 export const souMestre = () => !NUVEM.mesa || NUVEM.mesa.mestre === uid();
@@ -231,6 +235,18 @@ export async function sairDaMesa(apagarDaLista) {
   avisar('mesa');
 }
 
+// Antes de recarregar a página: termina de enviar o que falta e devolve o mapa deste aparelho ao lugar.
+// Devolve o código da mesa aberta, para voltar a ela.
+export async function pausarMesa() {
+  if (!NUVEM.user) return null;
+  const pausa = (ms) => new Promise(ok => setTimeout(ok, ms));
+  await pausa(1700); // o maior atraso de agendar() é 1500
+  await Promise.race([F.waitForPendingWrites(db).catch(() => {}), pausa(5000)]);
+  const id = NUVEM.mesa?.id || null;
+  sairDaMesaLocal();
+  return id;
+}
+
 export async function esquecerMesa(id) {
   if (NUVEM.mesa?.id === id) sairDaMesaLocal();
   await F.deleteDoc(F.doc(db, 'mesas', id, 'membros', uid())).catch(() => {});
@@ -242,6 +258,15 @@ let localGuardado = null;
 // Só mandamos mapa, tokens e combate depois de receber tudo o que já está na mesa.
 // Senão um aparelho que ainda está carregando apagaria o que não conhece.
 let faltaChegar = new Set();
+let lembrar = () => {};
+// Quando chega algo da mesa e ainda há mudança daqui esperando a vez, ela vai antes.
+// Senão o mapa seria redesenhado sem o que a pessoa acabou de fazer. Devolve o que foi mandado.
+let recemMandados = new Set();
+function mandarPendente() {
+  recemMandados = new Set();
+  if (timers.mapa && mapaPronto()) { clearTimeout(timers.mapa); timers.mapa = null; enviar('mapa', enviarMapa); }
+  return recemMandados;
+}
 const mapaPronto = () => NUVEM.mesa && !faltaChegar.size;
 let semSegredos = false; // as regras publicadas no Firebase ainda são as antigas
 let montarMesa = () => {}, montarCombate = () => {};
@@ -256,9 +281,10 @@ function sairDaMesaLocal() {
   }
   const tinhaPacote = !!NUVEM.pacote;
   localGuardado = null;
-  faltaChegar = new Set(); semSegredos = false; NUVEM.pacote = null; pacoteLido = '';
+  faltaChegar = new Set(); lembrar = () => {}; semSegredos = false; NUVEM.pacote = null; pacoteLido = '';
   montarMesa = () => {}; montarCombate = () => {};
-  for (const k of ['mapa', 'combate', 'fichas', 'pacote']) clearTimeout(timers[k]);
+  for (const k of ['mapa', 'combate', 'fichas', 'pacote']) { clearTimeout(timers[k]); timers[k] = null; }
+  danos = [];
   NUVEM.mesa = null; NUVEM.membros = []; NUVEM.fichas = []; NUVEM.eventos = []; NUVEM.privado = [];
   enviados.mapa = ''; enviados.fundo = null; enviados.combate = ''; enviados.segMapa = ''; enviados.segCombate = ''; enviados.tokens.clear(); enviados.ocultos.clear(); enviados.fichas.clear();
   if (tinhaPacote) { aplicandoRemoto = true; mudou('pacote'); aplicandoRemoto = false; }
@@ -292,12 +318,19 @@ async function abrirMesa(id, levarMapaAtual = false) {
   const chegou = (k) => {
     if (!faltaChegar.delete(k) || faltaChegar.size) return;
     montarMesa(); montarCombate();
-    if (mestre) { agendar('mapa', enviarMapa, 250); agendar('combate', enviarCombate, 250); }
+    if (mestre) { agendar('mapa', enviarMapa, 250); agendar('combate', enviarCombate, 250); aplicarDanos(); }
   };
 
   // mapa (configuração + fundo + tokens)
   let cfg = null, fundo = '', segDes = [];
   const toks = new Map(), ocultos = new Map();
+  // o que este aparelho acabou de mandar já conta como o que está na mesa
+  lembrar = (onde, o, valor) => {
+    if (onde === 'tokens' || onde === 'ocultos') { const l = onde === 'tokens' ? toks : ocultos; if (valor) l.set(o, JSON.parse(valor)); else l.delete(o); }
+    else if (onde === 'mapa') cfg = JSON.parse(valor);
+    else if (onde === 'fundo') fundo = valor;
+    else if (onde === 'segredos') segDes = JSON.parse(valor);
+  };
   montarMesa = () => {
     if (!cfg || !mapaPronto()) return;
     aplicandoRemoto = true;
@@ -308,14 +341,17 @@ async function abrirMesa(id, levarMapaAtual = false) {
     aplicandoRemoto = false;
   };
   unsubMesa.push(F.onSnapshot(m(0, 'estado', 'mapa'), (d) => {
-    if (d.exists()) { cfg = JSON.parse(d.data().j); if (!d.metadata.hasPendingWrites) { enviados.mapa = d.data().j; montarMesa(); } }
+    const agora = mandarPendente();
+    if (d.exists() && !agora.has('mapa')) { cfg = JSON.parse(d.data().j); if (!d.metadata.hasPendingWrites) { enviados.mapa = d.data().j; montarMesa(); } }
     if (d.exists() || mestre) chegou('mapa');
   }, erro));
-  unsubMesa.push(F.onSnapshot(m(0, 'estado', 'fundo'), (d) => { fundo = d.exists() ? d.data().src : ''; if (!d.metadata.hasPendingWrites) { enviados.fundo = fundo; montarMesa(); } chegou('fundo'); }, erro));
+  unsubMesa.push(F.onSnapshot(m(0, 'estado', 'fundo'), (d) => { if (!mandarPendente().has('fundo')) { fundo = d.exists() ? d.data().src : ''; if (!d.metadata.hasPendingWrites) { enviados.fundo = fundo; montarMesa(); } } chegou('fundo'); }, erro));
   const ouvirTokens = (colecao, lista, mandados) => unsubMesa.push(F.onSnapshot(F.collection(db, 'mesas', id, colecao), (q) => {
     // as mudanças deste aparelho também entram na lista, mas não redesenham (o mapa local já está certo)
+    const agora = mandarPendente();
     let deFora = false;
     for (const ch of q.docChanges()) {
+      if (agora.has(ch.doc.id)) { deFora = true; continue; } // acabou de mudar aqui: vale o daqui
       if (ch.type === 'removed') {
         // o que este aparelho tirou já saiu de "mandados"; se ainda está lá, foi outra pessoa
         if (mandados.delete(ch.doc.id)) deFora = true;
@@ -335,7 +371,7 @@ async function abrirMesa(id, levarMapaAtual = false) {
   let combate = null, segCombate = {};
   montarCombate = () => {
     if (!combate || !mapaPronto()) return;
-    aplicandoRemoto = true; estado.combate = juntarCombate(combate, segCombate); mudou('combate'); aplicandoRemoto = false;
+    aplicandoRemoto = true; estado.combate = juntarCombate(combate, segCombate); avisar('combate'); mudou('combate'); aplicandoRemoto = false;
   };
   unsubMesa.push(F.onSnapshot(m(0, 'estado', 'combate'), (d) => {
     if (d.exists()) { combate = JSON.parse(d.data().j); if (!d.metadata.hasPendingWrites) { enviados.combate = d.data().j; montarCombate(); } }
@@ -357,6 +393,14 @@ async function abrirMesa(id, levarMapaAtual = false) {
     ouvirSegredo('mapa', 'segMapa', (x) => { segDes = x; });
     ouvirSegredo('combate', 'segCombate', (x) => { segCombate = x; });
   }
+  // dano que os jogadores causaram, na ordem em que aconteceu
+  if (mestre && !semSegredos) unsubMesa.push(F.onSnapshot(F.query(F.collection(db, 'mesas', id, 'danos'), F.orderBy('hora')), (q) => {
+    for (const ch of q.docChanges()) if (ch.type === 'added') danos.push({ id: ch.doc.id, ...ch.doc.data() });
+    aplicarDanos();
+  }, (e) => {
+    if (e?.code === 'permission-denied') avisar('erro:Publique as regras novas do Firestore (firestore.rules): até lá, o dano dos jogadores não chega a você.');
+    else erro(e);
+  }));
   // fichas de todos na mesa
   unsubMesa.push(F.onSnapshot(F.collection(db, 'mesas', id, 'fichas'), (q) => {
     let mexeu = false;
@@ -437,17 +481,17 @@ async function enviarMapa(forcar = false) {
     // senão o mapa antigo voltaria enquanto a imagem sobe
     const src = cfg.fundo?.startsWith('data:') ? cfg.fundo : '';
     if (src) cfg.fundo = '@nuvem';
-    if (forcar === true || src !== enviados.fundo) { enviados.fundo = src; ops.push([src.length, b => b.set(ref('estado', 'fundo'), { src })]); }
+    if (forcar === true || src !== enviados.fundo) { enviados.fundo = src; lembrar('fundo', '', src); recemMandados.add('fundo'); ops.push([src.length, b => b.set(ref('estado', 'fundo'), { src })]); }
   }
   if (mestre) {
     const { publicos, segredos } = separarDesenhos(cfg.des);
     if (!semSegredos) {
       cfg.des = publicos;
       const sj = JSON.stringify(segredos);
-      if (forcar === true || sj !== enviados.segMapa) { enviados.segMapa = sj; ops.push([sj.length, b => b.set(ref('segredos', 'mapa'), { j: sj, em })]); }
+      if (forcar === true || sj !== enviados.segMapa) { enviados.segMapa = sj; lembrar('segredos', '', sj); ops.push([sj.length, b => b.set(ref('segredos', 'mapa'), { j: sj, em })]); }
     }
     const j = JSON.stringify(cfg);
-    if (forcar === true || j !== enviados.mapa) { enviados.mapa = j; ops.push([j.length, b => b.set(ref('estado', 'mapa'), { j, em })]); }
+    if (forcar === true || j !== enviados.mapa) { enviados.mapa = j; lembrar('mapa', '', j); recemMandados.add('mapa'); ops.push([j.length, b => b.set(ref('estado', 'mapa'), { j, em })]); }
   }
   // tokens: um documento por token, para que cada jogador mexa só no seu
   const ids = { tokens: new Set(), ocultos: new Set() };
@@ -457,14 +501,14 @@ async function enviarMapa(forcar = false) {
     if (!mestre && !podeMexer(t)) continue;
     const j = JSON.stringify(t), donos = donosDoToken(t, estado.personagens, uid()), marca = marcaToken(j, donos);
     if (enviados[onde].get(t.id) === marca) continue;
-    enviados[onde].set(t.id, marca);
+    enviados[onde].set(t.id, marca); lembrar(onde, t.id, j); recemMandados.add(t.id);
     ops.push([j.length, b => b.set(ref(onde, t.id), { j, donos, em })]);
   }
   // o mestre tira qualquer token; o jogador, só os dele
   const meu = (marca) => marca.slice(marca.lastIndexOf('|') + 1).split(',').includes(uid());
   for (const onde of ['tokens', 'ocultos']) for (const [id, marca] of [...enviados[onde]]) {
     if (ids[onde].has(id) || !(mestre || meu(marca))) continue;
-    enviados[onde].delete(id); ops.push([0, b => b.delete(ref(onde, id))]);
+    enviados[onde].delete(id); lembrar(onde, id, null); recemMandados.add(id); ops.push([0, b => b.delete(ref(onde, id))]);
   }
   await gravar(ops);
   // esconder ou mostrar um token também muda o que o combate revela
@@ -591,6 +635,43 @@ export function podeMexer(t) {
   return !!p && (!p.dono || p.dono === uid());
 }
 
+// ---------- dano entre jogadores e mestre ----------
+// a vida de um personagem fica na ficha dele; a dos outros tokens, no próprio token
+export function vidaDeOutro(t) {
+  if (souMestre()) return false;
+  const p = t.cid && estado.personagens.find(x => x.id === t.cid);
+  return p ? !!p.dono && p.dono !== uid() : !!t.cid || !podeMexer(t);
+}
+// O jogador não pode mudar o token dos outros: ele pede o dano, e o aparelho do mestre aplica.
+export function pedirDano(t, valor, secreta = false) {
+  const mid = NUVEM.mesa?.id; if (!mid) return;
+  F.addDoc(F.collection(db, 'mesas', mid, 'danos'), { uid: uid(), tid: t.id, valor, hora: Date.now(), ...(secreta ? { secreta } : {}) }).catch(e => {
+    console.warn('[nuvem] dano', e?.code || e);
+    avisar(`erro:O dano em ${t.nome} não chegou ao mestre. Avise a mesa.`);
+  });
+}
+let danos = [], aplicando = false;
+async function aplicarDanos() {
+  if (aplicando || faltaChegar.size || !danos.length) return;
+  aplicando = true;
+  const fila = danos, mid = NUVEM.mesa.id;
+  try {
+    while (fila === danos && fila.length) {
+      const d = fila[0], ref = F.doc(db, 'mesas', mid, 'danos', d.id);
+      // só aplica quem conseguiu apagar o pedido: com a mesa aberta em dois aparelhos, o dano entra uma vez
+      const meu = await F.runTransaction(db, async (t) => { if (!(await t.get(ref)).exists()) return false; t.delete(ref); return true; });
+      if (fila !== danos) break;
+      fila.shift();
+      if (!meu) continue;
+      avisar({ dano: d });
+      // grava já: se outra mudança chegasse antes, o mapa seria redesenhado sem o dano
+      await Promise.all([enviarMapa(), enviarFichas()]);
+    }
+  } catch (e) { erro(e); } // sem conexão: o pedido continua na fila e entra com o próximo
+  finally { aplicando = false; }
+  if (fila !== danos) aplicarDanos();
+}
+
 // ---------- chat, sinais, sussurros, entregas ----------
 export function postarOnline(msg) {
   const mid = NUVEM.mesa?.id; if (!mid) return false;
@@ -608,6 +689,8 @@ export function sussurrar(paraUid, texto, extra = {}) {
 export function entregar(paraUid, titulo, texto, img) {
   return sussurrar(paraUid, texto, { tipo: 'entrega', titulo, img: img || '' });
 }
+// Rolagem secreta: vai para o mestre; a do próprio mestre fica só com ele. Os outros aparelhos nunca recebem.
+export const postarSecreto = (msg) => sussurrar(NUVEM.mesa.mestre, '', msg);
 export function enviarSinal(x, y) { postarOnline({ tipo: 'sinal', x, y, autor: estado.jogador || NUVEM.user?.nome }); }
 
 // mesas/{mid}/estado/som { j }: música, ambiente, volumes e os últimos efeitos (js/som.js)

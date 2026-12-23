@@ -32,13 +32,18 @@ export const estado = carregar();
 let agendado = null;
 export function salvar() {
   clearTimeout(agendado);
-  agendado = setTimeout(() => {
-    try {
-      localStorage.setItem(CHAVE, JSON.stringify(estado));
-    } catch (e) {
-      ouvintes.forEach(f => f({ tipo: 'erro-salvar', erro: e }));
-    }
-  }, 150);
+  agendado = setTimeout(salvarJa, 150);
+}
+// grava na hora; devolve false se não coube no aparelho
+export function salvarJa() {
+  clearTimeout(agendado);
+  try {
+    localStorage.setItem(CHAVE, JSON.stringify(estado));
+    return true;
+  } catch (e) {
+    ouvintes.forEach(f => f({ tipo: 'erro-salvar', erro: e }));
+    return false;
+  }
 }
 
 export function mudou(oque) {

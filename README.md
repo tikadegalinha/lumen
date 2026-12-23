@@ -9,7 +9,7 @@ Mesa virtual de RPG que funciona com qualquer sistema. O Lumen não conhece nenh
 * **Windows (.exe) e Android (.apk):** baixe em [Releases > Última versão](https://github.com/tikadegalinha/lumen/releases/tag/ultima-versao). Os dois abrem o site publicado, então se atualizam sozinhos. Sem internet, usam a última versão baixada.
 * **iPhone e iPad:** abra o site no Safari, toque em Compartilhar e depois em **Adicionar à Tela de Início**.
 
-Os apps são gerados pelo GitHub Actions (workflow *Apps*). Ele roda sozinho quando a parte nativa muda, ou pelo botão *Run workflow*.
+Os apps são gerados pelo GitHub Actions (workflow *Apps*). Por enquanto ele só roda pelo botão *Run workflow*. Para o APK novo instalar por cima do antigo, a assinatura precisa ser sempre a mesma: o dono do repositório guarda a chave no segredo `ANDROID_KEYSTORE_B64` (Settings › Secrets and variables › Actions). Sem ele, cada APK sai com uma assinatura diferente.
 
 ## Como usar
 
@@ -21,8 +21,14 @@ Abra o site, escolha o pacote na aba **Pacotes** e crie personagens na aba **Per
 * **Mapas com paredes:** em **Mapa › Importar mapa com paredes**, o mestre abre um arquivo Universal VTT (`.dd2vtt`, `.uvtt` ou `.df2vtt`, até 100×100 casas) e a imagem, as paredes, as portas e as luzes entram prontas. Janelas entram como portas abertas, que deixam ver através.
 * **Chat:** `/r 1d20+5`, `/r 4d6kh3`, `/r 2d6!`, `/r 6d10>=7`, `/r d%`, `/r 4dF`, `/r 2d[0,1,1,2]`. Use `#` para dar nome: `/r 1d20+3 # Ataque`. Escolhendo um personagem em "falar como", dá para usar os campos da ficha: `/r 1d20+{mod_forca}`.
 * **Som:** o botão 🔊 do topo abre músicas, ambientes e efeitos. Numa mesa online, todos ouvem o que o mestre toca, e cada pessoa ajusta ou silencia o volume só para si. Os sons ficam em `sons/`; `node scripts/gerar-sons.mjs` (com o ffmpeg instalado) gera tudo de novo.
+* **Rolagem secreta:** numa mesa online, o botão **🔒 Secreta** (junto dos dados) manda as rolagens só para o mestre; as do mestre ficam só com ele. Vale também para fichas, atalhos, tabelas e ataques, até desligar. `/rs 1d20+5` faz uma só. Os outros aparelhos não recebem o resultado (num ataque, a vida do alvo muda para todos).
+* **Aviso de vez:** numa mesa online, quando a vez no combate chega a você, o Lumen toca um sino, vibra e avisa na tela. O mestre é avisado na vez das criaturas quando outra pessoa passa a vez. Dá para desligar e testar no botão 🔊. O iPhone não deixa sites vibrarem, e com a tela apagada ou o Lumen fechado não há aviso.
+* **Dados 3D:** os dados rolam pela mesa e todos veem o mesmo resultado cair. O botão **Dados 3D**, no chat, liga e desliga só no aparelho de cada um. Quem pede menos movimento no sistema começa com eles desligados.
 * **Atalhos de rolagem:** o botão **★ Atalhos** (no chat ou na ficha) guarda em botões as rolagens que cada jogador mais usa, com dano se quiser. Ficam no personagem e vão com ele para a conta e para a mesa online; os de quem fala sem personagem ficam só no aparelho.
 * **Ficha em PDF:** o botão **PDF** no topo da ficha baixa um arquivo para imprimir ou guardar, em qualquer sistema. O app de Android não salva arquivos: nele, abra o site no Chrome.
+* **Subir de nível:** nos sistemas que têm nível, o botão no topo da ficha abre um guia: ele mostra o que a classe ganha, pede as escolhas, mostra o antes e o depois e só então muda a ficha. **Desfazer nível** volta a ficha e mantém o que você mudou depois.
+* **Tela inicial:** o Lumen abre nela, com as últimas fichas e os caminhos principais. A opção **Abrir o Lumen nesta tela inicial**, no fim dela, faz o app abrir direto na mesa; o botão **Início** traz a tela de volta.
+* **Atualizar:** o botão **↻ Atualizar** fica sempre no topo e na tela inicial. Ele acende quando sai uma versão nova, e só recarrega quando alguém toca nele. Fichas, mapa e conta ficam, e quem está numa mesa online volta para ela. Vale também para os apps de Windows e Android.
 
 ## Dados aceitos
 
@@ -50,6 +56,27 @@ Veja [`packs/exemplo-d20.json`](packs/exemplo-d20.json). Resumo:
 * `condicoes`, `combate`, `compendio` (`itens`, `magias`, `monstros`)
 
 Funções nas fórmulas: `floor`, `ceil`, `round`, `abs`, `min`, `max`, `if(cond, a, b)`.
+
+### Subida de nível (opcional)
+
+A chave `nivel` liga o guia de subida de nível. Sem ela, o botão não aparece. Exemplos: `exemplo-d20.json` (o mais simples), `orc-3acoes.json`, `dnd5e-srd.json` (classes) e `fabula-ultima.json` (nível por classe).
+
+* `campo`: o atributo que guarda o nível. `maximo`: o último nível. `fonte`: crédito mostrado no fim do guia
+* `experiencia`: `{ campo, custo }` desconta pontos ao subir
+* `classe` e `classes`: o atributo da classe e, por nome, `dado` (de vida), `niveis` (`{ "2": [{ nome, texto, mudancas, limites }] }`), `subclasse`, `tabela` e `magia` (`{ "Fúrias": { "1": 2, "3": 3 } }` quer dizer 2 até o nível 2 e 3 do nível 3 em diante)
+* `multiclasse`: para sistemas em que cada classe tem o próprio nível
+* `passos`: o que o guia pergunta, em ordem. Todos aceitam `titulo`, `texto`, `niveis` (só nesses), `niveis_por` (outra lista por classe) e `so` (`{ "especie": ["Elfo"] }`)
+
+| `tipo` | O que faz |
+|---|---|
+| `texto` | só explica; com `campo` e `linha`, anota na ficha |
+| `caracteristicas`, `subclasse`, `numeros` | mostram e anotam o que está em `classes` |
+| `somar` | distribui `pontos` entre `campos`, com `valor`, `por_campo` e `limite` (número ou fórmula com `nivel`) |
+| `anotar`, `linhas` | a pessoa escolhe ou escreve, e o texto vai para `campo` |
+| `vida` | valor fixo, dado rolado ou digitado, mais o campo de `soma` |
+| `classe`, `poder`, `dominio` | usam `multiclasse` e o compêndio |
+
+O que o guia muda sozinho: o nível, os campos escolhidos e os recursos, que sobem o mesmo tanto que o máximo.
 
 ## Sugestões e erros
 

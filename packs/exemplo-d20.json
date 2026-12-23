@@ -16,6 +16,17 @@
     "tamanho": 1.5,
     "unidade": "m"
   },
+  "nivel": {
+    "campo": "nivel",
+    "maximo": 20,
+    "passos": [
+      {
+        "tipo": "texto",
+        "titulo": "O que muda",
+        "texto": "Neste sistema, subir de nível aumenta a Vida. O Foco cresce nos níveis pares e o Treino nos níveis 5, 9, 13 e 17. A ficha calcula tudo sozinha."
+      }
+    ]
+  },
   "ficha": {
     "atributos": [
       {

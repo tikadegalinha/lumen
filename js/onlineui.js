@@ -97,7 +97,7 @@ export function iniciarOnline(D) {
         const na = (p.mesas || []).includes(m.id);
         return `<li><span class="nome">${esc(p.nome)}</span><button class="${na ? 'ligado' : ''}" data-levar="${esc(p.id)}">${na ? 'Na mesa ✓' : 'Levar para a mesa'}</button></li>`;
       }).join('') || '<li class="ajuda">Crie um personagem na aba Fichas.</li>'}</ul>
-      <p class="ajuda">Ficha levada para a mesa aparece para o mestre e muda ao vivo. Sussurros: <code>/w Nome mensagem</code> no chat.</p>`;
+      <p class="ajuda">Ficha levada para a mesa aparece para o mestre e muda ao vivo. Sussurros: <code>/w Nome mensagem</code> no chat. O botão <b>🔒 Secreta</b>, junto dos dados, esconde suas rolagens dos outros jogadores.</p>`;
   }
 
   el.addEventListener('click', (e) => {
