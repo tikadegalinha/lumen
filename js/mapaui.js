@@ -18,6 +18,8 @@ export function iniciarMapa(D) {
   if (!Array.isArray(estado.cenas)) estado.cenas = [];
   if (typeof estado.notas !== 'string') estado.notas = '';
 
+  // nome para o chat: numa mesa online, o de um token escondido não aparece
+  const nomeNoChat = (t) => D.nomePublico?.(t) || t.nome;
   const personagem = (id) => estado.personagens.find(p => p.id === id);
 
   // recurso de vida: o pacote pode dizer qual é (combate.vida); senão, o primeiro recurso da ficha
@@ -311,7 +313,7 @@ export function iniciarMapa(D) {
       <label>Aura<div class="chips">${[0, 1, 2, 3, 4, 6].map(n => `<button class="chip ${(t.aura?.r || 0) === n ? 'ligado' : ''}" data-tk-aura="${n}">${n ? n + (n === 1 ? ' casa' : ' casas') : 'Sem aura'}</button>`).join('')}</div></label>
       ${t.aura?.r ? `<div class="linha"><label class="caixa"><input type="checkbox" data-tk-luz ${t.aura.luz ? 'checked' : ''}> É luz (tocha, lanterna)</label>
         <input type="color" data-tk-aura-cor value="${esc(t.aura.cor || '#ffd34d')}" aria-label="Cor da aura"></div>` : ''}
-      <label class="caixa"><input type="checkbox" data-tkc="oculto" ${t.oculto ? 'checked' : ''}> Esconder dos jogadores</label>
+      ${D.jogador?.() ? '' : `<label class="caixa"><input type="checkbox" data-tkc="oculto" ${t.oculto ? 'checked' : ''}> Esconder dos jogadores</label>`}
       ${outro ? `<p class="ajuda">Cobertura até ${esc(outro.nome)}: <b>${({ nenhuma: 'nenhuma', meia: 'meia', tres_quartos: 'três quartos', total: 'total' })[cobertura(t, outro, paredesDe(estado.mesa.des))]}</b></p>` : ''}
       ${ataquesDe(t).length ? `<label>Atacar<div class="chips">${ataquesDe(t).map((a, i) => `<button class="chip" data-tk-atk="${i}" title="${esc(a.ataque)}${a.dano ? ' · dano ' + esc(a.dano) : ''}${a.alcance ? ' · ' + a.alcance + ' m' : ''}">${esc(a.nome)}${a.municao && p ? ` (${p.municao?.[a.municao] ?? 0})` : ''}</button>`).join('')}</div></label>` : ''}
       <div class="linha">${p ? '<button data-tk="ficha">Abrir ficha</button>' : ''}<button data-tk="combate">Pôr no combate</button><button class="perigo" data-tk="remover">Tirar</button></div>`;
@@ -324,7 +326,7 @@ export function iniciarMapa(D) {
     const novo = Math.max(0, Math.min(v.max, v.atual + delta));
     if (p) { const rec = recursoVida(D.pacoteDe(p)); p.recursos[rec.id] = novo; mudou('personagens'); }
     else { t.pv = novo; mudou('mesa'); }
-    D.postar({ tipo: 'sistema', texto: `${t.nome} ${delta < 0 ? 'levou ' + -delta + ' de dano' : 'recuperou ' + delta} (${novo}/${v.max})${novo === 0 ? ' e caiu!' : ''}` });
+    D.postar({ tipo: 'sistema', texto: `${nomeNoChat(t)} ${delta < 0 ? 'levou ' + -delta + ' de dano' : 'recuperou ' + delta} (${novo}/${v.max})${novo === 0 ? ' e caiu!' : ''}` });
   }
   function alternarCond(t, id, forcar) {
     const p = t.cid && personagem(t.cid), alvo = p || t;
@@ -428,7 +430,7 @@ export function iniciarMapa(D) {
         danoFinal = final;
       } catch (e) { resultado = 'Acertou, mas o dano não rolou: ' + e.message; }
     } else resultado = acertou ? 'Acertou.' : falha ? 'Falha crítica.' : `Errou${defesa !== null ? ` (defesa ${defesa})` : ''}.`;
-    D.postar({ tipo: 'rolagem', autor: a.nome, rotulo: `${atk.nome} em ${alvo.nome}${cob !== 'nenhuma' ? ' · cobertura ' + ({ meia: 'meia', tres_quartos: 'três quartos' })[cob] : ''}`,
+    D.postar({ tipo: 'rolagem', autor: nomeNoChat(a), rotulo: `${atk.nome} em ${nomeNoChat(alvo)}${cob !== 'nenhuma' ? ' · cobertura ' + ({ meia: 'meia', tres_quartos: 'três quartos' })[cob] : ''}`,
       expressao: atk.ataque, total: ra.total, detalhes: [...detalhes, resultado], marca: critico ? 'critico' : acertou ? '' : 'falha' });
     if (danoFinal !== null && vidaDoToken(alvo)) aplicarVida(alvo, -danoFinal);
     mudou('personagens'); mudou('mesa');
@@ -480,7 +482,7 @@ export function iniciarMapa(D) {
     const b = e.target.closest('button'); if (!b) return;
     const cb = CB(), d = b.dataset;
     if (d.c === 'todos') estado.mesa.tokens.filter(t => !t.oculto || true).forEach(entrarNoCombate);
-    if (d.c === 'rolar') { cb.parts.forEach(p => { if (p.ini == null) rolarIniciativa(p); }); ordenar(); D.postar({ tipo: 'sistema', texto: 'Iniciativa: ' + cb.parts.map(p => `${p.nome} ${p.ini}`).join(', ') }); }
+    if (d.c === 'rolar') { cb.parts.forEach(p => { if (p.ini == null) rolarIniciativa(p); }); ordenar(); D.postar({ tipo: 'sistema', texto: 'Iniciativa: ' + cb.parts.map(p => `${nomeNaVez(p)} ${p.ini}`).join(', ') }); }
     if (d.c === 'comecar') { cb.parts.forEach(p => { if (p.ini == null) rolarIniciativa(p); }); ordenar(); cb.ativo = true; cb.rodada = 1; cb.vez = 0; anunciarVez(); }
     if (d.c === 'proximo' && cb.parts.length) { cb.vez++; if (cb.vez >= cb.parts.length) { cb.vez = 0; cb.rodada++; } anunciarVez(); }
     if (d.c === 'fim') { cb.ativo = false; cb.parts = []; cb.vez = 0; cb.rodada = 1; D.postar({ tipo: 'sistema', texto: 'Fim do combate.' }); }
@@ -488,9 +490,10 @@ export function iniciarMapa(D) {
     if (d.cSel) { mesa.selecionar([d.cSel]); return; }
     mudou('combate');
   }
+  const nomeNaVez = (p) => { const t = estado.mesa.tokens.find(x => x.id === p.tid); return t?.oculto ? nomeNoChat(t) : p.nome; };
   function anunciarVez() {
     const p = CB().parts[CB().vez]; if (!p) return;
-    D.postar({ tipo: 'sistema', texto: `Rodada ${CB().rodada}: vez de ${p.nome}.` });
+    D.postar({ tipo: 'sistema', texto: `Rodada ${CB().rodada}: vez de ${nomeNaVez(p)}.` });
     if (p.tid) mesa.selecionar([p.tid]);
   }
   $('#aba-combate').addEventListener('click', acaoCombate);
