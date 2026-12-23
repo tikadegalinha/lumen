@@ -161,6 +161,40 @@ input:focus, select:focus, textarea:focus, button:focus-visible { outline: 2px s
 .condicoes { display: flex; flex-wrap: wrap; gap: 6px; }
 .chip { border-radius: 999px; padding: 3px 10px; font-size: 12px; }
 .chip.ligado { background: var(--luz); color: #1a1405; border-color: var(--luz); }
+/* subida de nível: faixa na ficha e guia passo a passo */
+.ficha-nivel { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.ficha-nivel strong { margin-right: auto; }
+.guia-nivel h3 { margin: 0 0 6px; font-size: 16px; }
+.guia-nivel p { margin: 0 0 10px; }
+.guia-nivel .rot { margin-bottom: 10px; }
+.nv-progresso { display: flex; gap: 4px; margin-bottom: 14px; }
+.nv-progresso i { flex: 1; height: 4px; border-radius: 2px; background: var(--fundo-3); }
+.nv-progresso i.ligado { background: var(--luz); }
+.nv-itens { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 8px; }
+.nv-itens li, .nv-falta { padding: 8px 10px; border-radius: var(--raio); background: var(--fundo-3); }
+.nv-itens span, .nv-opcao span { display: block; color: var(--texto-2); font-size: 13px; font-weight: 400; white-space: pre-line; }
+.nv-opcoes { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.nv-opcoes.coluna { display: grid; }
+.nv-opcao { flex: 1 1 140px; padding: 9px 12px; text-align: left; }
+.nv-opcao.ligado { border-color: var(--luz); box-shadow: inset 0 0 0 1px var(--luz); }
+.nv-pontos { display: grid; gap: 6px; margin-bottom: 10px; }
+.nv-pontos > div { display: flex; align-items: center; gap: 8px; padding: 4px 4px 4px 10px; border-radius: var(--raio); background: var(--fundo-3); }
+.nv-pontos span { flex: 1; min-width: 0; }
+.nv-pontos .ligado output { color: var(--luz); font-weight: 700; }
+.nv-pontos button { width: 40px; height: 36px; padding: 0; font-size: 18px; }
+.nv-novo { display: flex; gap: 8px; margin: 10px 0; }
+.nv-novo input { flex: 1; min-width: 0; }
+.nv-falta { margin: 0 0 12px; border-left: 3px solid var(--luz); }
+.nv-falta ul { margin: 6px 0 0; padding-left: 18px; display: grid; gap: 6px; }
+.nv-resumo { margin: 0 0 12px; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 8px 12px; }
+.nv-resumo dt { color: var(--texto-2); }
+.nv-resumo dd { margin: 0; overflow-wrap: anywhere; }
+.nv-resumo ins, .nv-resumo del { display: block; text-decoration: none; font-size: 13px; }
+.nv-resumo ins::before { content: '+ '; color: var(--luz); }
+.nv-resumo del { color: var(--texto-2); text-decoration: line-through; }
+.guia-nivel details { margin-bottom: 10px; }
+.guia-nivel summary { cursor: pointer; padding: 8px 0; }
+.nv-acoes { justify-content: flex-end; position: sticky; bottom: -16px; margin: 0 -16px; padding: 10px 16px 16px; background: var(--fundo-2); }
 .ficha textarea { width: 100%; min-height: 80px; resize: vertical; }
 
 .aviso {

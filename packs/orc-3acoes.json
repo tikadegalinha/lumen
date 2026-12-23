@@ -17,6 +17,80 @@
     "unidade": "m",
     "diagonal": "1-2-1"
   },
+  "nivel": {
+    "campo": "nivel",
+    "maximo": 20,
+    "classe": "classe",
+    "fonte": "Progressão geral do Pathfinder Player Core (Licença ORC), resumida pelo Lumen. As características próprias de cada classe não estão no pacote: siga a tabela da sua classe.",
+    "passos": [
+      {
+        "tipo": "anotar",
+        "titulo": "O que sua classe ganha",
+        "texto": "Veja na tabela da sua classe as características deste nível e anote aqui.",
+        "campo": "talentos",
+        "prefixo": "Característica",
+        "opcional": true
+      },
+      {
+        "tipo": "somar",
+        "titulo": "Proficiências da classe",
+        "texto": "Se a tabela da classe aumentar alguma proficiência neste nível, suba aqui: 2 treinado, 4 especialista, 6 mestre, 8 lendário. O nível já é somado sozinho.",
+        "campos": ["p_ca", "p_armas", "p_magia", "p_fort", "p_ref", "p_von", "p_percepcao"],
+        "pontos": 7,
+        "por_campo": 1,
+        "valor": 2,
+        "limite": 8,
+        "opcional": true
+      },
+      {
+        "tipo": "somar",
+        "titulo": "Melhorias de atributo",
+        "texto": "Escolha quatro atributos diferentes. Cada um aumenta 1. De +4 em diante, uma melhoria vale metade: a ficha anota a primeira metade e a segunda aumenta o atributo. Se a Inteligência aumentar, treine mais uma perícia.",
+        "niveis": [5, 10, 15, 20],
+        "campos": ["m_for", "m_des", "m_con", "m_int", "m_sab", "m_car"],
+        "pontos": 4,
+        "por_campo": 1,
+        "limite": 7,
+        "meia": { "a_partir": 4, "campo": "talentos", "texto": "Meia melhoria" }
+      },
+      {
+        "tipo": "somar",
+        "titulo": "Aumento de perícia",
+        "texto": "Suba uma perícia em um grau. Mestre (6) só a partir do nível 7, e lendário (8) a partir do 15.",
+        "niveis": [3, 5, 7, 9, 11, 13, 15, 17, 19],
+        "niveis_por": { "Ladino": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20] },
+        "campos": ["p_acrobacia", "p_arcanismo", "p_atletismo", "p_diplomacia", "p_dissimulacao", "p_furtividade", "p_intimidacao", "p_medicina", "p_natureza", "p_ocultismo", "p_performance", "p_religiao", "p_ladroagem", "p_sobrevivencia", "p_sociedade", "p_manufatura"],
+        "pontos": 1,
+        "por_campo": 1,
+        "valor": 2,
+        "limite": "if(nivel >= 15, 8, if(nivel >= 7, 6, 4))"
+      },
+      {
+        "tipo": "linhas",
+        "titulo": "Talentos novos",
+        "texto": "Escreva o nome de cada talento que você escolheu.",
+        "campo": "talentos",
+        "itens": [
+          { "rotulo": "Talento de classe", "niveis": [2, 4, 6, 8, 10, 12, 14, 16, 18, 20] },
+          {
+            "rotulo": "Talento de perícia",
+            "niveis": [2, 4, 6, 8, 10, 12, 14, 16, 18, 20],
+            "niveis_por": { "Ladino": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20] }
+          },
+          { "rotulo": "Talento geral", "niveis": [3, 7, 11, 15, 19] },
+          { "rotulo": "Talento de ancestralidade", "niveis": [5, 9, 13, 17] }
+        ]
+      },
+      {
+        "tipo": "anotar",
+        "titulo": "Magias novas",
+        "texto": "Se a sua classe ganhou magias ou espaços neste nível, anote aqui. Você pode pular.",
+        "so": { "classe": ["Bardo", "Clérigo", "Druida", "Mago", "Feiticeiro", "Bruxo"] },
+        "campo": "magias",
+        "opcional": true
+      }
+    ]
+  },
   "ficha": {
     "atributos": [
       {

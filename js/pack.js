@@ -1,6 +1,7 @@
 // Lumen: pacotes de sistema.
 // O app não conhece nenhum sistema: tudo vem de um pacote JSON.
 import { analisar, avaliar, variaveis, ErroDeRolagem } from './dice.js';
+import { errosDoNivel } from './nivel-regras.js';
 
 export const VERSAO_FORMATO = 1;
 
@@ -116,6 +117,9 @@ export function validarPacote(p) {
       if (t.secao && !(ficha.secoes || []).some(s => s.titulo === t.secao)) avisos.push(`tutorial, passo ${i + 1}: a seção "${t.secao}" não existe na ficha`);
     });
   }
+
+  // subida de nível (opcional): o guia só aparece nos pacotes que têm esta chave
+  if (p.nivel !== undefined) erros.push(...errosDoNivel(p.nivel, atributos, campos));
 
   if (p.dados?.padrao) { try { analisar(p.dados.padrao); } catch (e) { err(`dados.padrao: ${e.message}`); } }
   if (p.combate?.iniciativa) {

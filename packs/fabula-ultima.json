@@ -75,6 +75,62 @@
     "critico": "iguais && menor >= 6",
     "falha_critica": "iguais && maior == 1"
   },
+  "nivel": {
+    "campo": "nivel",
+    "maximo": 50,
+    "experiencia": { "campo": "exp", "custo": 10 },
+    "fonte": "Exige o Livro Básico de Fabula Ultima. Textos deste guia escritos com ajuda de inteligência artificial.",
+    "multiclasse": {
+      "vagas": [
+        { "classe": "classe1", "nivel": "classe1_nv", "op": "Classe 1" },
+        { "classe": "classe2", "nivel": "classe2_nv", "op": "Classe 2" },
+        { "classe": "classe3", "nivel": "classe3_nv", "op": "Classe 3" },
+        { "classe": "classe4", "nivel": "classe4_nv", "op": "Classe 4" }
+      ],
+      "secao": "classes",
+      "maximo": 10,
+      "abertas": 3,
+      "poderes": { "secao": "poderes", "campo": "poderes", "grau": "NP", "max": "np" },
+      "dominio": { "secao": "heroicos", "campo": "heroicos" },
+      "escolhas": [
+        {
+          "classes": ["Dançarino", "Floralista", "Invocador"],
+          "opcoes": [
+            { "nome": "+5 PV máximos", "mudancas": { "+pv_bonus": 5 } },
+            { "nome": "+5 PM máximos", "mudancas": { "+pm_bonus": 5 } }
+          ]
+        }
+      ]
+    },
+    "passos": [
+      {
+        "tipo": "classe",
+        "titulo": "Classe",
+        "texto": "Ponha o nível novo em uma classe que você já tem ou comece outra. Você pode ter até três classes abaixo do nível 10."
+      },
+      {
+        "tipo": "poder",
+        "titulo": "Poder de classe",
+        "texto": "Escolha um poder da classe: aprenda um novo ou aumente o NP de um que você já tem."
+      },
+      {
+        "tipo": "dominio",
+        "titulo": "Poder heroico",
+        "texto": "Você dominou a classe! Escolha um poder heroico cujos requisitos você cumpre."
+      },
+      {
+        "tipo": "somar",
+        "titulo": "Aumento de atributo",
+        "texto": "Aumente o dado básico de um atributo em um passo, até d12.",
+        "niveis": [20, 40],
+        "campos": ["des", "vig", "ast", "von"],
+        "pontos": 1,
+        "por_campo": 1,
+        "valor": 2,
+        "limite": 12
+      }
+    ]
+  },
   "ficha": {
     "atributos": [
       {
@@ -1460,19 +1516,23 @@
         "aplicar": {
           "Classe 1": {
             "classe1": "Gourmet",
-            "+classe1_nv": 1
+            "+classe1_nv": 1,
+            "+pi_bonus": 2
           },
           "Classe 2": {
             "classe2": "Gourmet",
-            "+classe2_nv": 1
+            "+classe2_nv": 1,
+            "+pi_bonus": 2
           },
           "Classe 3": {
             "classe3": "Gourmet",
-            "+classe3_nv": 1
+            "+classe3_nv": 1,
+            "+pi_bonus": 2
           },
           "Classe 4": {
             "classe4": "Gourmet",
-            "+classe4_nv": 1
+            "+classe4_nv": 1,
+            "+pi_bonus": 2
           }
         }
       },
