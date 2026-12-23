@@ -1,10 +1,11 @@
 // Lumen: painéis do mapa (montar o mapa, token selecionado, combate e opções das ferramentas).
 import { estado, mudou, novoId } from './store.js';
 import { criarMesa, normalizarMapa, CORES, CHAOS, FORMAS, DESENHO } from './mesa.js';
-import { escolherMapa, escolherImagem, reduzirImagem } from './biblioteca.js';
+import { escolherMapa, escolherImagem, imagemDeFundo, janela } from './biblioteca.js';
 import { calcularFicha } from './pack.js';
 import { rolar, avaliar, descrever, contextoDados } from './dice.js';
 import { cobertura, paredesDe } from './visao.js';
+import { lerMapaVtt, desenhosDoVtt, MAX_CASAS } from './uvtt.js';
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -138,6 +139,9 @@ export function iniciarMapa(D) {
   });
 
   // ---------- montar o mapa ----------
+  // paredes e luzes que vieram com um mapa não servem para outra imagem
+  const semImportados = (des) => des.filter(d => !d.i);
+  const trazerTokens = (C) => C.tokens.forEach(t => { t.x = Math.max(0, Math.min(t.x, C.cols - (t.tam || 1))); t.y = Math.max(0, Math.min(t.y, C.rows - (t.tam || 1))); });
   function renderMontar() {
     const C = estado.mesa, R = Number(C.visR) || 0, met = (n) => (n * C.m).toLocaleString('pt-BR');
     const naoNoMapa = estado.personagens.filter(p => !C.tokens.some(t => t.cid === p.id));
@@ -151,14 +155,15 @@ export function iniciarMapa(D) {
         <p class="ajuda">Heróis entram pela esquerda e inimigos pela direita.</p></section>
 
       <section class="bloco"><h3>Cenário</h3>
-        <div class="linha-acoes"><button class="primario" data-m="mapa-pronto">Escolher mapa pronto</button><button data-m="mapa-meu">Usar imagem minha</button>
+        <div class="linha-acoes"><button class="primario" data-m="mapa-pronto">Escolher mapa pronto</button><button data-m="mapa-meu">Usar imagem minha</button><button data-m="mapa-vtt">Importar mapa com paredes</button>
         ${C.fundo ? '<button data-m="tirar-fundo">Tirar imagem</button>' : ''}</div>
         ${C.fundoNome ? `<p class="ajuda">Agora: ${esc(C.fundoNome)}</p>` : ''}
+        <p class="ajuda">O mapa com paredes é um arquivo .dd2vtt, .uvtt ou .df2vtt, que programas como Dungeondraft, DungeonFog e Arkenforge exportam. Paredes, portas e luzes entram prontas.</p>
         <label class="rot">Chão sem imagem</label>
         <div class="chips">${Object.entries(CHAOS).map(([k, [l]]) => `<button class="chip ${C.tex === k ? 'ligado' : ''}" data-tex="${k}">${l}</button>`).join('')}</div>
         <div class="tres">
-          <label class="rot">Colunas<input type="number" min="5" max="60" data-cfg="cols" value="${C.cols}"></label>
-          <label class="rot">Linhas<input type="number" min="5" max="60" data-cfg="rows" value="${C.rows}"></label>
+          <label class="rot">Colunas<input type="number" min="5" max="${MAX_CASAS}" data-cfg="cols" value="${C.cols}"></label>
+          <label class="rot">Linhas<input type="number" min="5" max="${MAX_CASAS}" data-cfg="rows" value="${C.rows}"></label>
           <label class="rot">Metros por casa<input type="number" min="0.1" step="0.5" data-cfg="m" value="${C.m}"></label>
         </div></section>
 
@@ -193,8 +198,9 @@ export function iniciarMapa(D) {
     }
     if (d.m === 'avulso') escolherImagem((src) => { const t = mesa.adicionarToken({ nome: 'Token', img: src }); mesa.selecionar([t.id]); });
     if (d.m === 'manual') { $('[data-aba="compendio"]').click(); D.avisar('Use "Colocar no mapa" num monstro do manual'); }
-    if (d.m === 'mapa-pronto') escolherMapa((m) => { Object.assign(C, { fundo: m.arquivo, fundoNome: m.nome, cols: m.cols, rows: m.rows, nv: '' }); mudou('mesa'); mesa.enquadrar(); });
+    if (d.m === 'mapa-pronto') escolherMapa((m) => { Object.assign(C, { fundo: m.arquivo, fundoNome: m.nome, cols: m.cols, rows: m.rows, nv: '', des: semImportados(C.des) }); mudou('mesa'); mesa.enquadrar(); });
     if (d.m === 'mapa-meu') $('#arquivo-fundo').click();
+    if (d.m === 'mapa-vtt') $('#arquivo-vtt').click();
     if (d.m === 'tirar-fundo') { C.fundo = ''; C.fundoNome = ''; mudou('mesa'); }
     if (d.tex) { C.tex = d.tex; mudou('mesa'); }
     if (d.vis) { C.vis = d.vis !== 'off'; C.visR = d.vis === 'escuro' ? (Number(C.visR) || 3) : 0; mudou('mesa'); }
@@ -213,19 +219,54 @@ export function iniciarMapa(D) {
     const k = e.target.dataset.cfg; if (!k) return;
     const C = estado.mesa;
     let v = Number(e.target.value);
-    if (k === 'm') v = Math.max(0.1, v || 1.5); else v = Math.max(5, Math.min(60, Math.round(v) || 20));
+    if (k === 'm') v = Math.max(0.1, v || 1.5); else v = Math.max(5, Math.min(MAX_CASAS, Math.round(v) || 20));
     C[k] = v;
-    if (k !== 'm') { C.nv = ''; C.tokens.forEach(t => { t.x = Math.min(t.x, C.cols - (t.tam || 1)); t.y = Math.min(t.y, C.rows - (t.tam || 1)); }); mesa.enquadrar(); }
+    if (k !== 'm') { C.nv = ''; trazerTokens(C); mesa.enquadrar(); }
     mudou('mesa');
   });
   $('#aba-montar').addEventListener('input', (e) => { if (e.target.id === 'notas-mestre') { estado.notas = e.target.value; mudou('notas'); } });
   $('#arquivo-fundo').addEventListener('change', async (e) => {
     const arq = e.target.files[0]; e.target.value = '';
     if (!arq) return;
-    const src = await reduzirImagem(arq, 2000, 'image/jpeg', 0.8);
-    Object.assign(estado.mesa, { fundo: src, fundoNome: arq.name, nv: '' });
+    const src = await imagemDeFundo(arq);
+    Object.assign(estado.mesa, { fundo: src, fundoNome: arq.name, nv: '', des: semImportados(estado.mesa.des) });
     mudou('mesa'); mesa.enquadrar();
   });
+
+  // ---------- mapa com paredes (Universal VTT) ----------
+  $('#arquivo-vtt').addEventListener('change', async (e) => {
+    const arq = e.target.files[0]; e.target.value = '';
+    if (!arq) return;
+    D.avisar('Lendo o mapa…');
+    let m, src = '';
+    try { m = lerMapaVtt(await arq.text()); } catch (x) { D.avisar(x.message); return; }
+    try {
+      if (m.imagem) src = await imagemDeFundo(new Blob([Uint8Array.from(atob(m.imagem), c => c.charCodeAt(0))]));
+    } catch { D.avisar('Não deu para abrir a imagem desse mapa. Exporte de novo com uma imagem menor.'); return; }
+    confirmarVtt(m, src, arq.name.replace(/\.[^.]+$/, ''));
+  });
+  function confirmarVtt(m, src, nome) {
+    const n = (q, um, varios) => `${q} ${q === 1 ? um : varios}`;
+    const vis = !m.paredes.length && !m.objetos.length ? 'off' : m.escuro ? 'escuro' : 'claro';
+    const j = janela(`<div class="janela-topo"><h2>Importar mapa</h2><button data-fechar-janela aria-label="Fechar">✕</button></div>
+      ${src ? `<img src="${src}" alt="" style="display:block;max-width:100%;max-height:38vh;margin:0 auto 10px">` : '<p class="ajuda">Esse arquivo veio sem imagem. As paredes aparecem sobre o chão.</p>'}
+      <p id="vtt-resumo"><b>${esc(nome)}</b><br>${m.cols}×${m.rows} casas, ${n(m.paredes.length + m.objetos.length, 'trecho de parede', 'trechos de parede')}, ${n(m.portas.length, 'porta ou janela', 'portas e janelas')} e ${n(m.luzes.length, 'luz', 'luzes')}.</p>
+      ${m.reduzido ? '<p class="ajuda">O mapa tem paredes demais. As menores ficaram de fora.</p>' : ''}
+      ${m.objetos.length ? '<label class="caixa"><input type="checkbox" id="vtt-objetos" checked> Móveis e objetos também bloqueiam a visão</label>' : ''}
+      <label class="rot">O que os jogadores veem<select id="vtt-visao">
+        ${[['off', 'O mapa inteiro'], ['claro', 'Só o que os heróis enxergam, em lugar claro'], ['escuro', 'Só o que os heróis enxergam, em lugar escuro']].map(([v, l]) => `<option value="${v}" ${v === vis ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
+      <p class="ajuda">Os tokens continuam no mapa. A imagem, as paredes e os desenhos de agora são trocados. Para não perder, guarde a cena antes.</p>
+      <div class="linha-acoes"><button class="primario" id="vtt-usar">Usar este mapa</button><button data-fechar-janela>Cancelar</button></div>`, { largura: 560 });
+    j.el.querySelector('#vtt-usar').addEventListener('click', () => {
+      const v = j.el.querySelector('#vtt-visao').value, C = estado.mesa;
+      Object.assign(C, {
+        cols: m.cols, rows: m.rows, fundo: src, fundoNome: nome, nv: '', vis: v !== 'off', visR: v === 'escuro' ? (Number(C.visR) || 3) : 0,
+        des: desenhosDoVtt(m, { objetos: j.el.querySelector('#vtt-objetos')?.checked }),
+      });
+      trazerTokens(C);
+      j.fechar(); mudou('mesa'); mesa.enquadrar(); D.avisar(`Mapa "${nome}" importado`);
+    });
+  }
 
   // ---------- token selecionado ----------
   function renderPainelToken() {

@@ -214,7 +214,7 @@ async function abrirMesa(id, levarMapaAtual = false) {
     aplicandoRemoto = false;
   };
   unsubMesa.push(F.onSnapshot(m(0, 'estado', 'mapa'), (d) => { if (!d.exists()) return; cfg = JSON.parse(d.data().j); if (d.metadata.hasPendingWrites) return; enviados.mapa = d.data().j; mapaPronto = true; montar(); }, erro));
-  unsubMesa.push(F.onSnapshot(m(0, 'estado', 'fundo'), (d) => { fundo = d.exists() ? d.data().src : ''; montar(); }, erro));
+  unsubMesa.push(F.onSnapshot(m(0, 'estado', 'fundo'), (d) => { fundo = d.exists() ? d.data().src : ''; if (!d.metadata.hasPendingWrites) montar(); }, erro));
   unsubMesa.push(F.onSnapshot(F.collection(db, 'mesas', id, 'tokens'), (q) => {
     // as mudanças deste aparelho também entram na lista, mas não redesenham (o mapa local já está certo)
     let deFora = false;
@@ -281,15 +281,17 @@ function juntarChat() {
 async function enviarMapa(forcar = false) {
   const mid = NUVEM.mesa?.id; if (!mid || !mapaPronto) return;
   const { tokens, ...cfg } = estado.mesa;
+  // As gravações saem na ordem, sem esperar uma pela outra: com o mapa antigo ainda na lista,
+  // qualquer novidade da mesa durante o envio da imagem desfaria a troca do mestre.
+  const lote = [];
   // imagem enviada (data URL) vai num documento separado
   const src = cfg.fundo?.startsWith('data:') ? cfg.fundo : '';
   if (src) cfg.fundo = '@nuvem';
-  if (souMestre() && (forcar === true || src !== enviados.fundo)) { enviados.fundo = src; await F.setDoc(F.doc(db, 'mesas', mid, 'estado', 'fundo'), { src }); }
+  if (souMestre() && (forcar === true || src !== enviados.fundo)) { enviados.fundo = src; lote.push(F.setDoc(F.doc(db, 'mesas', mid, 'estado', 'fundo'), { src })); }
   const j = JSON.stringify(cfg);
-  if (souMestre() && (forcar === true || j !== enviados.mapa)) { enviados.mapa = j; await F.setDoc(F.doc(db, 'mesas', mid, 'estado', 'mapa'), { j, em: Date.now() }); }
+  if (souMestre() && (forcar === true || j !== enviados.mapa)) { enviados.mapa = j; lote.push(F.setDoc(F.doc(db, 'mesas', mid, 'estado', 'mapa'), { j, em: Date.now() })); }
   // tokens: um documento por token, para que cada jogador mexa só no seu
   const ids = new Set();
-  const lote = [];
   for (const t of tokens) {
     ids.add(t.id);
     const tj = JSON.stringify(t);
