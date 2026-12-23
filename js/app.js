@@ -5,7 +5,7 @@ import { validarPacote, novoPersonagem, calcularFicha, secoesDaFicha, valorOpcao
 import { iniciarMapa } from './mapaui.js';
 import { escolherImagem } from './biblioteca.js';
 import { iniciarMestre } from './mestre.js';
-import { iniciarNuvem, NUVEM, aoMudarNuvem, souMestre, podeMexer, postarOnline, sussurrar, enviarSinal, levarFicha, apagarPersonagem, nomePublico } from './nuvem.js';
+import { iniciarNuvem, NUVEM, aoMudarNuvem, souMestre, podeMexer, postarOnline, sussurrar, enviarSinal, levarFicha, apagarPersonagem, nomePublico, baixarImagem } from './nuvem.js';
 import { iniciarOnline, mostrarEntrega } from './onlineui.js';
 import { iniciarMenu } from './menu.js';
 import { iniciarComeco } from './comeco.js';
@@ -665,7 +665,7 @@ const mapa = iniciarMapa({
   pacoteAtivo, pacoteDe, postar, rolarNoChat, abrirFicha, avisar, nomeJogador,
   jogador: souJogador,
   podeMexer: (t) => !online() || podeMexer(t),
-  nomePublico,
+  nomePublico, baixarImagem,
   aoSinal: (x, y) => { if (online()) enviarSinal(x, y); },
 });
 const mesa = mapa.mesa;
