@@ -134,7 +134,10 @@ export function iniciarOnline(D) {
   });
   el.addEventListener('submit', (e) => {
     e.preventDefault();
-    if (e.target.id === 'form-login') acao(() => entrarEmail($('#on-email').value.trim(), $('#on-senha').value), 'Conectado');
+    if (e.target.id === 'form-login') {
+      const email = $('#on-email').value.trim(), senha = $('#on-senha').value; // lidos já: a tela é refeita antes do login
+      acao(() => entrarEmail(email, senha), 'Conectado');
+    }
     if (e.target.id === 'form-criar') {
       const nome = $('#on-nome-mesa').value.trim(); if (!nome) return;
       acao(async () => { const id = await criarMesa(nome, estado.pacoteAtivo); D.avisar(`Mesa criada. Código ${id}`); });
