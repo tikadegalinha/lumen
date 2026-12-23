@@ -256,7 +256,7 @@ function rolarDado(d, rng, vars = {}) {
     }
   } else total = mantidos.reduce((s, x) => s + x.v, 0);
   if (!dados.length) total = 0;
-  return { notacao: d.texto, dados, total, sucessos: !!d.sucesso, fate: d.faces.length === 3 && d.faces[0] === -1 };
+  return { notacao: d.texto, faces: d.faces, dados, total, sucessos: !!d.sucesso, fate: d.faces.length === 3 && d.faces[0] === -1 };
 }
 
 const FUNCOES = {

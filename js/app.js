@@ -10,6 +10,7 @@ import { iniciarOnline, mostrarEntrega } from './onlineui.js';
 import { iniciarMenu } from './menu.js';
 import { iniciarComeco } from './comeco.js';
 import { iniciarSom } from './som.js';
+import { iniciarDados3d, codificar } from './dados3d.js';
 import { atalhosDe, htmlAtalhos, editarAtalhos } from './atalhos.js';
 import { baixarFichaPdf } from './fichapdf.js';
 import { PACOTE_DEMO, entrarDemo, sairDemo } from './demo.js';
@@ -24,6 +25,7 @@ let pacotes = {};       // id -> pacote
 const embutidos = {};
 let fichaAberta = null; // id do personagem
 let painelOnline = null;
+let dados3d = null;     // dados que rolam pela mesa
 let comeco = null;      // abas de quem é novo e guia da demonstração
 
 // ---------- Pacotes ----------
@@ -142,7 +144,7 @@ function rolarNoChat(expressao, rotulo, personagem, extra = {}) {
     }
     postar({
       tipo: 'rolagem', autor: personagem?.nome || nomeJogador(), rotulo: rotulo || '', expressao,
-      total: r.total, detalhes: r.rolagens.map(descrever), marca,
+      total: r.total, detalhes: r.rolagens.map(descrever), marca, dados3d: codificar(r.rolagens),
     });
     return { ...ctx, critico: marca === 'critico' ? 1 : 0 };
   } catch (e) {
@@ -158,7 +160,10 @@ function varsDoAtaque(c) {
 function renderChat() {
   const caixa = $('#chat-mensagens');
   const noFim = caixa.scrollHeight - caixa.scrollTop - caixa.clientHeight < 40;
-  caixa.innerHTML = estado.chat.map(m => {
+  // o que veio depois de uma rolagem que ainda está no ar ("levou 8 de dano") espera os dados caírem
+  const noAr = estado.chat.findIndex(m => dados3d?.rolando(m));
+  caixa.innerHTML = estado.chat.map((m, i) => {
+    if (noAr >= 0 && i > noAr && m.tipo === 'sistema') return '';
     const hora = new Date(m.hora).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
     if (m.tipo === 'sistema') return `<div class="msg sistema">${esc(m.texto)}</div>`;
     if (m.privado) {
@@ -167,6 +172,7 @@ function renderChat() {
       return `<div class="msg privado"><span class="hora">${hora}</span><div class="autor">${esc(cab)}</div>
         ${m.tipo === 'entrega' ? `<b>${esc(m.titulo)}</b> <button class="chip" data-ver-entrega="${esc(m.id)}">Ver</button>${m.texto ? '<br>' : ''}` : ''}${esc(m.texto)}</div>`;
     }
+    if (dados3d?.rolando(m)) return `<div class="msg rolagem rolando"><span class="hora">${hora}</span><div class="autor">${esc(m.autor)}</div><div class="rotulo">${esc(m.rotulo || m.expressao)} · rolando…</div></div>`;
     if (m.tipo === 'rolagem') {
       const det = m.detalhes.map(d => esc(d).replace(/~([^~]+)~/g, '<s>$1</s>')).join('<br>');
       return `<div class="msg rolagem ${m.marca || ''}">
@@ -250,8 +256,10 @@ $('#chat-mensagens').addEventListener('click', (e) => {
 });
 
 $('#dados-rapidos').innerHTML = ['d4', 'd6', 'd8', 'd10', 'd12', 'd20', 'd%', '4dF']
-  .map(d => `<button data-dado="${d}">${d}</button>`).join('') + '<button data-dado="limpar" title="Limpar o chat">🧹</button><button id="btn-atalhos" title="Criar e mudar seus atalhos de rolagem">★ Atalhos</button>';
+  .map(d => `<button data-dado="${d}">${d}</button>`).join('') + '<button data-dado="limpar" title="Limpar o chat">🧹</button><button id="btn-atalhos" title="Criar e mudar seus atalhos de rolagem">★ Atalhos</button><button id="btn-dados3d" title="Ver os dados rolarem pela mesa, só neste aparelho">Dados 3D</button>';
 $('#btn-atalhos').addEventListener('click', () => abrirAtalhos(personagemFalando()));
+$('#btn-dados3d').addEventListener('click', () => avisar(dados3d.alternar() ? 'Dados 3D ligados neste aparelho' : 'Dados 3D desligados neste aparelho'));
+const renderBotao3d = () => $('#btn-dados3d').setAttribute('aria-pressed', dados3d.ligado());
 $('#dados-rapidos').addEventListener('click', (e) => {
   const d = e.target.dataset.dado;
   if (!d) return;
@@ -630,7 +638,10 @@ $('#btn-painel').addEventListener('click', () => mostrarPainel(!document.body.cl
 $('#nome-jogador').value = estado.jogador;
 $('#nome-jogador').addEventListener('change', (e) => { estado.jogador = e.target.value.trim(); mudou('jogador'); });
 
+dados3d = iniciarDados3d(); // antes do ouvir() de baixo: decide o que rola antes de o chat ser desenhado
+renderBotao3d();
 ouvir((ev) => {
+  if (ev.tipo === 'dados3d') renderBotao3d();
   if (ev.tipo === 'erro-salvar') { avisar('O navegador ficou sem espaço. Tente uma imagem de fundo menor.'); return; }
   if (ev.tipo === 'chat') renderChat();
   if (ev.tipo === 'pacote') { juntarPacotes(); renderPacotes(); renderCompendio(); renderFicha(); }
