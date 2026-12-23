@@ -22,7 +22,7 @@ export function normalizarMapa(m) {
   n.tokens = (m.tokens || []).map(t => ({
     id: t.id || novoId('t'), nome: t.nome || 'Token', x: t.x ?? t.c ?? 0, y: t.y ?? t.l ?? 0,
     tam: t.tam ?? t.tamanho ?? 1, img: t.img || '', cor: t.cor || CORES[0], cid: t.cid ?? t.personagemId ?? null,
-    lado: t.lado || 'neutro', oculto: !!t.oculto, aura: t.aura || null, condicoes: t.condicoes || [],
+    lado: t.lado || 'neutro', oculto: !!t.oculto, aura: t.aura || null, condicoes: t.condicoes || [], ...(t.dono ? { dono: t.dono } : {}),
     ...(t.pvMax ? { pv: t.pv, pvMax: t.pvMax } : {}), ...(t.ataque ? { ataque: t.ataque, dano: t.dano, defesa: t.defesa, armadura: t.armadura } : {}),
   }));
   if (!Array.isArray(n.des)) n.des = [];
@@ -524,6 +524,7 @@ export function criarMesa(canvas, op) {
     return t;
   }
   function removerTokens(ids) {
+    ids = ids.filter(id => { const t = tokenPorId(id); return t && pode(t); });
     const s = new Set(ids);
     C().tokens = tokens().filter(t => !s.has(t.id));
     ids.forEach(id => st.sel.delete(id));

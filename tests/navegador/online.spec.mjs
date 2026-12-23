@@ -1,0 +1,245 @@
+// Mesas online, com o app de verdade e o Firebase emulado neste computador.
+// Cada pessoa tem o próprio navegador, como numa mesa real.
+import { readFileSync } from 'node:fs';
+import {
+  test, expect, irPara, falar, novoPersonagem, naLista, porNoMapa, porCriatura, mapa, token, posicao, clicarCasa,
+  criarConta, entrarConta, criarMesa, entrarMesa, abrirMesa, esperarNuvem,
+} from './base.mjs';
+
+test.describe('conta', () => {
+  test('criar conta, sair e entrar de novo; senha errada é explicada', async ({ abrir }) => {
+    const p = await abrir({ online: true });
+    const email = await criarConta(p, 'Clara');
+    await p.locator('[data-on="sair"]').click();
+    await expect(p.locator('#form-login')).toBeVisible();
+    await entrarConta(p, email, 'senha-errada');
+    await expect(p.locator('#aviso')).toContainText('errad');
+    await entrarConta(p, email);
+    await expect(p.locator('.conta-topo')).toContainText('Clara');
+  });
+
+  test('o personagem criado num aparelho aparece no outro', async ({ abrir }) => {
+    const pc = await abrir({ online: true });
+    const email = await criarConta(pc, 'Davi');
+    await novoPersonagem(pc, 'Viajante');
+    await esperarNuvem(pc, 'Viajante');
+    const celular = await abrir({ online: true });
+    await entrarConta(celular, email);
+    await irPara(celular, 'personagens');
+    await expect(naLista(celular, 'Viajante')).toHaveCount(1);
+  });
+
+  test('personagem apagado num aparelho não volta pelo outro', async ({ abrir }) => {
+    const pc = await abrir({ online: true });
+    const email = await criarConta(pc, 'Davi');
+    await novoPersonagem(pc, 'Fantasma');
+    await esperarNuvem(pc, 'Fantasma');
+    const celular = await abrir({ online: true });
+    await entrarConta(celular, email);
+    await irPara(celular, 'personagens');
+    await expect(naLista(celular, 'Fantasma')).toHaveCount(1);
+    await naLista(pc, 'Fantasma').locator('[data-abrir]').click();
+    await pc.locator('#ficha [data-apagar]').click();
+    await pc.locator('#ficha [data-apagar]').click();
+    await expect(naLista(pc, 'Fantasma')).toHaveCount(0);
+    await expect(naLista(celular, 'Fantasma')).toHaveCount(0);
+    await novoPersonagem(celular, 'Novo'); // faz o outro aparelho gravar também
+    await expect(naLista(pc, 'Novo')).toHaveCount(1);
+    await expect(naLista(pc, 'Fantasma')).toHaveCount(0);
+  });
+});
+
+test.describe('entrar na mesa', () => {
+  test('pelo código: os dois se veem e o jogador não tem as ferramentas de mestre', async ({ abrir }) => {
+    const { mestre, codigo, pessoas: [bia] } = await abrirMesa(abrir, 'Bia');
+    expect(codigo).toMatch(/^[A-Z0-9]{6}$/);
+    await irPara(mestre, 'online');
+    await expect(mestre.locator('#aba-online')).toContainText('Bia');
+    await expect(bia.locator('#aba-online')).toContainText('Mestra');
+    await expect(bia.locator('.mesa-online')).toContainText('jogador');
+    for (const aba of ['montar', 'mestre']) await expect(bia.locator(`.abas [data-aba="${aba}"]`)).toBeHidden();
+    for (const modo of ['desenho', 'nevoa']) await expect(bia.locator(`.ferramentas [data-modo="${modo}"]`)).toBeHidden();
+    await expect(mestre.locator('.ferramentas [data-modo="desenho"]')).toBeVisible();
+  });
+
+  test('pelo link de convite', async ({ abrir }) => {
+    const { codigo } = await abrirMesa(abrir);
+    const p = await abrir({ online: true, url: `/?mesa=${codigo}` });
+    await criarConta(p, 'Caio');
+    await expect(p.locator('.mesa-online .codigo')).toHaveText(codigo);
+  });
+
+  test('código que não existe é avisado', async ({ abrir }) => {
+    const p = await abrir({ online: true });
+    await criarConta(p, 'Caio');
+    await p.locator('#on-codigo').fill('ZZZZZ9');
+    await p.locator('#form-entrar button').click();
+    await expect(p.locator('#aviso')).toContainText('Não existe mesa');
+    await expect(p.locator('#selo-online')).toBeHidden();
+  });
+
+  test('sair devolve o mapa do próprio aparelho, e a mesa continua na lista', async ({ abrir }) => {
+    const { codigo, pessoas: [bia] } = await abrirMesa(abrir, 'Bia');
+    await irPara(bia, 'online');
+    await bia.locator('[data-on="sair-mesa"]').click();
+    await expect(bia.locator('#selo-online')).toBeHidden();
+    expect((await mapa(bia)).cols).toBe(24);
+    await bia.reload();
+    await irPara(bia, 'online');
+    await bia.locator(`[data-abrir-mesa="${codigo}"]`).click();
+    await expect.poll(async () => (await mapa(bia)).cols).toBe(21);
+  });
+});
+
+test.describe('mapa ao vivo', () => {
+  test('o que o mestre muda aparece para o jogador', async ({ abrir }) => {
+    const { mestre, pessoas: [bia] } = await abrirMesa(abrir, 'Bia');
+    await irPara(mestre, 'montar');
+    await mestre.locator('[data-tex="grama"]').click();
+    await expect.poll(async () => (await mapa(bia)).tex).toBe('grama');
+    await porCriatura(mestre, 'Rato de túnel');
+    const inicio = await posicao(mestre, 'Rato de túnel');
+    await expect.poll(() => posicao(bia, 'Rato de túnel')).toEqual(inicio);
+    await clicarCasa(mestre, inicio);
+    await mestre.keyboard.press('ArrowLeft');
+    await expect.poll(() => posicao(bia, 'Rato de túnel')).toEqual([inicio[0] - 1, inicio[1]]);
+    await mestre.locator('#painel-token [data-tk="remover"]').click();
+    await expect.poll(() => token(bia, 'Rato de túnel')).toBeUndefined();
+  });
+
+  test('o jogador leva a ficha, põe o token e anda com ele; o mestre acompanha', async ({ abrir }) => {
+    const { mestre, pessoas: [bia] } = await abrirMesa(abrir, 'Bia');
+    await novoPersonagem(bia, 'Aurora');
+    await naLista(bia, 'Aurora').locator('[data-levar]').click();
+    await expect(naLista(bia, 'Aurora')).toContainText('Na mesa');
+    await irPara(mestre, 'personagens');
+    await expect(naLista(mestre, 'Aurora')).toContainText('Bia');
+    await porNoMapa(bia, 'Aurora');
+    const [x, y] = await posicao(bia, 'Aurora');
+    await clicarCasa(bia, [x, y]);
+    await bia.keyboard.press('ArrowRight');
+    await expect.poll(() => posicao(mestre, 'Aurora')).toEqual([x + 1, y]);
+    // a vida mudada na ficha chega ao mestre
+    await bia.locator('#painel-token [data-tk="ficha"]').click();
+    const vida = bia.locator('#ficha [data-recurso="vida"]');
+    const antes = Number(await vida.inputValue());
+    await bia.locator('#ficha [data-rec="vida"][data-delta="-1"]').click();
+    await naLista(mestre, 'Aurora').locator('[data-abrir]').click();
+    await expect(mestre.locator('#ficha [data-recurso="vida"]')).toHaveValue(String(antes - 1));
+  });
+
+  test('o jogador não mexe no token de outra pessoa', async ({ abrir }) => {
+    const { mestre, pessoas: [bia] } = await abrirMesa(abrir, 'Bia');
+    await porCriatura(mestre, 'Rato de túnel');
+    const casa = await posicao(mestre, 'Rato de túnel');
+    await expect.poll(() => posicao(bia, 'Rato de túnel')).toEqual(casa);
+    await clicarCasa(bia, casa);
+    await expect(bia.locator('#painel-token')).toContainText('Rato de túnel');
+    await expect(bia.locator('#painel-token [data-tk="remover"], #painel-token [data-tkc]')).toHaveCount(0);
+    await bia.keyboard.press('ArrowLeft');
+    expect(await posicao(bia, 'Rato de túnel')).toEqual(casa);
+    expect(await posicao(mestre, 'Rato de túnel')).toEqual(casa);
+  });
+
+  test('token escondido pelo mestre não aparece para o jogador', async ({ abrir }) => {
+    const { mestre, pessoas: [bia] } = await abrirMesa(abrir, 'Bia');
+    await porCriatura(mestre, 'Guardião de musgo');
+    const casa = await posicao(mestre, 'Guardião de musgo');
+    await expect.poll(() => posicao(bia, 'Guardião de musgo')).toEqual(casa);
+    await mestre.locator('#painel-token [data-tkc="oculto"]').check();
+    await expect.poll(async () => (await token(bia, 'Guardião de musgo'))?.oculto ?? true).toBe(true);
+    await clicarCasa(bia, casa);
+    await expect(bia.locator('#painel-token')).toBeHidden();
+  });
+});
+
+test.describe('conversa', () => {
+  test('mensagens e rolagens chegam aos dois lados, na mesma ordem', async ({ abrir }) => {
+    const { mestre, pessoas: [bia] } = await abrirMesa(abrir, 'Bia');
+    await falar(mestre, 'A porta range.');
+    await expect(bia.locator('#chat-mensagens')).toContainText('A porta range.');
+    await falar(bia, '/r 1d20+3 # Percepção');
+    const total = bia.locator('.rolagem', { hasText: 'Percepção' }).locator('.total');
+    await expect(mestre.locator('.rolagem', { hasText: 'Percepção' }).locator('.total')).toHaveText(await total.innerText());
+    await falar(mestre, 'Você ouve passos.');
+    for (const p of [mestre, bia]) {
+      await expect(p.locator('#chat-mensagens')).toContainText(/A porta range\.[^]*Percepção[^]*Você ouve passos\./);
+    }
+  });
+
+  test('sussurro só chega a quem deve', async ({ abrir }) => {
+    const { mestre, pessoas: [bia, caio] } = await abrirMesa(abrir, 'Bia', 'Caio');
+    await expect(mestre.locator('#aba-online')).toContainText('Bia');
+    await falar(mestre, '/w Bia o anel é falso');
+    await expect(bia.locator('.msg.privado')).toContainText('o anel é falso');
+    await falar(mestre, 'fim do segredo');
+    await expect(caio.locator('#chat-mensagens')).toContainText('fim do segredo');
+    await expect(caio.locator('#chat-mensagens')).not.toContainText('o anel é falso');
+  });
+
+  test('uma entrega do mestre abre na tela de quem recebe', async ({ abrir }) => {
+    const { mestre, pessoas: [bia] } = await abrirMesa(abrir, 'Bia');
+    await irPara(mestre, 'online');
+    await mestre.locator('#aba-online li', { hasText: 'Bia' }).locator('[data-entregar]').click();
+    await mestre.locator('#ent-titulo').fill('Carta selada');
+    await mestre.locator('#ent-texto').fill('Venha sozinha.');
+    await mestre.locator('#form-entrega .primario').click();
+    await expect(bia.locator('.janela')).toContainText('Carta selada');
+    await expect(bia.locator('.janela')).toContainText('Venha sozinha.');
+  });
+});
+
+test('combate: o jogador vê de quem é a vez', async ({ abrir }) => {
+  const { mestre, pessoas: [bia] } = await abrirMesa(abrir, 'Bia');
+  await porCriatura(mestre, 'Rato de túnel');
+  await porCriatura(mestre, 'Guardião de musgo');
+  await irPara(mestre, 'combate');
+  await mestre.locator('#aba-combate [data-c="todos"]').click();
+  await mestre.locator('#aba-combate [data-c="comecar"]').click();
+  const vez = (p) => p.locator('#vez b');
+  await expect(vez(bia)).toHaveText(await vez(mestre).innerText());
+  const primeiro = await vez(mestre).innerText();
+  await mestre.locator('#vez [data-c="proximo"]').click();
+  await expect(vez(bia)).not.toHaveText(primeiro);
+  await mestre.locator('#vez [data-c="proximo"]').click();
+  await expect(bia.locator('#vez')).toContainText('Rodada 2');
+  await mestre.locator('#aba-combate [data-c="fim"]').click();
+  await expect(bia.locator('#vez')).toBeHidden();
+});
+
+test('o sistema importado pelo mestre chega ao jogador', async ({ abrir }) => {
+  const exemplo = JSON.parse(readFileSync(new URL('../../packs/exemplo-d20.json', import.meta.url)));
+  const mestre = await abrir({ online: true });
+  await criarConta(mestre, 'Mestra');
+  await irPara(mestre, 'pacotes');
+  await mestre.locator('#arquivo-pacote').setInputFiles({
+    name: 'meu.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify({ ...exemplo, id: 'meu-sistema', nome: 'Meu Sistema' })),
+  });
+  await expect(mestre.locator('#nome-sistema')).toHaveText('Meu Sistema');
+  const codigo = await criarMesa(mestre, 'Mesa caseira');
+  const bia = await abrir({ online: true });
+  await criarConta(bia, 'Bia');
+  await entrarMesa(bia, codigo);
+  await expect(bia.locator('#nome-sistema')).toHaveText('Meu Sistema');
+  await novoPersonagem(bia, 'Aurora');
+  await expect(naLista(bia, 'Aurora')).toContainText('Meu Sistema');
+});
+
+test('trocar a imagem do mapa não traz o mapa antigo de volta para o mestre', async ({ abrir }) => {
+  const { mestre, pessoas: [bia] } = await abrirMesa(abrir, 'Bia');
+  // ruído deixa a imagem pesada: ela demora a subir, e era aí que o mapa antigo voltava
+  const foto = await mestre.evaluate(() => {
+    const c = document.createElement('canvas'); c.width = 900; c.height = 600;
+    const x = c.getContext('2d'), d = x.createImageData(900, 600), b = new Uint32Array(d.data.buffer);
+    for (let i = 0; i < b.length; i++) b[i] = 0xff000000 | (Math.random() * 0xffffff);
+    x.putImageData(d, 0, 0);
+    return c.toDataURL('image/jpeg', 0.7).split(',')[1];
+  });
+  await irPara(mestre, 'montar');
+  await mestre.locator('#arquivo-fundo').setInputFiles({ name: 'cripta.jpg', mimeType: 'image/jpeg', buffer: Buffer.from(foto, 'base64') });
+  await expect.poll(async () => (await mapa(bia)).fundoNome).toBe('cripta.jpg');
+  await expect.poll(async () => (await mapa(bia)).fundo?.length).toBeGreaterThan(50000);
+  const m = await mapa(mestre);
+  expect(m.fundoNome).toBe('cripta.jpg');
+  expect(m.fundo).toBe((await mapa(bia)).fundo);
+});

@@ -28,6 +28,7 @@
       <a href="#mesa">A mesa</a>
       <a href="#sistemas">Sistemas</a>
       <a href="#celular">Celular</a>
+      <a href="#baixar">Baixar</a>
       <a href="#online">Jogar online</a>
     </nav>
     <a class="botao menor" href="../">Jogar agora</a>
@@ -48,16 +49,20 @@
       <div class="chamada">
         <h1>Sua mesa de RPG, acesa no navegador</h1>
         <p>Mapas, fichas, dados e combate no mesmo lugar, em português. Abra e jogue, sem instalar nada e sem criar conta para começar.</p>
-        <a class="botao" href="../">Jogar agora</a>
+        <div class="botoes"><a class="botao" href="../">Jogar agora</a><a class="botao contorno" href="../?demo">Testar a demonstração</a></div>
+        <p class="nota">A demonstração abre um combate pronto, com um guia de cinco passos.</p>
       </div>
     </section>
 
     <section class="mesa" id="mesa">
       <div class="texto">
         <h2>Tudo da sessão em uma tela</h2>
-        <p>Arraste os personagens pelo mapa, role os dados no chat e acompanhe de quem é a vez. O mestre prepara a cena ali mesmo.</p>
+        <p>Arraste os personagens pelo mapa, role os dados no chat e acompanhe de quem é a vez. Veja uma partida em 30 segundos.</p>
       </div>
-      <img class="tela" src="imagens/mesa.webp" width="2000" height="1194" alt="Tela do Lumen: um dragão vermelho e quatro heróis em um covil cheio de ouro, com o chat de rolagens ao lado.">
+      <video class="tela" controls muted playsinline preload="none" width="1280" height="720" poster="imagens/partida.webp" aria-label="Vídeo de 30 segundos, sem som, de uma partida no Lumen">
+        <source src="video/partida.mp4" type="video/mp4">
+        <a href="video/partida.mp4">Ver o vídeo da partida</a>
+      </video>
     </section>
 
     <section class="recursos">
@@ -105,12 +110,26 @@
       <div class="texto">
         <h2>Cabe no bolso também</h2>
         <p>No celular o mapa ocupa a tela, e o chat, as fichas e o combate sobem de baixo quando você precisa.</p>
-        <p>No iPhone, abra no Safari, toque em Compartilhar e em Adicionar à Tela de Início. O Lumen passa a abrir como um app.</p>
       </div>
       <div class="aparelhos">
         <img src="imagens/cel-mapa.webp" width="640" height="1280" loading="lazy" alt="Lumen no celular com o mapa do covil do dragão.">
         <img src="imagens/cel-chat.webp" width="640" height="1280" loading="lazy" alt="Lumen no celular com o chat de rolagens aberto sobre o mapa.">
       </div>
+    </section>
+
+    <section class="baixar" id="baixar">
+      <div class="texto">
+        <h2>Prefere instalar?</h2>
+        <p>O app é o mesmo Lumen do navegador e se atualiza sozinho.</p>
+      </div>
+      <ul>
+        <li><h3>Windows</h3><p>Instalador de cerca de 120 MB. Se o Windows mostrar um aviso, clique em Mais informações e em Executar assim mesmo.</p>
+          <a class="botao" href="https://github.com/tikadegalinha/lumen/releases/download/ultima-versao/Lumen-Setup.exe">Baixar para Windows</a></li>
+        <li><h3>Android</h3><p>Arquivo APK de cerca de 6 MB. O celular pode pedir permissão para instalar apps do navegador.</p>
+          <a class="botao" href="https://github.com/tikadegalinha/lumen/releases/download/ultima-versao/Lumen.apk">Baixar para Android</a></li>
+        <li><h3>iPhone e iPad</h3><p>Não precisa baixar. Abra o Lumen no Safari, toque em Compartilhar e em Adicionar à Tela de Início.</p>
+          <a class="botao contorno" href="../">Abrir o Lumen</a></li>
+      </ul>
     </section>
 
     <section class="online" id="online">
@@ -120,7 +139,7 @@
         <li><h3>Crie a mesa</h3><p>Você vira o mestre e recebe um código de seis letras.</p></li>
         <li><h3>Mande o convite</h3><p>Quem abre o link entra na mesa e joga com você ao vivo.</p></li>
       </ol>
-      <a class="botao" href="../">Jogar agora</a>
+      <div class="botoes"><a class="botao" href="../">Jogar agora</a><a class="botao contorno" href="../?demo">Testar a demonstração</a></div>
     </section>
   </main>
 
