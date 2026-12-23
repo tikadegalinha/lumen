@@ -5,6 +5,7 @@ import { escolherMapa, escolherImagem, imagemDeFundo, janela } from './bibliotec
 import { calcularFicha } from './pack.js';
 import { rolar, avaliar, descrever, contextoDados } from './dice.js';
 import { cobertura, paredesDe } from './visao.js';
+import { lerImagem, apagarImagem, idDaImagem, imagensDasCenas, separarImagens } from './imagens.js';
 import { lerMapaVtt, desenhosDoVtt, MAX_CASAS } from './uvtt.js';
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -17,6 +18,8 @@ export function iniciarMapa(D) {
   if (!estado.combate) estado.combate = { ativo: false, rodada: 1, vez: 0, parts: [] };
   if (!Array.isArray(estado.cenas)) estado.cenas = [];
   if (typeof estado.notas !== 'string') estado.notas = '';
+  // cenas guardadas por versões antigas trazem a imagem dentro
+  separarImagens(estado.cenas).then(m => { if (m) mudou('cenas'); });
 
   // nome para o chat: numa mesa online, o de um token escondido não aparece
   const nomeNoChat = (t) => D.nomePublico?.(t) || t.nome;
@@ -210,11 +213,25 @@ export function iniciarMapa(D) {
     if (d.nevoa) { C.nevoa = !C.nevoa; mudou('mesa'); }
     if (d.m === 'cena-salvar') {
       const nome = $('#cena-nome').value.trim() || `Cena ${estado.cenas.length + 1}`;
-      estado.cenas.push({ id: novoId('c'), nome, cfg: JSON.parse(JSON.stringify(C)) });
+      const cena = { id: novoId('c'), nome, cfg: JSON.parse(JSON.stringify(C)) };
+      await separarImagens([cena]);
+      estado.cenas.push(cena);
       mudou('cenas'); D.avisar(`Cena "${nome}" guardada`);
     }
-    if (d.cenaUsar) { const c = estado.cenas.find(x => x.id === d.cenaUsar); estado.mesa = normalizarMapa(JSON.parse(JSON.stringify(c.cfg))); mesa.selecionar([]); mudou('mesa'); mesa.enquadrar(); D.avisar(`Cena "${c.nome}" no mapa`); }
-    if (d.cenaApagar) { if (!confirmar(b)) return; estado.cenas = estado.cenas.filter(x => x.id !== d.cenaApagar); mudou('cenas'); }
+    if (d.cenaUsar) {
+      const c = estado.cenas.find(x => x.id === d.cenaUsar), cfg = JSON.parse(JSON.stringify(c.cfg)), id = idDaImagem(cfg.fundo);
+      if (id) {
+        cfg.fundo = await lerImagem(id) || await D.baixarImagem?.(id);
+        if (!cfg.fundo) { D.avisar('A imagem dessa cena não está neste aparelho. Conecte-se à internet, entre na sua conta e tente de novo.'); return; }
+      }
+      estado.mesa = normalizarMapa(cfg); mesa.selecionar([]); mudou('mesa'); mesa.enquadrar(); D.avisar(`Cena "${c.nome}" no mapa`);
+    }
+    if (d.cenaApagar) {
+      if (!confirmar(b)) return;
+      const id = idDaImagem(estado.cenas.find(x => x.id === d.cenaApagar)?.cfg.fundo);
+      estado.cenas = estado.cenas.filter(x => x.id !== d.cenaApagar); mudou('cenas');
+      if (id && !imagensDasCenas(estado.cenas).has(id)) apagarImagem(id);
+    }
     if (d.m === 'limpar-tokens') { if (!confirmar(b)) return; C.tokens = []; mesa.selecionar([]); mudou('mesa'); }
   });
   $('#aba-montar').addEventListener('change', (e) => {

@@ -1,5 +1,5 @@
 // Importar mapas com paredes, portas e luzes (Universal VTT).
-import { test, expect, irPara, abrirMesa, mapa, clicarCasa } from './base.mjs';
+import { test, expect, irPara, abrirMesa, mapa, clicarCasa, criarConta, entrarConta, esperarNuvem, noBanco, uid } from './base.mjs';
 
 const P = (x, y) => ({ x, y });
 // duas salas separadas por uma parede com porta no meio, e uma luz na segunda
@@ -56,4 +56,62 @@ test('na mesa online o mapa importado chega inteiro ao jogador, mesmo com imagem
   expect((await mapa(mestre)).cols).toBe(30);
   expect((await mapa(bia)).des).toEqual((await mapa(mestre)).des);
   await expect(bia.locator('#aba-montar')).toBeHidden();
+});
+
+// ---------- cenas com imagens pesadas ----------
+const cena = (page, nome) => page.locator('#aba-montar li', { hasText: nome });
+const letrasDasCenas = (page) => page.evaluate(async () => JSON.stringify((await import('/js/store.js')).estado.cenas).length);
+const letrasSalvas = (page) => page.evaluate(() => localStorage.getItem('lumen.v1').length);
+async function guardarCenas(page, ...nomes) {
+  for (const nome of nomes) {
+    await escolher(page, `${nome}.dd2vtt`, planta(await ruido(page)));
+    await page.locator('#vtt-usar').click();
+    await page.locator('#cena-nome').fill(nome);
+    await page.locator('[data-m="cena-salvar"]').click();
+    await expect(cena(page, nome)).toHaveCount(1);
+  }
+}
+
+test('muitas cenas pesadas cabem no aparelho e voltam com a imagem depois de recarregar', async ({ abrir }) => {
+  const p = await abrir();
+  await guardarCenas(p, 'Sala A', 'Sala B', 'Sala C', 'Sala D', 'Sala E', 'Sala F', 'Sala G');
+  expect(await letrasDasCenas(p)).toBeLessThan(20000);
+  await expect.poll(() => letrasSalvas(p)).toBeLessThan(1000000);
+  await expect.poll(() => p.evaluate(() => JSON.parse(localStorage.getItem('lumen.v1')).cenas.length)).toBe(7);
+  await p.reload();
+  await irPara(p, 'montar');
+  await cena(p, 'Sala A').locator('[data-cena-usar]').click();
+  await expect.poll(async () => (await mapa(p)).fundoNome).toBe('Sala A');
+  expect((await mapa(p)).fundo).toMatch(/^data:image/);
+});
+
+test('cena guardada por uma versão antiga, com a imagem dentro, continua funcionando', async ({ abrir }) => {
+  const fundo = 'data:image/png;base64,' + 'A'.repeat(300000);
+  const p = await abrir({ estado: { cenas: [{ id: 'c1', nome: 'Antiga', cfg: { cols: 12, rows: 9, m: 1.5, fundo, fundoNome: 'Antiga', des: [], tokens: [] } }] } });
+  await expect.poll(() => letrasDasCenas(p)).toBeLessThan(1000);
+  await irPara(p, 'montar');
+  await cena(p, 'Antiga').locator('[data-cena-usar]').click();
+  await expect.poll(async () => (await mapa(p)).fundo).toBe(fundo);
+});
+
+test('na conta: cenas pesadas chegam a outro aparelho, as fichas seguem salvas e apagar libera espaço', async ({ abrir }) => {
+  const pc = await abrir({ online: true });
+  const email = await criarConta(pc, 'Davi');
+  await guardarCenas(pc, 'Sala A', 'Sala B', 'Sala C');
+  await esperarNuvem(pc, 'Sala C');
+  const dados = `users/${await uid(pc)}/dados`;
+  const imagens = async () => (await noBanco(pc, 'listar', dados)).docs.filter((d) => d.id.startsWith('img_')).length;
+  await expect.poll(imagens).toBe(3);
+
+  const celular = await abrir({ online: true });
+  await entrarConta(celular, email);
+  await irPara(celular, 'montar');
+  await cena(celular, 'Sala B').locator('[data-cena-usar]').click();
+  await expect.poll(async () => (await mapa(celular)).fundo?.length ?? 0).toBeGreaterThan(100000);
+
+  await irPara(pc, 'montar');
+  await cena(pc, 'Sala A').locator('[data-cena-apagar]').click();
+  await cena(pc, 'Sala A').locator('[data-cena-apagar]').click();
+  await expect.poll(imagens).toBe(2);
+  await expect(cena(celular, 'Sala A')).toHaveCount(0);
 });

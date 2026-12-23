@@ -4,6 +4,7 @@
 // Firestore:
 //   users/{uid}                      { nome }
 //   users/{uid}/dados/principal      { j }  personagens, mestre, cenas, notas, pacotes importados
+//   users/{uid}/dados/img_{id}       { src }  imagem de fundo de uma cena guardada
 //   users/{uid}/mesas/{mid}          { nome, papel, em }
 //   mesas/{mid}                      { nome, mestre, mestreNome, pacote, pacoteV, pacoteN, em }
 //   mesas/{mid}/pacote/{n}           { v, j }  partes do pacote importado pelo mestre (pacoteV vazio = pacote embutido)
@@ -20,6 +21,7 @@
 //   mesas/{mid}/privado/{id}         sussurros e entregas { de, para, ... }
 import { estado, mudou, ouvir } from './store.js';
 import { validarPacote } from './pack.js';
+import { lerImagem, gravarImagem, imagensDasCenas, separarImagens } from './imagens.js';
 import { separarDesenhos, juntarDesenhos, separarCombate, juntarCombate, donosDoToken, juntarApagados, juntarPersonagens, dividirPacote, MAX_PARTES, NOME_ESCONDIDO } from './sincronia.js';
 
 const B = 'https://www.gstatic.com/firebasejs/10.12.2/';
@@ -54,7 +56,7 @@ export async function iniciarNuvem() {
   A.onAuthStateChanged(auth, (u) => {
     unsubConta.forEach(f => f()); unsubConta = [];
     sairDaMesaLocal();
-    contaPronta = false; enviados.dados = '';
+    contaPronta = false; enviados.dados = ''; imagensNaConta = new Set();
     NUVEM.user = u ? { uid: u.uid, nome: u.displayName || (u.email || '').split('@')[0] || 'Jogador', email: u.email } : null;
     NUVEM.mesas = [];
     if (u) { ouvirConta(u.uid); if (!estado.jogador) { estado.jogador = NUVEM.user.nome; mudou('jogador'); } }
@@ -126,7 +128,7 @@ function ouvirConta(u) {
       // a mesa abriu antes de a conta avisar que o personagem foi apagado: tira a ficha de lá também
       if (NUVEM.mesa) for (const id of Object.keys(apagados)) if (enviados.fichas.delete(id)) F.deleteDoc(F.doc(db, 'mesas', NUVEM.mesa.id, 'fichas', id)).catch(erro);
       if (d.mestre) estado.mestre = d.mestre;
-      if (d.cenas) estado.cenas = d.cenas;
+      if (d.cenas) { estado.cenas = d.cenas; imagensNaConta = imagensDasCenas(d.cenas); }
       if (typeof d.notas === 'string') estado.notas = d.notas;
       if (Array.isArray(d.pacotesImportados)) estado.pacotesImportados = d.pacotesImportados;
       enviados.dados = j;
@@ -134,20 +136,57 @@ function ouvirConta(u) {
       avisar('conta-antiga');
     } finally { aplicandoRemoto = false; }
     if (falta) agendar('dados', salvarDados, 1500);
+    arrumarCenas().catch(erro);
   }, erro));
   unsubConta.push(F.onSnapshot(F.collection(db, 'users', u, 'mesas'), (s) => {
     NUVEM.mesas = s.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.em || 0) - (a.em || 0));
     avisar('mesas');
   }, erro));
 }
+
+// ---------- imagens das cenas ----------
+let imagensNaConta = new Set(); // as que já estão na conta
+const docImagem = (id) => F.doc(db, 'users', uid(), 'dados', 'img_' + id);
+export async function baixarImagem(id) {
+  if (!uid()) return null;
+  const s = await F.getDoc(docImagem(id)).catch(() => null), src = s?.exists() ? s.data().src : null;
+  if (src) await gravarImagem(id, src).catch(() => {});
+  return src;
+}
+// Cenas no formato antigo chegam com a imagem dentro; as novas, só com o id. Deixa tudo pronto para usar sem internet.
+async function arrumarCenas() {
+  const cenas = estado.cenas;
+  if (await separarImagens(cenas) && estado.cenas === cenas) mudou('cenas');
+  for (const id of imagensDasCenas(cenas)) if (estado.cenas === cenas && !(await lerImagem(id))) await baixarImagem(id);
+}
+
 async function salvarDados() {
   if (!uid() || !contaPronta) return;
+  // as imagens novas sobem antes das cenas que apontam para elas
+  const dono = uid(), novas = [], lote = [];
+  for (const id of imagensDasCenas(estado.cenas)) {
+    if (imagensNaConta.has(id)) continue;
+    const src = await lerImagem(id);
+    if (src) novas.push([id, src]);
+  }
+  if (uid() !== dono || !contaPronta) return; // trocou de conta enquanto lia
+  for (const [id, src] of novas) {
+    imagensNaConta.add(id);
+    lote.push(F.setDoc(docImagem(id), { src }).catch(e => { imagensNaConta.delete(id); throw e; }));
+  }
+  gravarPrincipal(lote);
+  await Promise.all(lote);
+}
+function gravarPrincipal(lote) {
   const meus = estado.personagens.filter(p => !p.demo && (!p.dono || p.dono === uid())).map(p => ({ ...p, dono: uid() }));
   const j = JSON.stringify({ personagens: meus, mestre: estado.mestre, cenas: estado.cenas, notas: estado.notas, pacotesImportados: estado.pacotesImportados, apagados: estado.apagados || {} });
   if (j === enviados.dados) return;
   enviados.dados = j;
   if (j.length > 900000) { avisar('erro:Seus dados passaram do limite da nuvem. Use imagens menores nos retratos e cenas.'); return; }
-  await F.setDoc(F.doc(db, 'users', uid(), 'dados', 'principal'), { j, em: Date.now() });
+  lote.push(F.setDoc(F.doc(db, 'users', uid(), 'dados', 'principal'), { j, em: Date.now() }));
+  // imagem que nenhuma cena usa mais
+  const usadas = imagensDasCenas(estado.cenas);
+  for (const id of [...imagensNaConta]) if (!usadas.has(id)) { imagensNaConta.delete(id); lote.push(F.deleteDoc(docImagem(id))); }
 }
 function erro(e) { console.warn('[nuvem]', e?.code || e); if (e?.code === 'permission-denied') avisar('erro:O servidor recusou o acesso. Confira se você está na mesa.'); }
 
