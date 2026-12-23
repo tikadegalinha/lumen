@@ -18,6 +18,7 @@ Na primeira visita, o menu oferece uma **mesa de demonstração**: um combate pr
 Abra o site, escolha o pacote na aba **Pacotes** e crie personagens na aba **Personagens**.
 
 * **Mesa:** arraste tokens, arraste o vazio para andar, roda do mouse para zoom. Atalhos: `V` mover, `R` régua, `T` token, `Delete` remove o token selecionado, `Esc` fecha a ficha.
+* **Mapas com paredes:** em **Mapa › Importar mapa com paredes**, o mestre abre um arquivo Universal VTT (`.dd2vtt`, `.uvtt` ou `.df2vtt`, até 100×100 casas) e a imagem, as paredes, as portas e as luzes entram prontas. Janelas entram como portas abertas, que deixam ver através.
 * **Chat:** `/r 1d20+5`, `/r 4d6kh3`, `/r 2d6!`, `/r 6d10>=7`, `/r d%`, `/r 4dF`, `/r 2d[0,1,1,2]`. Use `#` para dar nome: `/r 1d20+3 # Ataque`. Escolhendo um personagem em "falar como", dá para usar os campos da ficha: `/r 1d20+{mod_forca}`.
 * **Som:** o botão 🔊 do topo abre músicas, ambientes e efeitos. Numa mesa online, todos ouvem o que o mestre toca, e cada pessoa ajusta ou silencia o volume só para si. Os sons ficam em `sons/`; `node scripts/gerar-sons.mjs` (com o ffmpeg instalado) gera tudo de novo.
 
