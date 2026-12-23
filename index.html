@@ -28,7 +28,7 @@
 </head>
 <body>
   <header class="topo">
-    <button id="btn-menu" class="btn-menu" title="Menu principal" aria-label="Menu principal">☰</button>
+    <button id="btn-menu" class="btn-menu" title="Tela inicial" aria-label="Tela inicial"><b aria-hidden="true">⌂</b><span>Início</span></button>
     <div class="marca"><span class="marca-luz" aria-hidden="true"></span>Lumen</div>
     <div class="topo-info">
       <span>Sistema:</span> <strong id="nome-sistema">…</strong>
@@ -37,6 +37,7 @@
     <div id="vez" class="vez" hidden></div>
     <div id="selo-demo" class="selo-demo" hidden>Demonstração <button data-guia="abrir">Guia</button><button data-guia="sair">Sair</button></div>
     <button id="btn-som" class="btn-som" aria-expanded="false" aria-controls="painel-som" title="Música, ambiente e efeitos"><b aria-hidden="true">🔊</b><span>Som</span></button>
+    <button id="btn-atualizar" class="btn-som btn-atualizar" data-atualizar title="Atualizar o Lumen" aria-label="Atualizar o Lumen"><b aria-hidden="true">↻</b><span>Atualizar</span></button>
     <div class="topo-acoes">
       <label class="campo-inline">Seu nome
         <input id="nome-jogador" maxlength="30" placeholder="Seu nome" autocomplete="off">
@@ -133,10 +134,11 @@
   <div id="painel-som" class="painel-som" role="region" aria-label="Som da mesa" hidden></div>
   <div id="aviso" class="aviso" role="status" hidden></div>
 
-  <div id="menu-inicial" class="menu-inicial" hidden role="dialog" aria-modal="true" aria-label="Menu principal">
+  <div id="menu-inicial" class="menu-inicial" hidden role="dialog" aria-modal="true" aria-label="Tela inicial">
     <div class="menu-caixa">
       <div class="menu-marca"><span class="marca-luz" aria-hidden="true"></span>Lumen</div>
-      <p class="menu-sub">Mesa virtual para qualquer sistema</p>
+      <p class="menu-sub" id="menu-ola">Mesa virtual para qualquer sistema</p>
+      <div id="menu-fichas" class="menu-fichas" hidden></div>
       <div class="menu-grade">
         <button data-menu="continuar" class="primario"><b id="menu-continuar">Continuar a mesa</b><small id="menu-mesa-atual"></small></button>
         <button data-menu="demo"><b>Mesa de demonstração</b><small>Um combate pronto, com guia. Sem criar nada</small></button>
@@ -149,8 +151,14 @@
         <button data-menu="sugestoes"><b>Sugestões e erros</b><small>Peça uma novidade ou conte o que deu errado</small></button>
       </div>
       <div id="menu-detalhe"></div>
-      <label class="menu-abrir"><input type="checkbox" id="menu-ao-abrir"> Mostrar este menu quando o Lumen abrir</label>
-      <p class="menu-versao">Versão 1.8</p>
+      <div class="menu-rodape">
+        <label class="menu-abrir"><input type="checkbox" id="menu-ao-abrir"><span><b>Abrir o Lumen nesta tela inicial</b><small>Desligado, ele abre direto na mesa. O botão Início traz esta tela de volta.</small></span></label>
+        <div class="menu-atualizar">
+          <div><p class="menu-versao" data-cache="lumen-1.8.0">Versão 1.8</p><small id="menu-atualizacao" role="status">Procurando versão nova…</small></div>
+          <button class="btn-atualizar" data-atualizar><b aria-hidden="true">↻</b><span>Atualizar</span></button>
+        </div>
+        <a id="menu-baixar" href="https://github.com/tikadegalinha/lumen/releases/tag/ultima-versao" target="_blank" rel="noopener">Baixar o app para Windows ou Android</a>
+      </div>
     </div>
   </div>
   <input type="file" id="arquivo-livro" accept="application/pdf,.pdf" hidden multiple>
