@@ -39,7 +39,7 @@ Veja [`packs/exemplo-d20.json`](packs/exemplo-d20.json). Resumo:
 * `dados`: rolagem padrão e regras de crítico (`"natural == 20"`)
 * `grade`: tamanho da casa, unidade e regra de diagonal (`"1"`, `"1-2-1"` ou `"euclidiana"`)
 * `ficha.atributos`: campos que o jogador preenche (`numero`, `texto`, `caixa`, `lista`)
-* `ficha.campos`: valores calculados por fórmula (`floor((forca-10)/2)`) e recursos com máximo (`vida`)
+* `ficha.campos`: valores calculados por fórmula (`floor((forca-10)/2)`) e recursos com máximo (`vida`). Um recurso começa cheio; use `inicial` para outro valor (ex.: `"inicial": 0` na vida temporária)
 * `ficha.rolagens`: botões de rolagem da ficha
 * `condicoes`, `combate`, `compendio` (`itens`, `magias`, `monstros`)
 
