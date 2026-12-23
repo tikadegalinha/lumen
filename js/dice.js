@@ -19,6 +19,7 @@
 
 const MAX_DADOS = 1000;
 const MAX_EXPLOSOES = 100;
+const MAX_FACES = 10000; // cada face ocupa memória: um d999999999 travaria a página
 
 export class ErroDeRolagem extends Error {}
 
@@ -67,6 +68,7 @@ function tokenizar(texto) {
       } else {
         const n = Number(lados);
         if (n < 1) throw new ErroDeRolagem(`Dado sem faces: ${m[0]}`);
+        if (n > MAX_FACES) throw new ErroDeRolagem(`Dado com faces demais: ${m[0]}`);
         tok.faces = intervalo(1, n);
       }
       i += m[0].length;
@@ -211,6 +213,7 @@ function rolarDado(d, rng, vars = {}) {
   if (d.facesVar !== undefined) {
     if (!(d.facesVar in vars)) throw new ErroDeRolagem(`Valor desconhecido: ${d.facesVar}`);
     const n = Math.floor(Number(vars[d.facesVar]) || 0);
+    if (n > MAX_FACES) throw new ErroDeRolagem(`Dado com faces demais: ${d.texto}`);
     if (n < 1 || n > 1000) throw new ErroDeRolagem(`Dado de ${n} faces em ${d.texto}`);
     d = { ...d, faces: intervalo(1, n), texto: d.texto.replace(/d\{[^}]+\}/, 'd' + n) };
     if (d.explode?.valor === 'max') d.explode = { ...d.explode, valor: n };

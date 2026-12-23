@@ -1,0 +1,12 @@
+name: Pedir uma novidade
+description: Conte o que você gostaria de ter no Lumen
+title: "Ideia: "
+labels: [ideia]
+body:
+  - type: textarea
+    id: texto
+    attributes:
+      label: O que você gostaria de ter?
+      description: Esta página é pública. Não escreva e-mail, telefone nem senha.
+    validations:
+      required: true

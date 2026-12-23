@@ -36,9 +36,10 @@
     <span id="selo-online" class="selo-online" hidden></span>
     <div id="vez" class="vez" hidden></div>
     <div id="selo-demo" class="selo-demo" hidden>Demonstração <button data-guia="abrir">Guia</button><button data-guia="sair">Sair</button></div>
+    <button id="btn-som" class="btn-som" aria-expanded="false" aria-controls="painel-som" title="Música, ambiente e efeitos"><b aria-hidden="true">🔊</b><span>Som</span></button>
     <div class="topo-acoes">
       <label class="campo-inline">Seu nome
-        <input id="nome-jogador" maxlength="30" autocomplete="off">
+        <input id="nome-jogador" maxlength="30" placeholder="Seu nome" autocomplete="off">
       </label>
     </div>
   </header>
@@ -88,6 +89,7 @@
 
       <div class="aba-conteudo" id="aba-chat">
         <div class="chat-mensagens" id="chat-mensagens" aria-live="polite"></div>
+        <div class="atalhos-chat" id="atalhos-chat" role="group" aria-label="Seus atalhos de rolagem" hidden></div>
         <div class="dados-rapidos" id="dados-rapidos"></div>
         <form class="chat-form" id="chat-form" autocomplete="off">
           <select id="falar-como" title="Falar como"></select>
@@ -116,6 +118,7 @@
         <p class="ajuda">Cada sistema é um pacote JSON. Escolha qual usar na mesa, importe um pacote seu ou exporte o atual para editar.</p>
         <ul class="lista" id="lista-pacotes"></ul>
         <div class="linha-acoes">
+          <button id="btn-galeria">Galeria da comunidade</button>
           <button id="btn-importar-pacote" class="primario">Importar pacote</button>
           <button id="btn-exportar-pacote">Exportar o atual</button>
           <input type="file" id="arquivo-pacote" accept=".json,application/json" hidden>
@@ -126,6 +129,7 @@
   </main>
 
   <div id="ficha" class="ficha" hidden role="dialog" aria-modal="false" aria-labelledby="ficha-nome"></div>
+  <div id="painel-som" class="painel-som" role="region" aria-label="Som da mesa" hidden></div>
   <div id="aviso" class="aviso" role="status" hidden></div>
 
   <div id="menu-inicial" class="menu-inicial" hidden role="dialog" aria-modal="true" aria-label="Menu principal">
@@ -140,15 +144,19 @@
         <button data-menu="fichas"><b>Fichas</b><small>Criar e abrir personagens</small></button>
         <button data-menu="online"><b>Mesas online</b><small>Entrar, criar mesa e chamar amigos</small></button>
         <button data-menu="livros"><b>Meus livros (PDF)</b><small>Abra os PDFs que você tem, só neste aparelho</small></button>
+        <button data-menu="galeria"><b>Galeria de sistemas</b><small>Sistemas criados pela comunidade, e um lugar para o seu</small></button>
+        <button data-menu="sugestoes"><b>Sugestões e erros</b><small>Peça uma novidade ou conte o que deu errado</small></button>
       </div>
       <div id="menu-detalhe"></div>
       <label class="menu-abrir"><input type="checkbox" id="menu-ao-abrir"> Mostrar este menu quando o Lumen abrir</label>
-      <p class="menu-versao">Versão 1.6</p>
+      <p class="menu-versao">Versão 1.7</p>
     </div>
   </div>
   <input type="file" id="arquivo-livro" accept="application/pdf,.pdf" hidden multiple>
 
   <input type="file" id="arquivo-fundo" accept="image/*" hidden>
+  <!-- sem "accept": celulares escondem as extensões que não conhecem -->
+  <input type="file" id="arquivo-vtt" hidden>
 
   <script type="module" src="js/app.js"></script>
 </body>

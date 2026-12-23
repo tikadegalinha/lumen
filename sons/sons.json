@@ -1,0 +1,40 @@
+{
+  "musicas": [
+    {"id": "taverna", "nome": "Taverna", "icone": "🍺", "dur": 57.6},
+    {"id": "estrada", "nome": "Estrada", "icone": "🧭", "dur": 62.6087},
+    {"id": "misterio", "nome": "Mistério", "icone": "🔮", "dur": 58.1818},
+    {"id": "tensao", "nome": "Tensão", "icone": "🕯️", "dur": 50.5263},
+    {"id": "combate", "nome": "Combate", "icone": "⚔️", "dur": 53.3333},
+    {"id": "chefe", "nome": "Chefe final", "icone": "🐉", "dur": 45.7143},
+    {"id": "descanso", "nome": "Descanso", "icone": "🌙", "dur": 54.8571},
+    {"id": "despedida", "nome": "Despedida", "icone": "🥀", "dur": 64.0}
+  ],
+  "ambientes": [
+    {"id": "chuva", "nome": "Chuva", "icone": "🌧️", "dur": 30},
+    {"id": "tempestade", "nome": "Tempestade", "icone": "⛈️", "dur": 40},
+    {"id": "floresta", "nome": "Floresta", "icone": "🌳", "dur": 40},
+    {"id": "noite", "nome": "Noite", "icone": "🦉", "dur": 36},
+    {"id": "caverna", "nome": "Caverna", "icone": "🦇", "dur": 36},
+    {"id": "fogueira", "nome": "Fogueira", "icone": "🔥", "dur": 30},
+    {"id": "mar", "nome": "Mar", "icone": "🌊", "dur": 40},
+    {"id": "vento", "nome": "Vento", "icone": "🍃", "dur": 36}
+  ],
+  "efeitos": [
+    {"id": "espada", "nome": "Espada", "icone": "🗡️"},
+    {"id": "flecha", "nome": "Flecha", "icone": "🏹"},
+    {"id": "impacto", "nome": "Impacto", "icone": "👊"},
+    {"id": "explosao", "nome": "Explosão", "icone": "💥"},
+    {"id": "magia", "nome": "Magia", "icone": "✨"},
+    {"id": "cura", "nome": "Cura", "icone": "💚"},
+    {"id": "trovao", "nome": "Trovão", "icone": "⚡"},
+    {"id": "porta", "nome": "Porta", "icone": "🚪"},
+    {"id": "passos", "nome": "Passos", "icone": "👣"},
+    {"id": "rugido", "nome": "Rugido", "icone": "🦁"},
+    {"id": "uivo", "nome": "Uivo", "icone": "🐺"},
+    {"id": "sino", "nome": "Sino", "icone": "🔔"},
+    {"id": "moedas", "nome": "Moedas", "icone": "🪙"},
+    {"id": "vitoria", "nome": "Vitória", "icone": "🏆"},
+    {"id": "derrota", "nome": "Derrota", "icone": "💀"},
+    {"id": "coracao", "nome": "Coração", "icone": "❤️"}
+  ]
+}

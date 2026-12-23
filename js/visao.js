@@ -13,6 +13,28 @@ export function raio(ox, oy, dx, dy, paredes) {
   return melhor;
 }
 
+// Há parede no caminho do ponto até o fim do vetor? Mesma conta de raio(), mas para na primeira parede.
+// "ultima" guarda a parede que bloqueou por último: casas vizinhas costumam estar atrás da mesma.
+function bloqueado(ox, oy, dx, dy, paredes, ultima) {
+  const n = paredes.length;
+  for (let k = -1; k < n; k++) {
+    const s = paredes[k < 0 ? ultima.i : k];
+    if (!s) continue;
+    const ex = s[2] - s[0], ey = s[3] - s[1], den = dx * ey - dy * ex;
+    if (Math.abs(den) < 1e-12) continue;
+    const t = ((s[0] - ox) * ey - (s[1] - oy) * ex) / den;
+    if (!(t > 1e-9 && t < 1 - 1e-6)) continue;
+    const u = ((s[0] - ox) * dy - (s[1] - oy) * dx) / den;
+    if (u >= -1e-9 && u <= 1 + 1e-9) { if (k >= 0) ultima.i = k; return true; }
+  }
+  return false;
+}
+
+// Luzes que vieram com o mapa, no mesmo formato das luzes dos tokens.
+export function luzesDe(desenhos = []) {
+  return desenhos.filter(d => d.t === 'luz' && d.r > 0).map(d => ({ x: d.p[0] - 0.5, y: d.p[1] - 0.5, tam: 1, r: d.r - 0.5 }));
+}
+
 // Paredes e portas fechadas viram segmentos que bloqueiam a visão.
 export function paredesDe(desenhos = []) {
   const S = [];
@@ -33,12 +55,13 @@ export function casasVisiveis(cfg, olhos, paredes, escuro = 0, luzes = []) {
   const { cols, rows } = cfg;
   const vis = new Uint8Array(cols * rows);
   const centro = (t) => [t.x + (t.tam || 1) / 2, t.y + (t.tam || 1) / 2];
-  const iluminada = (x, y) => {
-    if (!escuro) return true;
+  const ultima = { i: 0 }, luz = new Uint8Array(cols * rows); // luz: 0 = não calculada, 1 = iluminada, 2 = escura
+  const iluminada = (x, y) => { const i = y * cols + x; return (luz[i] ||= temLuz(x, y) ? 1 : 2) === 1; };
+  const temLuz = (x, y) => {
     for (const l of luzes) {
       const [lx, ly] = centro(l);
       if (Math.hypot(x + 0.5 - lx, y + 0.5 - ly) <= l.r + (l.tam || 1) / 2 + 0.01 &&
-          raio(lx, ly, x + 0.5 - lx, y + 0.5 - ly, paredes) >= 1 - 1e-6) return true;
+          !bloqueado(lx, ly, x + 0.5 - lx, y + 0.5 - ly, paredes, ultima)) return true;
     }
     return false;
   };
@@ -54,7 +77,7 @@ export function casasVisiveis(cfg, olhos, paredes, escuro = 0, luzes = []) {
       if (!perto && !iluminada(x, y)) continue;
       // vê a casa se enxergar o centro ou um dos cantos (evita sumir casa colada na parede)
       const alvos = [[0.5, 0.5], [0.05, 0.05], [0.95, 0.05], [0.05, 0.95], [0.95, 0.95]];
-      if (alvos.some(([ax, ay]) => raio(ox, oy, x + ax - ox, y + ay - oy, paredes) >= 1 - 1e-6)) vis[i] = 1;
+      if (alvos.some(([ax, ay]) => !bloqueado(ox, oy, x + ax - ox, y + ay - oy, paredes, ultima))) vis[i] = 1;
     }
   }
   return vis;

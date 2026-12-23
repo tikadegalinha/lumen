@@ -1,0 +1,74 @@
+name: Galeria
+# Envio de sistemas para a galeria (issues com a etiqueta "sistema"):
+#   chegou ou mudou           -> confere o arquivo e responde na própria issue
+#   dono põe "publicar"       -> grava em galeria/ e atualiza o site
+#   dono põe "retirar"        -> tira da galeria
+# O texto da issue vem de qualquer pessoa: ele só é lido pelo script, nunca usado em comandos.
+on:
+  issues:
+    types: [opened, edited, labeled]
+
+permissions: {}
+
+env:
+  GH_TOKEN: ${{ github.token }}
+
+jobs:
+  conferir:
+    if: github.event.issue.state == 'open' && github.event.action != 'labeled' && contains(github.event.issue.labels.*.name, 'sistema')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    concurrency:
+      group: galeria-conferir-${{ github.event.issue.number }}
+      cancel-in-progress: true
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/galeria.mjs conferir
+
+  gravar:
+    if: >-
+      github.event.action == 'labeled' && contains(fromJSON('["publicar", "retirar"]'), github.event.label.name)
+      && github.event.sender.login == github.repository_owner && contains(github.event.issue.labels.*.name, 'sistema')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      issues: write
+      pages: write
+    env:
+      ACAO: ${{ github.event.label.name }}
+      NUMERO: ${{ github.event.issue.number }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Gravar no main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # outro envio pode ter entrado no meio: nesse caso refaz a partir do main novo
+          for i in 1 2 3 4 5; do
+            git fetch origin main && git reset --hard origin/main
+            node scripts/galeria.mjs "$ACAO"
+            git add galeria
+            git diff --cached --quiet && exit 0
+            git commit -m "Galeria: $ACAO envio #$NUMERO"
+            git push origin HEAD:main && exit 0
+            sleep $((i * 3))
+          done
+          exit 1
+      # commits feitos por um workflow não atualizam o site sozinhos
+      - name: Atualizar o site
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+      - run: node scripts/galeria.mjs "avisar-$ACAO"

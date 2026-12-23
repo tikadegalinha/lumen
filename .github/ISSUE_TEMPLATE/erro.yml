@@ -1,0 +1,18 @@
+name: Relatar um erro
+description: Conte o que deu errado
+title: "Erro: "
+labels: [erro]
+body:
+  - type: textarea
+    id: texto
+    attributes:
+      label: O que você fez e o que deu errado?
+      description: Esta página é pública. Não escreva e-mail, telefone nem senha. Se puder, arraste uma imagem da tela para cá.
+    validations:
+      required: true
+  - type: input
+    id: onde
+    attributes:
+      label: Onde aconteceu
+      description: O Lumen já preenche isto quando você vem pelo botão do app.
+      placeholder: "Lumen 1.5, Chrome no Windows"
