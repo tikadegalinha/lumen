@@ -17,6 +17,1485 @@
     "unidade": "m",
     "diagonal": "1"
   },
+  "nivel": {
+    "campo": "nivel",
+    "maximo": 20,
+    "classe": "classe",
+    "fonte": "Características de classe do SRD 5.2, traduzidas e resumidas pelo Lumen (CC BY 4.0). Com mais de uma classe, use a ficha para anotar a segunda.",
+    "classes": {
+      "Bárbaro": {
+        "dado": 12,
+        "tabela": {
+          "Fúrias": { "1": 2, "3": 3, "6": 4, "12": 5, "17": 6 },
+          "Dano da Fúria": { "1": "+2", "9": "+3", "16": "+4" },
+          "Maestrias com armas": { "1": 2, "4": 3, "10": 4 }
+        },
+        "niveis": {
+          "2": [
+            {
+              "nome": "Sentido de Perigo",
+              "texto": "Vantagem nas salvaguardas de Destreza, a não ser que esteja Incapacitado."
+            },
+            {
+              "nome": "Ataque Imprudente",
+              "texto": "No primeiro ataque do turno você pode atacar com Vantagem usando Força. Até o seu próximo turno, os ataques contra você também têm Vantagem."
+            }
+          ],
+          "3": [
+            {
+              "nome": "Conhecimento Primal",
+              "texto": "Você ganha proficiência em mais uma perícia de bárbaro: marque-a na ficha depois. Durante a Fúria, pode usar Força em testes de Acrobacia, Intimidação, Percepção, Furtividade ou Sobrevivência."
+            }
+          ],
+          "5": [
+            { "nome": "Ataque Extra", "texto": "Ao usar a ação de Atacar, você faz dois ataques em vez de um." },
+            {
+              "nome": "Movimento Rápido",
+              "texto": "Seu deslocamento aumenta 3 m enquanto não usar armadura pesada.",
+              "mudancas": { "+deslocamento": 3 }
+            }
+          ],
+          "7": [
+            { "nome": "Instinto Feral", "texto": "Vantagem na rolagem de Iniciativa." },
+            {
+              "nome": "Salto Instintivo",
+              "texto": "Na ação bônus em que entra em Fúria, você pode se mover até metade do deslocamento."
+            }
+          ],
+          "9": [
+            {
+              "nome": "Golpe Brutal",
+              "texto": "Ao usar Ataque Imprudente, você pode abrir mão da Vantagem em um ataque com Força. Se acertar, causa +1d10 de dano e um efeito: empurrar o alvo 4,5 m ou reduzir o deslocamento dele em 4,5 m."
+            }
+          ],
+          "11": [
+            {
+              "nome": "Fúria Implacável",
+              "texto": "Se cair a 0 PV durante a Fúria, faça uma salvaguarda de Constituição CD 10. Se passar, fica com o dobro do seu nível de bárbaro em PV. A CD sobe 5 a cada uso até você descansar."
+            }
+          ],
+          "13": [
+            {
+              "nome": "Golpe Brutal Aprimorado",
+              "texto": "Novos efeitos: o alvo tem Desvantagem na próxima salvaguarda e não faz ataques de oportunidade, ou o próximo ataque de outra criatura contra ele ganha +5."
+            }
+          ],
+          "15": [
+            {
+              "nome": "Fúria Persistente",
+              "texto": "Ao rolar Iniciativa, você pode recuperar todas as Fúrias (uma vez por descanso longo). A Fúria dura 10 minutos sem precisar ser mantida."
+            }
+          ],
+          "17": [
+            {
+              "nome": "Golpe Brutal Aprimorado (2d10)",
+              "texto": "O dano extra do Golpe Brutal vira 2d10, e você pode usar dois efeitos diferentes de uma vez."
+            }
+          ],
+          "18": [
+            {
+              "nome": "Força Indomável",
+              "texto": "Se o total de um teste ou salvaguarda de Força for menor que seu valor de Força, use o valor de Força."
+            }
+          ],
+          "20": [
+            {
+              "nome": "Campeão Primal",
+              "texto": "Força e Constituição aumentam 4, até o máximo de 25.",
+              "mudancas": { "+forca": 4, "+constituicao": 4 },
+              "limites": { "forca": 25, "constituicao": 25 }
+            }
+          ]
+        },
+        "subclasse": {
+          "nome": "Caminho do Berserker",
+          "niveis": {
+            "3": [
+              {
+                "nome": "Frenesi",
+                "texto": "Com Ataque Imprudente durante a Fúria, o primeiro alvo que você acertar no turno sofre dano extra: tantos d6 quanto o seu Dano da Fúria."
+              }
+            ],
+            "6": [{ "nome": "Fúria Irracional", "texto": "Você não pode ser Enfeitiçado nem Amedrontado durante a Fúria." }],
+            "10": [
+              {
+                "nome": "Retaliação",
+                "texto": "Ao sofrer dano de uma criatura a até 1,5 m, você pode usar a reação para atacá-la corpo a corpo."
+              }
+            ],
+            "14": [
+              {
+                "nome": "Presença Intimidadora",
+                "texto": "Com uma ação bônus, criaturas à sua escolha a até 9 m fazem salvaguarda de Sabedoria ou ficam Amedrontadas por 1 minuto."
+              }
+            ]
+          }
+        }
+      },
+      "Bardo": {
+        "dado": 8,
+        "tabela": { "Dado de Inspiração": { "1": "d6", "5": "d8", "10": "d10", "15": "d12" } },
+        "magia": {
+          "Truques": { "1": 2, "4": 3, "10": 4 },
+          "Magias preparadas": {
+            "1": 4,
+            "2": 5,
+            "3": 6,
+            "4": 7,
+            "5": 9,
+            "6": 10,
+            "7": 11,
+            "8": 12,
+            "9": 14,
+            "10": 15,
+            "11": 16,
+            "13": 17,
+            "15": 18,
+            "17": 19,
+            "18": 20,
+            "19": 21,
+            "20": 22
+          },
+          "Espaços": {
+            "1": "1º×2",
+            "2": "1º×3",
+            "3": "1º×4, 2º×2",
+            "4": "1º×4, 2º×3",
+            "5": "1º×4, 2º×3, 3º×2",
+            "6": "1º×4, 2º×3, 3º×3",
+            "7": "1º×4, 2º×3, 3º×3, 4º×1",
+            "8": "1º×4, 2º×3, 3º×3, 4º×2",
+            "9": "1º×4, 2º×3, 3º×3, 4º×3, 5º×1",
+            "10": "1º×4, 2º×3, 3º×3, 4º×3, 5º×2",
+            "11": "1º×4, 2º×3, 3º×3, 4º×3, 5º×2, 6º×1",
+            "13": "1º×4, 2º×3, 3º×3, 4º×3, 5º×2, 6º×1, 7º×1",
+            "15": "1º×4, 2º×3, 3º×3, 4º×3, 5º×2, 6º×1, 7º×1, 8º×1",
+            "17": "1º×4, 2º×3, 3º×3, 4º×3, 5º×2, 6º×1, 7º×1, 8º×1, 9º×1",
+            "18": "1º×4, 2º×3, 3º×3, 4º×3, 5º×3, 6º×1, 7º×1, 8º×1, 9º×1",
+            "19": "1º×4, 2º×3, 3º×3, 4º×3, 5º×3, 6º×2, 7º×1, 8º×1, 9º×1",
+            "20": "1º×4, 2º×3, 3º×3, 4º×3, 5º×3, 6º×2, 7º×2, 8º×1, 9º×1"
+          }
+        },
+        "niveis": {
+          "2": [
+            {
+              "nome": "Especialização",
+              "texto": "Escolha duas perícias em que é proficiente: o bônus de proficiência conta em dobro nelas."
+            },
+            {
+              "nome": "Pau para Toda Obra",
+              "texto": "Some metade do bônus de proficiência (arredondado para baixo) nos testes de perícias em que não é proficiente."
+            }
+          ],
+          "5": [
+            {
+              "nome": "Fonte de Inspiração",
+              "texto": "Você recupera a Inspiração Bárdica também no descanso curto e pode gastar um espaço de magia para recuperar um uso."
+            }
+          ],
+          "7": [
+            {
+              "nome": "Contraencanto",
+              "texto": "Com a reação, faça alguém a até 9 m (ou você) refazer com Vantagem uma salvaguarda que falhou contra Enfeitiçado ou Amedrontado."
+            }
+          ],
+          "9": [
+            {
+              "nome": "Especialização (mais duas)",
+              "texto": "Escolha mais duas perícias proficientes para dobrar o bônus de proficiência."
+            }
+          ],
+          "10": [
+            {
+              "nome": "Segredos Mágicos",
+              "texto": "Suas novas magias preparadas podem vir das listas de Bardo, Clérigo, Druida e Mago."
+            }
+          ],
+          "18": [
+            {
+              "nome": "Inspiração Superior",
+              "texto": "Ao rolar Iniciativa com menos de dois usos de Inspiração Bárdica, você volta a ter dois."
+            }
+          ],
+          "20": [
+            {
+              "nome": "Palavras da Criação",
+              "texto": "Palavra de Poder: Curar e Palavra de Poder: Matar ficam sempre preparadas e podem atingir um segundo alvo a até 3 m do primeiro."
+            }
+          ]
+        },
+        "subclasse": {
+          "nome": "Colégio do Conhecimento",
+          "niveis": {
+            "3": [
+              {
+                "nome": "Proficiências Bônus",
+                "texto": "Você ganha proficiência em três perícias à sua escolha: marque-as na ficha depois."
+              },
+              {
+                "nome": "Palavras Cortantes",
+                "texto": "Com a reação, gaste uma Inspiração Bárdica e subtraia o dado do teste, ataque ou dano de uma criatura a até 18 m."
+              }
+            ],
+            "6": [
+              {
+                "nome": "Descobertas Mágicas",
+                "texto": "Aprenda duas magias de Clérigo, Druida ou Mago. Elas ficam sempre preparadas."
+              }
+            ],
+            "14": [
+              {
+                "nome": "Perícia Inigualável",
+                "texto": "Ao falhar em um teste de atributo ou ataque, gaste uma Inspiração Bárdica e some o dado ao d20. Se ainda falhar, o uso não é gasto."
+              }
+            ]
+          }
+        }
+      },
+      "Bruxo": {
+        "dado": 8,
+        "tabela": { "Invocações Místicas": { "1": 1, "2": 3, "5": 5, "7": 6, "9": 7, "12": 8, "15": 9, "18": 10 } },
+        "magia": {
+          "Truques": { "1": 2, "4": 3, "10": 4 },
+          "Magias preparadas": {
+            "1": 2,
+            "2": 3,
+            "3": 4,
+            "4": 5,
+            "5": 6,
+            "6": 7,
+            "7": 8,
+            "8": 9,
+            "9": 10,
+            "11": 11,
+            "13": 12,
+            "15": 13,
+            "17": 14,
+            "19": 15
+          },
+          "Espaços": {
+            "1": "1º×1 (Magia de Pacto)",
+            "2": "1º×2 (Magia de Pacto)",
+            "3": "2º×2 (Magia de Pacto)",
+            "5": "3º×2 (Magia de Pacto)",
+            "7": "4º×2 (Magia de Pacto)",
+            "9": "5º×2 (Magia de Pacto)",
+            "11": "5º×3 (Magia de Pacto)",
+            "17": "5º×4 (Magia de Pacto)"
+          }
+        },
+        "niveis": {
+          "2": [
+            {
+              "nome": "Astúcia Mágica",
+              "texto": "Com um rito de 1 minuto, recupere até metade dos espaços de Magia de Pacto (arredondado para cima), uma vez por descanso longo."
+            }
+          ],
+          "9": [
+            {
+              "nome": "Contatar Patrono",
+              "texto": "Contatar Outro Plano fica sempre preparada. Uma vez por descanso longo, conjure-a sem gastar espaço e passe na salvaguarda dela."
+            }
+          ],
+          "11": [
+            {
+              "nome": "Arcano Místico (6º círculo)",
+              "texto": "Escolha uma magia de Bruxo de 6º círculo e conjure-a uma vez por descanso longo sem gastar espaço."
+            }
+          ],
+          "13": [{ "nome": "Arcano Místico (7º círculo)", "texto": "Escolha também uma magia de Bruxo de 7º círculo." }],
+          "15": [{ "nome": "Arcano Místico (8º círculo)", "texto": "Escolha também uma magia de Bruxo de 8º círculo." }],
+          "17": [{ "nome": "Arcano Místico (9º círculo)", "texto": "Escolha também uma magia de Bruxo de 9º círculo." }],
+          "20": [{ "nome": "Mestre Místico", "texto": "Astúcia Mágica recupera todos os espaços de Magia de Pacto." }]
+        },
+        "subclasse": {
+          "nome": "Patrono Ínfero",
+          "niveis": {
+            "3": [
+              {
+                "nome": "Bênção do Tenebroso",
+                "texto": "Quando um inimigo cai a 0 PV por você, ou a até 3 m de você, ganhe PV temporários iguais ao modificador de Carisma + nível de bruxo."
+              },
+              { "nome": "Magias do Ínfero", "texto": "Você ganha magias sempre preparadas, e outras nos níveis 5, 7 e 9." }
+            ],
+            "6": [
+              {
+                "nome": "Sorte do Tenebroso",
+                "texto": "Some 1d10 a um teste de atributo ou salvaguarda, um número de vezes igual ao modificador de Carisma por descanso longo."
+              }
+            ],
+            "10": [
+              {
+                "nome": "Resiliência Ínfera",
+                "texto": "A cada descanso, escolha um tipo de dano, exceto força: você tem resistência a ele."
+              }
+            ],
+            "14": [
+              {
+                "nome": "Lançar ao Inferno",
+                "texto": "Uma vez por turno, ao acertar um ataque, o alvo faz salvaguarda de Carisma ou some pelos Planos Inferiores e sofre 8d10 de dano psíquico, se não for Ínfero."
+              }
+            ]
+          }
+        }
+      },
+      "Clérigo": {
+        "dado": 8,
+        "tabela": {
+          "Canalizar Divindade": { "2": 2, "6": 3, "18": 4 },
+          "Centelha Divina": { "2": "1d8", "7": "2d8", "13": "3d8", "18": "4d8" }
+        },
+        "magia": {
+          "Truques": { "1": 3, "4": 4, "10": 5 },
+          "Magias preparadas": {
+            "1": 4,
+            "2": 5,
+            "3": 6,
+            "4": 7,
+            "5": 9,
+            "6": 10,
+            "7": 11,
+            "8": 12,
+            "9": 14,
+            "10": 15,
+            "11": 16,
+            "13": 17,
+            "15": 18,
+            "17": 19,
+            "18": 20,
+            "19": 21,
+            "20": 22
+          },
+          "Espaços": {
+            "1": "1º×2",
+            "2": "1º×3",
+            "3": "1º×4, 2º×2",
+            "4": "1º×4, 2º×3",
+            "5": "1º×4, 2º×3, 3º×2",
+            "6": "1º×4, 2º×3, 3º×3",
+            "7": "1º×4, 2º×3, 3º×3, 4º×1",
+            "8": "1º×4, 2º×3, 3º×3, 4º×2",
+            "9": "1º×4, 2º×3, 3º×3, 4º×3, 5º×1",
+            "10": "1º×4, 2º×3, 3º×3, 4º×3, 5º×2",
+            "11": "1º×4, 2º×3, 3º×3, 4º×3, 5º×2, 6º×1",
+            "13": "1º×4, 2º×3, 3º×3, 4º×3, 5º×2, 6º×1, 7º×1",
+            "15": "1º×4, 2º×3, 3º×3, 4º×3, 5º×2, 6º×1, 7º×1, 8º×1",
+            "17": "1º×4, 2º×3, 3º×3, 4º×3, 5º×2, 6º×1, 7º×1, 8º×1, 9º×1",
+            "18": "1º×4, 2º×3, 3º×3, 4º×3, 5º×3, 6º×1, 7º×1, 8º×1, 9º×1",
+            "19": "1º×4, 2º×3, 3º×3, 4º×3, 5º×3, 6º×2, 7º×1, 8º×1, 9º×1",
+            "20": "1º×4, 2º×3, 3º×3, 4º×3, 5º×3, 6º×2, 7º×2, 8º×1, 9º×1"
+          }
+        },
+        "niveis": {
+          "2": [
+            {
+              "nome": "Canalizar Divindade",
+              "texto": "Use Centelha Divina (cura ou causa dano) ou Expulsar Mortos-vivos. Um uso volta no descanso curto e todos no longo."
+            }
+          ],
+          "5": [
+            {
+              "nome": "Queimar Mortos-vivos",
+              "texto": "Expulsar Mortos-vivos também causa dano radiante: tantos d8 quanto o modificador de Sabedoria (mínimo 1d8)."
+            }
+          ],
+          "7": [
+            {
+              "nome": "Golpes Abençoados",
+              "texto": "Escolha: Golpe Divino (+1d8 necrótico ou radiante uma vez por turno com arma) ou Conjuração Potente (some Sabedoria ao dano dos truques)."
+            }
+          ],
+          "10": [
+            {
+              "nome": "Intervenção Divina",
+              "texto": "Uma vez por descanso longo, conjure sem gastar espaço uma magia de Clérigo de até 5º círculo."
+            }
+          ],
+          "14": [
+            {
+              "nome": "Golpes Abençoados Aprimorados",
+              "texto": "Golpe Divino passa a 2d8, ou Conjuração Potente dá PV temporários iguais ao dobro do modificador de Sabedoria."
+            }
+          ],
+          "20": [
+            {
+              "nome": "Intervenção Divina Maior",
+              "texto": "A Intervenção Divina pode conjurar Desejo. Depois disso, ela só volta após 2d4 descansos longos."
+            }
+          ]
+        },
+        "subclasse": {
+          "nome": "Domínio da Vida",
+          "niveis": {
+            "3": [
+              {
+                "nome": "Discípulo da Vida",
+                "texto": "Suas magias de cura com espaço de magia recuperam 2 + o círculo do espaço a mais."
+              },
+              {
+                "nome": "Magias do Domínio da Vida",
+                "texto": "Você ganha magias sempre preparadas, e outras nos níveis 5, 7 e 9."
+              },
+              {
+                "nome": "Preservar a Vida",
+                "texto": "Com Canalizar Divindade, divida 5 × seu nível de clérigo em PV entre criaturas feridas a até 9 m, até metade dos PV de cada uma."
+              }
+            ],
+            "6": [
+              {
+                "nome": "Curandeiro Abençoado",
+                "texto": "Ao curar outra criatura com um espaço de magia, você recupera 2 + o círculo do espaço."
+              }
+            ],
+            "17": [
+              {
+                "nome": "Cura Suprema",
+                "texto": "Os dados de cura das suas magias e de Canalizar Divindade valem sempre o máximo."
+              }
+            ]
+          }
+        }
+      },
+      "Druida": {
+        "dado": 8,
+        "tabela": {
+          "Usos da Forma Selvagem": { "2": 2, "6": 3, "17": 4 },
+          "Formas conhecidas": { "2": 4, "4": 6, "8": 8 },
+          "ND máximo da forma": { "2": "1/4", "4": "1/2", "8": "1" }
+        },
+        "magia": {
+          "Truques": { "1": 2, "4": 3, "10": 4 },
+          "Magias preparadas": {
+            "1": 4,
+            "2": 5,
+            "3": 6,
+            "4": 7,
+            "5": 9,
+            "6": 10,
+            "7": 11,
+            "8": 12,
+            "9": 14,
+            "10": 15,
+            "11": 16,
+            "13": 17,
+            "15": 18,
+            "17": 19,
+            "18": 20,
+            "19": 21,
+            "20": 22
+          },
+          "Espaços": {
+            "1": "1º×2",
+            "2": "1º×3",
+            "3": "1º×4, 2º×2",
+            "4": "1º×4, 2º×3",
+            "5": "1º×4, 2º×3, 3º×2",
+            "6": "1º×4, 2º×3, 3º×3",
+            "7": "1º×4, 2º×3, 3º×3, 4º×1",
+            "8": "1º×4, 2º×3, 3º×3, 4º×2",
+            "9": "1º×4, 2º×3, 3º×3, 4º×3, 5º×1",
+            "10": "1º×4, 2º×3, 3º×3, 4º×3, 5º×2",
+            "11": "1º×4, 2º×3, 3º×3, 4º×3, 5º×2, 6º×1",
+            "13": "1º×4, 2º×3, 3º×3, 4º×3, 5º×2, 6º×1, 7º×1",
+            "15": "1º×4, 2º×3, 3º×3, 4º×3, 5º×2, 6º×1, 7º×1, 8º×1",
+            "17": "1º×4, 2º×3, 3º×3, 4º×3, 5º×2, 6º×1, 7º×1, 8º×1, 9º×1",
+            "18": "1º×4, 2º×3, 3º×3, 4º×3, 5º×3, 6º×1, 7º×1, 8º×1, 9º×1",
+            "19": "1º×4, 2º×3, 3º×3, 4º×3, 5º×3, 6º×2, 7º×1, 8º×1, 9º×1",
+            "20": "1º×4, 2º×3, 3º×3, 4º×3, 5º×3, 6º×2, 7º×2, 8º×1, 9º×1"
+          }
+        },
+        "niveis": {
+          "2": [
+            {
+              "nome": "Forma Selvagem",
+              "texto": "Com uma ação bônus, vire uma Fera que você conhece, por um número de horas igual à metade do nível de druida."
+            },
+            {
+              "nome": "Companheiro Selvagem",
+              "texto": "Gaste um espaço de magia ou um uso da Forma Selvagem para conjurar Encontrar Familiar sem componentes materiais."
+            }
+          ],
+          "5": [
+            {
+              "nome": "Ressurgimento Selvagem",
+              "texto": "Sem usos da Forma Selvagem, troque um espaço de magia por um uso. Uma vez por descanso longo, troque um uso por um espaço de 1º círculo."
+            }
+          ],
+          "7": [
+            {
+              "nome": "Fúria Elemental",
+              "texto": "Escolha: Conjuração Potente (some Sabedoria ao dano dos truques) ou Golpe Primal (+1d8 elemental uma vez por turno)."
+            }
+          ],
+          "8": [{ "nome": "Formas com voo", "texto": "A Forma Selvagem já aceita Feras com deslocamento de voo." }],
+          "15": [
+            {
+              "nome": "Fúria Elemental Aprimorada",
+              "texto": "Conjuração Potente aumenta em 90 m o alcance dos truques de 3 m ou mais, ou Golpe Primal passa a 2d8."
+            }
+          ],
+          "18": [
+            {
+              "nome": "Magias de Fera",
+              "texto": "Você conjura magias na Forma Selvagem, exceto as que têm componente material com custo ou consumido."
+            }
+          ],
+          "20": [
+            {
+              "nome": "Arquidruida",
+              "texto": "Ao rolar Iniciativa sem usos da Forma Selvagem, recupere um. Você também pode converter usos em um espaço de magia e envelhece mais devagar."
+            }
+          ]
+        },
+        "subclasse": {
+          "nome": "Círculo da Terra",
+          "niveis": {
+            "3": [
+              {
+                "nome": "Magias do Círculo da Terra",
+                "texto": "A cada descanso longo, escolha um tipo de terreno: as magias dele ficam preparadas."
+              },
+              {
+                "nome": "Auxílio da Terra",
+                "texto": "Gaste um uso da Forma Selvagem: em uma área de 3 m de raio, 2d6 de dano necrótico nos inimigos e 2d6 de cura em um aliado."
+              }
+            ],
+            "6": [
+              {
+                "nome": "Recuperação Natural",
+                "texto": "Uma vez por descanso longo, conjure uma magia do Círculo sem espaço. No descanso curto, recupere espaços que somem até metade do nível de druida, nenhum de 6º círculo ou mais."
+              }
+            ],
+            "10": [
+              {
+                "nome": "Proteção da Natureza",
+                "texto": "Você não pode ser Envenenado e tem resistência ligada ao terreno escolhido."
+              }
+            ],
+            "14": [
+              {
+                "nome": "Santuário da Natureza",
+                "texto": "Gaste um uso da Forma Selvagem para criar um bosque espectral de 4,5 m que dá meia cobertura e a sua resistência aos aliados."
+              }
+            ]
+          }
+        }
+      },
+      "Feiticeiro": {
+        "dado": 6,
+        "tabela": {
+          "Pontos de Feitiçaria": {
+            "2": 2,
+            "3": 3,
+            "4": 4,
+            "5": 5,
+            "6": 6,
+            "7": 7,
+            "8": 8,
+            "9": 9,
+            "10": 10,
+            "11": 11,
+            "12": 12,
+            "13": 13,
+            "14": 14,
+            "15": 15,
+            "16": 16,
+            "17": 17,
+            "18": 18,
+            "19": 19,
+            "20": 20
+          },
+          "Opções de Metamagia": { "2": 2, "10": 4, "17": 6 }
+        },
+        "magia": {
+          "Truques": { "1": 4, "4": 5, "10": 6 },
+          "Magias preparadas": {
+            "1": 2,
+            "2": 4,
+            "3": 6,
+            "4": 7,
+            "5": 9,
+            "6": 10,
+            "7": 11,
+            "8": 12,
+            "9": 14,
+            "10": 15,
+            "11": 16,
+            "13": 17,
+            "15": 18,
+            "17": 19,
+            "18": 20,
+            "19": 21,
+            "20": 22
+          },
+          "Espaços": {
+            "1": "1º×2",
+            "2": "1º×3",
+            "3": "1º×4, 2º×2",
+            "4": "1º×4, 2º×3",
+            "5": "1º×4, 2º×3, 3º×2",
+            "6": "1º×4, 2º×3, 3º×3",
+            "7": "1º×4, 2º×3, 3º×3, 4º×1",
+            "8": "1º×4, 2º×3, 3º×3, 4º×2",
+            "9": "1º×4, 2º×3, 3º×3, 4º×3, 5º×1",
+            "10": "1º×4, 2º×3, 3º×3, 4º×3, 5º×2",
+            "11": "1º×4, 2º×3, 3º×3, 4º×3, 5º×2, 6º×1",
+            "13": "1º×4, 2º×3, 3º×3, 4º×3, 5º×2, 6º×1, 7º×1",
+            "15": "1º×4, 2º×3, 3º×3, 4º×3, 5º×2, 6º×1, 7º×1, 8º×1",
+            "17": "1º×4, 2º×3, 3º×3, 4º×3, 5º×2, 6º×1, 7º×1, 8º×1, 9º×1",
+            "18": "1º×4, 2º×3, 3º×3, 4º×3, 5º×3, 6º×1, 7º×1, 8º×1, 9º×1",
+            "19": "1º×4, 2º×3, 3º×3, 4º×3, 5º×3, 6º×2, 7º×1, 8º×1, 9º×1",
+            "20": "1º×4, 2º×3, 3º×3, 4º×3, 5º×3, 6º×2, 7º×2, 8º×1, 9º×1"
+          }
+        },
+        "niveis": {
+          "2": [
+            {
+              "nome": "Fonte de Magia",
+              "texto": "Você tem Pontos de Feitiçaria e pode trocar pontos por espaços de magia e o contrário. Eles voltam no descanso longo."
+            },
+            {
+              "nome": "Metamagia",
+              "texto": "Escolha duas opções de Metamagia para alterar suas magias gastando Pontos de Feitiçaria."
+            }
+          ],
+          "5": [
+            {
+              "nome": "Restauração Feiticeira",
+              "texto": "Uma vez por descanso longo, recupere no descanso curto até metade do seu nível em Pontos de Feitiçaria."
+            }
+          ],
+          "7": [
+            {
+              "nome": "Feitiçaria Encarnada",
+              "texto": "Sem usos de Feitiçaria Inata, ative-a por 2 Pontos de Feitiçaria. Com ela ativa, use até duas Metamagias por magia."
+            }
+          ],
+          "10": [{ "nome": "Metamagia (mais duas)", "texto": "Escolha mais duas opções de Metamagia." }],
+          "17": [{ "nome": "Metamagia (mais duas)", "texto": "Escolha mais duas opções de Metamagia." }],
+          "20": [
+            {
+              "nome": "Apoteose Arcana",
+              "texto": "Com Feitiçaria Inata ativa, uma Metamagia por turno não gasta Pontos de Feitiçaria."
+            }
+          ]
+        },
+        "subclasse": {
+          "nome": "Feitiçaria Dracônica",
+          "vida": { "nivel": 3, "valor": 3, "depois": 1 },
+          "niveis": {
+            "3": [
+              {
+                "nome": "Resiliência Dracônica",
+                "texto": "Seus PV máximos aumentam 3 agora e mais 1 a cada nível de feiticeiro. Sem armadura, sua CA é 10 + modificadores de Destreza e Carisma."
+              },
+              { "nome": "Magias Dracônicas", "texto": "Você ganha magias sempre preparadas, e outras nos níveis 5, 7 e 9." }
+            ],
+            "6": [
+              {
+                "nome": "Afinidade Elemental",
+                "texto": "Escolha ácido, frio, fogo, elétrico ou veneno: você tem resistência a ele e soma Carisma a uma rolagem de dano desse tipo por magia."
+              }
+            ],
+            "14": [
+              {
+                "nome": "Asas de Dragão",
+                "texto": "Com uma ação bônus, ganhe voo de 18 m por 1 hora, uma vez por descanso longo ou por 3 Pontos de Feitiçaria."
+              }
+            ],
+            "18": [
+              {
+                "nome": "Companheiro Dragão",
+                "texto": "Conjure Invocar Dragão sem componente material e, uma vez por descanso longo, sem gastar espaço."
+              }
+            ]
+          }
+        }
+      },
+      "Guardião": {
+        "dado": 10,
+        "tabela": { "Marca do Caçador sem gastar espaço": { "1": 2, "5": 3, "9": 4, "13": 5, "17": 6 } },
+        "magia": {
+          "Magias preparadas": { "1": 2, "2": 3, "3": 4, "4": 5, "5": 6, "7": 7, "9": 9, "11": 10, "13": 11, "15": 12, "17": 14, "19": 15 },
+          "Espaços": {
+            "1": "1º×2",
+            "3": "1º×3",
+            "5": "1º×4, 2º×2",
+            "7": "1º×4, 2º×3",
+            "9": "1º×4, 2º×3, 3º×2",
+            "11": "1º×4, 2º×3, 3º×3",
+            "13": "1º×4, 2º×3, 3º×3, 4º×1",
+            "15": "1º×4, 2º×3, 3º×3, 4º×2",
+            "17": "1º×4, 2º×3, 3º×3, 4º×3, 5º×1",
+            "19": "1º×4, 2º×3, 3º×3, 4º×3, 5º×2"
+          }
+        },
+        "niveis": {
+          "2": [
+            {
+              "nome": "Explorador Hábil",
+              "texto": "Escolha uma perícia proficiente para dobrar o bônus de proficiência e aprenda dois idiomas."
+            },
+            {
+              "nome": "Estilo de Luta",
+              "texto": "Escolha um talento de Estilo de Luta, ou aprenda dois truques de Druida."
+            }
+          ],
+          "5": [{ "nome": "Ataque Extra", "texto": "Ao usar a ação de Atacar, você faz dois ataques em vez de um." }],
+          "6": [
+            {
+              "nome": "Errante",
+              "texto": "Seu deslocamento aumenta 3 m sem armadura pesada, e você escala e nada com a mesma velocidade.",
+              "mudancas": { "+deslocamento": 3 }
+            }
+          ],
+          "9": [
+            {
+              "nome": "Especialização",
+              "texto": "Escolha mais duas perícias proficientes para dobrar o bônus de proficiência."
+            }
+          ],
+          "10": [
+            {
+              "nome": "Incansável",
+              "texto": "Com uma ação, ganhe 1d8 + Sabedoria de PV temporários, algumas vezes por descanso longo. Cada descanso curto reduz 1 nível de Exaustão."
+            }
+          ],
+          "13": [{ "nome": "Caçador Implacável", "texto": "Sofrer dano não quebra sua concentração em Marca do Caçador." }],
+          "14": [
+            {
+              "nome": "Véu da Natureza",
+              "texto": "Com uma ação bônus, fique Invisível até o fim do próximo turno, um número de vezes igual ao modificador de Sabedoria por descanso longo."
+            }
+          ],
+          "17": [
+            {
+              "nome": "Caçador Preciso",
+              "texto": "Vantagem nos ataques contra a criatura marcada pela Marca do Caçador."
+            }
+          ],
+          "18": [
+            {
+              "nome": "Sentidos Ferais",
+              "texto": "Você percebe criaturas a até 9 m sem depender da visão (percepção às cegas)."
+            }
+          ],
+          "20": [{ "nome": "Matador de Inimigos", "texto": "O dado da Marca do Caçador vira d10." }]
+        },
+        "subclasse": {
+          "nome": "Caçador",
+          "niveis": {
+            "3": [
+              {
+                "nome": "Saber do Caçador",
+                "texto": "Você sabe as imunidades, resistências e vulnerabilidades da criatura marcada pela Marca do Caçador."
+              },
+              {
+                "nome": "Presa do Caçador",
+                "texto": "Escolha Matador de Colossos (+1d8 uma vez por turno em alvo ferido) ou Destruidor de Hordas (um ataque extra em outra criatura próxima)."
+              }
+            ],
+            "7": [
+              {
+                "nome": "Táticas Defensivas",
+                "texto": "Escolha: ataques de oportunidade contra você têm Desvantagem, ou quem acerta você tem Desvantagem nos outros ataques do turno."
+              }
+            ],
+            "11": [
+              {
+                "nome": "Presa do Caçador Superior",
+                "texto": "Uma vez por turno, o dano extra da Marca do Caçador também atinge outra criatura a até 9 m da primeira."
+              }
+            ],
+            "15": [
+              {
+                "nome": "Defesa do Caçador Superior",
+                "texto": "Ao sofrer dano, use a reação para ter resistência àquele tipo até o fim do turno."
+              }
+            ]
+          }
+        }
+      },
+      "Guerreiro": {
+        "dado": 10,
+        "tabela": {
+          "Retomar o Fôlego": { "1": 2, "4": 3, "10": 4 },
+          "Maestrias com armas": { "1": 3, "4": 4, "10": 5, "16": 6 },
+          "Surto de Ação": { "2": 1, "17": 2 },
+          "Indomável": { "9": 1, "13": 2, "17": 3 }
+        },
+        "niveis": {
+          "2": [
+            {
+              "nome": "Surto de Ação",
+              "texto": "No seu turno, faça uma ação a mais, exceto a de Magia. Volta no descanso curto ou longo."
+            },
+            {
+              "nome": "Mente Tática",
+              "texto": "Ao falhar em um teste de atributo, gaste um uso de Retomar o Fôlego e some 1d10. Se ainda falhar, o uso não é gasto."
+            }
+          ],
+          "5": [
+            { "nome": "Ataque Extra", "texto": "Ao usar a ação de Atacar, você faz dois ataques em vez de um." },
+            {
+              "nome": "Mudança Tática",
+              "texto": "Ao usar Retomar o Fôlego com ação bônus, mova-se até metade do deslocamento sem ataques de oportunidade."
+            }
+          ],
+          "9": [
+            {
+              "nome": "Indomável",
+              "texto": "Ao falhar em uma salvaguarda, role de novo somando seu nível de guerreiro. Volta no descanso longo."
+            },
+            {
+              "nome": "Mestre Tático",
+              "texto": "Troque a maestria da arma por Empurrar, Enfraquecer ou Lentidão em um ataque."
+            }
+          ],
+          "11": [{ "nome": "Dois Ataques Extras", "texto": "Ao usar a ação de Atacar, você faz três ataques." }],
+          "13": [
+            {
+              "nome": "Ataques Estudados",
+              "texto": "Ao errar um ataque, você tem Vantagem no próximo ataque contra a mesma criatura até o fim do próximo turno."
+            }
+          ],
+          "20": [{ "nome": "Três Ataques Extras", "texto": "Ao usar a ação de Atacar, você faz quatro ataques." }]
+        },
+        "subclasse": {
+          "nome": "Campeão",
+          "niveis": {
+            "3": [
+              { "nome": "Crítico Aprimorado", "texto": "Seus ataques são críticos com 19 ou 20." },
+              {
+                "nome": "Atleta Notável",
+                "texto": "Vantagem em Iniciativa e Atletismo. Após um crítico, mova-se até metade do deslocamento sem ataques de oportunidade."
+              }
+            ],
+            "7": [{ "nome": "Estilo de Luta Adicional", "texto": "Escolha mais um talento de Estilo de Luta." }],
+            "10": [
+              { "nome": "Combatente Heroico", "texto": "Em combate, ganhe Inspiração Heroica ao começar o turno sem ela." }
+            ],
+            "15": [{ "nome": "Crítico Superior", "texto": "Seus ataques são críticos com 18, 19 ou 20." }],
+            "18": [
+              {
+                "nome": "Sobrevivente",
+                "texto": "Vantagem nos testes contra a morte, e 18 a 20 conta como 20. Ferido e com pelo menos 1 PV, você recupera 5 + Constituição no início de cada turno."
+              }
+            ]
+          }
+        }
+      },
+      "Ladino": {
+        "dado": 8,
+        "tabela": {
+          "Ataque Furtivo": {
+            "1": "1d6",
+            "3": "2d6",
+            "5": "3d6",
+            "7": "4d6",
+            "9": "5d6",
+            "11": "6d6",
+            "13": "7d6",
+            "15": "8d6",
+            "17": "9d6",
+            "19": "10d6"
+          }
+        },
+        "niveis": {
+          "2": [{ "nome": "Ação Ardilosa", "texto": "Use a ação bônus para Correr, Desengajar ou Esconder-se." }],
+          "3": [
+            {
+              "nome": "Mira Firme",
+              "texto": "Se não se moveu no turno, use a ação bônus para ter Vantagem no próximo ataque. Seu deslocamento vira 0 até o fim do turno."
+            }
+          ],
+          "5": [
+            {
+              "nome": "Golpe Ardiloso",
+              "texto": "Troque dados do Ataque Furtivo por efeitos: envenenar, derrubar ou recuar sem ataques de oportunidade."
+            },
+            {
+              "nome": "Esquiva Sobrenatural",
+              "texto": "Com a reação, reduza à metade o dano de um ataque de alguém que você vê."
+            }
+          ],
+          "6": [
+            {
+              "nome": "Especialização (mais duas)",
+              "texto": "Escolha mais duas perícias proficientes para dobrar o bônus de proficiência."
+            }
+          ],
+          "7": [
+            {
+              "nome": "Evasão",
+              "texto": "Em salvaguardas de Destreza para metade do dano, você não sofre nada se passar e só metade se falhar."
+            },
+            {
+              "nome": "Talento Confiável",
+              "texto": "Em testes com perícia ou ferramenta proficiente, um 9 ou menos no d20 conta como 10."
+            }
+          ],
+          "11": [
+            {
+              "nome": "Golpe Ardiloso Aprimorado",
+              "texto": "Use até dois efeitos de Golpe Ardiloso no mesmo Ataque Furtivo."
+            }
+          ],
+          "14": [
+            {
+              "nome": "Golpes Traiçoeiros",
+              "texto": "Novos efeitos do Golpe Ardiloso: atordoar os movimentos (2d6), nocautear (6d6) ou cegar (3d6)."
+            }
+          ],
+          "15": [
+            {
+              "nome": "Mente Escorregadia",
+              "texto": "Você ganha proficiência nas salvaguardas de Sabedoria e Carisma.",
+              "mudancas": { "prof_res_sabedoria": true, "prof_res_carisma": true }
+            }
+          ],
+          "18": [{ "nome": "Elusivo", "texto": "Nenhum ataque tem Vantagem contra você, a não ser que esteja Incapacitado." }],
+          "20": [
+            {
+              "nome": "Golpe de Sorte",
+              "texto": "Ao falhar em um teste de d20, transforme o resultado em 20. Volta no descanso curto ou longo."
+            }
+          ]
+        },
+        "subclasse": {
+          "nome": "Ladrão",
+          "niveis": {
+            "3": [
+              {
+                "nome": "Mãos Rápidas",
+                "texto": "Com a ação bônus, faça Prestidigitação para abrir fechaduras, desarmar armadilhas ou furtar, ou use um objeto."
+              },
+              {
+                "nome": "Trabalho em Telhados",
+                "texto": "Você escala com seu deslocamento e pode usar Destreza na distância de salto."
+              }
+            ],
+            "9": [
+              {
+                "nome": "Furtividade Suprema",
+                "texto": "Novo efeito do Golpe Ardiloso (1d6): atacar escondido sem se revelar, se terminar o turno com boa cobertura."
+              }
+            ],
+            "13": [
+              {
+                "nome": "Usar Dispositivo Mágico",
+                "texto": "Sintonize até quatro itens mágicos, tenha 1 chance em 6 de não gastar cargas e use qualquer pergaminho de magia."
+              }
+            ],
+            "17": [
+              {
+                "nome": "Reflexos de Ladrão",
+                "texto": "Na primeira rodada de combate você tem dois turnos: um na Iniciativa normal e outro na Iniciativa menos 10."
+              }
+            ]
+          }
+        }
+      },
+      "Mago": {
+        "dado": 6,
+        "magia": {
+          "Truques": { "1": 3, "4": 4, "10": 5 },
+          "Magias preparadas": {
+            "1": 4,
+            "2": 5,
+            "3": 6,
+            "4": 7,
+            "5": 9,
+            "6": 10,
+            "7": 11,
+            "8": 12,
+            "9": 14,
+            "10": 15,
+            "11": 16,
+            "13": 17,
+            "14": 18,
+            "15": 19,
+            "16": 21,
+            "17": 22,
+            "18": 23,
+            "19": 24,
+            "20": 25
+          },
+          "Espaços": {
+            "1": "1º×2",
+            "2": "1º×3",
+            "3": "1º×4, 2º×2",
+            "4": "1º×4, 2º×3",
+            "5": "1º×4, 2º×3, 3º×2",
+            "6": "1º×4, 2º×3, 3º×3",
+            "7": "1º×4, 2º×3, 3º×3, 4º×1",
+            "8": "1º×4, 2º×3, 3º×3, 4º×2",
+            "9": "1º×4, 2º×3, 3º×3, 4º×3, 5º×1",
+            "10": "1º×4, 2º×3, 3º×3, 4º×3, 5º×2",
+            "11": "1º×4, 2º×3, 3º×3, 4º×3, 5º×2, 6º×1",
+            "13": "1º×4, 2º×3, 3º×3, 4º×3, 5º×2, 6º×1, 7º×1",
+            "15": "1º×4, 2º×3, 3º×3, 4º×3, 5º×2, 6º×1, 7º×1, 8º×1",
+            "17": "1º×4, 2º×3, 3º×3, 4º×3, 5º×2, 6º×1, 7º×1, 8º×1, 9º×1",
+            "18": "1º×4, 2º×3, 3º×3, 4º×3, 5º×3, 6º×1, 7º×1, 8º×1, 9º×1",
+            "19": "1º×4, 2º×3, 3º×3, 4º×3, 5º×3, 6º×2, 7º×1, 8º×1, 9º×1",
+            "20": "1º×4, 2º×3, 3º×3, 4º×3, 5º×3, 6º×2, 7º×2, 8º×1, 9º×1"
+          }
+        },
+        "niveis": {
+          "2": [
+            {
+              "nome": "Erudito",
+              "texto": "Escolha Arcanismo, História, Investigação, Medicina, Natureza ou Religião, se for proficiente: o bônus de proficiência conta em dobro."
+            }
+          ],
+          "5": [
+            { "nome": "Memorizar Magia", "texto": "No descanso curto, troque uma magia preparada por outra do grimório." }
+          ],
+          "18": [
+            {
+              "nome": "Maestria em Magias",
+              "texto": "Escolha uma magia de 1º e uma de 2º círculo do grimório: conjure-as no círculo mínimo sem gastar espaço."
+            }
+          ],
+          "20": [
+            {
+              "nome": "Magias Assinatura",
+              "texto": "Escolha duas magias de 3º círculo: ficam sempre preparadas e cada uma pode ser conjurada uma vez por descanso sem gastar espaço."
+            }
+          ]
+        },
+        "subclasse": {
+          "nome": "Evocador",
+          "niveis": {
+            "3": [
+              {
+                "nome": "Erudito em Evocação",
+                "texto": "Acrescente ao grimório duas magias de Evocação de até 2º círculo e mais uma a cada novo círculo."
+              },
+              {
+                "nome": "Truque Potente",
+                "texto": "Seus truques de dano causam metade do dano quando erram ou o alvo passa na salvaguarda."
+              }
+            ],
+            "6": [
+              {
+                "nome": "Esculpir Magias",
+                "texto": "Proteja das suas Evocações um número de criaturas igual a 1 + o círculo da magia."
+              }
+            ],
+            "10": [{ "nome": "Evocação Fortalecida", "texto": "Some Inteligência a uma rolagem de dano das suas Evocações." }],
+            "14": [
+              {
+                "nome": "Sobrecarga",
+                "texto": "Uma magia de até 5º círculo causa o dano máximo. Repetir antes do descanso longo causa dano necrótico em você."
+              }
+            ]
+          }
+        }
+      },
+      "Monge": {
+        "dado": 8,
+        "tabela": {
+          "Artes Marciais": { "1": "1d6", "5": "1d8", "11": "1d10", "17": "1d12" },
+          "Pontos de Foco": {
+            "2": 2,
+            "3": 3,
+            "4": 4,
+            "5": 5,
+            "6": 6,
+            "7": 7,
+            "8": 8,
+            "9": 9,
+            "10": 10,
+            "11": 11,
+            "12": 12,
+            "13": 13,
+            "14": 14,
+            "15": 15,
+            "16": 16,
+            "17": 17,
+            "18": 18,
+            "19": 19,
+            "20": 20
+          }
+        },
+        "niveis": {
+          "2": [
+            {
+              "nome": "Foco do Monge",
+              "texto": "Gaste Pontos de Foco em Rajada de Golpes, Defesa Paciente e Passo do Vento. Eles voltam no descanso curto ou longo."
+            },
+            {
+              "nome": "Movimento sem Armadura",
+              "texto": "Seu deslocamento aumenta 3 m sem armadura nem escudo.",
+              "mudancas": { "+deslocamento": 3 }
+            },
+            {
+              "nome": "Metabolismo Extraordinário",
+              "texto": "Uma vez por descanso longo, ao rolar Iniciativa, recupere todo o Foco e PV iguais ao dado de Artes Marciais + nível de monge."
+            }
+          ],
+          "3": [
+            {
+              "nome": "Defletir Ataques",
+              "texto": "Com a reação, reduza o dano contundente, cortante ou perfurante em 1d10 + Destreza + nível de monge. Se zerar, gaste 1 Foco para devolver parte dele."
+            }
+          ],
+          "4": [{ "nome": "Queda Lenta", "texto": "Com a reação, reduza o dano de queda em 5 × seu nível de monge." }],
+          "5": [
+            { "nome": "Ataque Extra", "texto": "Ao usar a ação de Atacar, você faz dois ataques em vez de um." },
+            {
+              "nome": "Ataque Atordoante",
+              "texto": "Uma vez por turno, ao acertar, gaste 1 Foco: o alvo faz salvaguarda de Constituição ou fica Atordoado até o seu próximo turno."
+            }
+          ],
+          "6": [
+            { "nome": "Golpes Potencializados", "texto": "Seus golpes desarmados podem causar dano de força." },
+            {
+              "nome": "Movimento sem Armadura (+4,5 m)",
+              "texto": "O bônus de deslocamento passa a 4,5 m.",
+              "mudancas": { "+deslocamento": 1.5 }
+            }
+          ],
+          "7": [
+            {
+              "nome": "Evasão",
+              "texto": "Em salvaguardas de Destreza para metade do dano, você não sofre nada se passar e só metade se falhar."
+            }
+          ],
+          "9": [
+            {
+              "nome": "Movimento Acrobático",
+              "texto": "Sem armadura nem escudo, você anda por paredes e sobre líquidos durante o movimento."
+            }
+          ],
+          "10": [
+            {
+              "nome": "Foco Elevado",
+              "texto": "Rajada de Golpes faz três ataques, Defesa Paciente dá PV temporários e Passo do Vento leva um aliado junto."
+            },
+            {
+              "nome": "Autorrestauração",
+              "texto": "No fim do seu turno, remova Enfeitiçado, Amedrontado ou Envenenado de você."
+            },
+            {
+              "nome": "Movimento sem Armadura (+6 m)",
+              "texto": "O bônus de deslocamento passa a 6 m.",
+              "mudancas": { "+deslocamento": 1.5 }
+            }
+          ],
+          "13": [{ "nome": "Defletir Energia", "texto": "Defletir Ataques funciona contra qualquer tipo de dano." }],
+          "14": [
+            {
+              "nome": "Sobrevivente Disciplinado",
+              "texto": "Você é proficiente em todas as salvaguardas e pode gastar 1 Foco para refazer uma que falhou.",
+              "mudancas": {
+                "prof_res_forca": true,
+                "prof_res_destreza": true,
+                "prof_res_constituicao": true,
+                "prof_res_inteligencia": true,
+                "prof_res_sabedoria": true,
+                "prof_res_carisma": true
+              }
+            },
+            {
+              "nome": "Movimento sem Armadura (+7,5 m)",
+              "texto": "O bônus de deslocamento passa a 7,5 m.",
+              "mudancas": { "+deslocamento": 1.5 }
+            }
+          ],
+          "15": [{ "nome": "Foco Perfeito", "texto": "Ao rolar Iniciativa com 3 Pontos de Foco ou menos, volte a ter 4." }],
+          "18": [
+            {
+              "nome": "Defesa Superior",
+              "texto": "Gaste 3 Focos no início do turno para ter resistência a todo dano, exceto de força, por 1 minuto."
+            },
+            {
+              "nome": "Movimento sem Armadura (+9 m)",
+              "texto": "O bônus de deslocamento passa a 9 m.",
+              "mudancas": { "+deslocamento": 1.5 }
+            }
+          ],
+          "20": [
+            {
+              "nome": "Corpo e Mente",
+              "texto": "Destreza e Sabedoria aumentam 4, até o máximo de 25.",
+              "mudancas": { "+destreza": 4, "+sabedoria": 4 },
+              "limites": { "destreza": 25, "sabedoria": 25 }
+            }
+          ]
+        },
+        "subclasse": {
+          "nome": "Guerreiro da Mão Aberta",
+          "niveis": {
+            "3": [
+              {
+                "nome": "Técnica da Mão Aberta",
+                "texto": "Ao acertar com a Rajada de Golpes, impeça ataques de oportunidade, empurre 4,5 m ou derrube o alvo."
+              }
+            ],
+            "6": [
+              {
+                "nome": "Integridade Corporal",
+                "texto": "Com uma ação bônus, recupere o dado de Artes Marciais + Sabedoria em PV, algumas vezes por descanso longo."
+              }
+            ],
+            "11": [
+              {
+                "nome": "Passo Veloz",
+                "texto": "Depois de qualquer outra ação bônus, você também pode usar Passo do Vento."
+              }
+            ],
+            "17": [
+              {
+                "nome": "Palma Vibrante",
+                "texto": "Ao acertar um golpe desarmado, gaste 4 Focos para criar vibrações letais que você pode encerrar depois para causar muito dano."
+              }
+            ]
+          }
+        }
+      },
+      "Paladino": {
+        "dado": 10,
+        "tabela": {
+          "Cura pelas Mãos": {
+            "1": "5 PV",
+            "2": "10 PV",
+            "3": "15 PV",
+            "4": "20 PV",
+            "5": "25 PV",
+            "6": "30 PV",
+            "7": "35 PV",
+            "8": "40 PV",
+            "9": "45 PV",
+            "10": "50 PV",
+            "11": "55 PV",
+            "12": "60 PV",
+            "13": "65 PV",
+            "14": "70 PV",
+            "15": "75 PV",
+            "16": "80 PV",
+            "17": "85 PV",
+            "18": "90 PV",
+            "19": "95 PV",
+            "20": "100 PV"
+          },
+          "Canalizar Divindade": { "3": 2, "11": 3 }
+        },
+        "magia": {
+          "Magias preparadas": { "1": 2, "2": 3, "3": 4, "4": 5, "5": 6, "7": 7, "9": 9, "11": 10, "13": 11, "15": 12, "17": 14, "19": 15 },
+          "Espaços": {
+            "1": "1º×2",
+            "3": "1º×3",
+            "5": "1º×4, 2º×2",
+            "7": "1º×4, 2º×3",
+            "9": "1º×4, 2º×3, 3º×2",
+            "11": "1º×4, 2º×3, 3º×3",
+            "13": "1º×4, 2º×3, 3º×3, 4º×1",
+            "15": "1º×4, 2º×3, 3º×3, 4º×2",
+            "17": "1º×4, 2º×3, 3º×3, 4º×3, 5º×1",
+            "19": "1º×4, 2º×3, 3º×3, 4º×3, 5º×2"
+          }
+        },
+        "niveis": {
+          "2": [
+            {
+              "nome": "Estilo de Luta",
+              "texto": "Escolha um talento de Estilo de Luta, ou aprenda dois truques de Clérigo."
+            },
+            {
+              "nome": "Destruição do Paladino",
+              "texto": "Destruição Divina fica sempre preparada e pode ser conjurada uma vez por descanso longo sem gastar espaço."
+            }
+          ],
+          "3": [
+            {
+              "nome": "Canalizar Divindade",
+              "texto": "Use Sentido Divino e as opções do seu juramento. Um uso volta no descanso curto e todos no longo."
+            }
+          ],
+          "5": [
+            { "nome": "Ataque Extra", "texto": "Ao usar a ação de Atacar, você faz dois ataques em vez de um." },
+            {
+              "nome": "Montaria Fiel",
+              "texto": "Encontrar Montaria fica sempre preparada e pode ser conjurada uma vez por descanso longo sem gastar espaço."
+            }
+          ],
+          "6": [
+            {
+              "nome": "Aura de Proteção",
+              "texto": "Você e os aliados a até 3 m somam seu modificador de Carisma (mínimo +1) nas salvaguardas."
+            }
+          ],
+          "9": [
+            {
+              "nome": "Abjurar Inimigos",
+              "texto": "Com Canalizar Divindade, criaturas a até 18 m fazem salvaguarda de Sabedoria ou ficam Amedrontadas por 1 minuto ou até sofrerem dano."
+            }
+          ],
+          "10": [{ "nome": "Aura de Coragem", "texto": "Você e os aliados na sua aura não podem ser Amedrontados." }],
+          "11": [
+            {
+              "nome": "Golpes Radiantes",
+              "texto": "Seus ataques corpo a corpo e desarmados causam +1d8 de dano radiante."
+            }
+          ],
+          "14": [
+            {
+              "nome": "Toque Restaurador",
+              "texto": "Ao usar Cura pelas Mãos, gaste 5 PV da reserva por condição para remover Cego, Enfeitiçado, Surdo, Amedrontado, Paralisado ou Atordoado."
+            }
+          ],
+          "18": [{ "nome": "Expansão da Aura", "texto": "Sua aura passa a ter 9 m." }]
+        },
+        "subclasse": {
+          "nome": "Juramento da Devoção",
+          "niveis": {
+            "3": [
+              {
+                "nome": "Magias do Juramento da Devoção",
+                "texto": "Você ganha magias sempre preparadas, e outras nos níveis 5, 9, 13 e 17."
+              },
+              {
+                "nome": "Arma Sagrada",
+                "texto": "Com Canalizar Divindade, some Carisma aos ataques com uma arma por 10 minutos e escolha causar dano radiante."
+              }
+            ],
+            "7": [{ "nome": "Aura de Devoção", "texto": "Você e os aliados na sua aura não podem ser Enfeitiçados." }],
+            "15": [
+              {
+                "nome": "Destruição Protetora",
+                "texto": "Ao conjurar Destruição Divina, você e os aliados na aura têm meia cobertura até o seu próximo turno."
+              }
+            ],
+            "20": [
+              {
+                "nome": "Halo Sagrado",
+                "texto": "Uma vez por descanso longo, fortaleça a aura por 10 minutos: ela ilumina, fere inimigos e protege você de Ínferos e Mortos-vivos."
+              }
+            ]
+          }
+        }
+      }
+    },
+    "passos": [
+      { "tipo": "caracteristicas", "titulo": "O que sua classe ganha", "campo": "tracos" },
+      {
+        "tipo": "subclasse",
+        "titulo": "Sua subclasse",
+        "campo": "tracos",
+        "texto": "O SRD traz uma subclasse para cada classe. Se a sua for outra, escreva o que ela ganha neste nível."
+      },
+      {
+        "tipo": "texto",
+        "titulo": "Sua espécie",
+        "texto": "Sua linhagem ensina mais uma magia neste nível. Ela fica sempre preparada e pode ser conjurada uma vez por descanso longo sem gastar espaço.",
+        "niveis": [3, 5],
+        "so": { "especie": ["Elfo", "Tiferino"] },
+        "campo": "tracos",
+        "linha": "Magia da linhagem"
+      },
+      {
+        "tipo": "texto",
+        "titulo": "Sua espécie",
+        "texto": "Voo Dracônico: com uma ação bônus, ganhe voo igual ao seu deslocamento por 10 minutos, uma vez por descanso longo.",
+        "niveis": [5],
+        "so": { "especie": ["Draconato"] },
+        "campo": "tracos",
+        "linha": "Voo Dracônico"
+      },
+      {
+        "tipo": "texto",
+        "titulo": "Sua espécie",
+        "texto": "Forma Grande: com uma ação bônus, fique Grande por 10 minutos, com Vantagem em testes de Força e +3 m de deslocamento, uma vez por descanso longo.",
+        "niveis": [5],
+        "so": { "especie": ["Golias"] },
+        "campo": "tracos",
+        "linha": "Forma Grande"
+      },
+      {
+        "tipo": "somar",
+        "titulo": "Aumento de atributo ou talento",
+        "texto": "Some 2 em um atributo ou 1 em dois, até o máximo de 20. Ou escolha outro talento no lugar.",
+        "niveis": [4, 8, 12, 16],
+        "niveis_por": { "Guerreiro": [4, 6, 8, 12, 14, 16], "Ladino": [4, 8, 10, 12, 16] },
+        "campos": ["forca", "destreza", "constituicao", "inteligencia", "sabedoria", "carisma"],
+        "pontos": 2,
+        "por_campo": 2,
+        "limite": 20,
+        "alternativa": {
+          "rotulo": "Escolher outro talento",
+          "campo": "tracos",
+          "prefixo": "Talento",
+          "texto": "Se o talento também aumentar um atributo, mude o atributo na ficha depois."
+        }
+      },
+      {
+        "tipo": "anotar",
+        "titulo": "Dádiva Épica",
+        "texto": "Escolha uma Dádiva Épica (ou outro talento) e, no próximo passo, o atributo que ela aumenta.",
+        "niveis": [19],
+        "campo": "tracos",
+        "prefixo": "Dádiva Épica",
+        "quantos": 1,
+        "opcoes": [
+          {
+            "nome": "Dádiva da Proeza em Combate",
+            "texto": "Uma vez por turno, transforme um ataque que errou em acerto."
+          },
+          { "nome": "Dádiva da Viagem Dimensional", "texto": "Depois de Atacar ou usar Magia, teleporte-se até 9 m." },
+          {
+            "nome": "Dádiva do Destino",
+            "texto": "Some ou subtraia 2d4 de um teste de d20 a até 18 m. Volta na Iniciativa ou no descanso."
+          },
+          {
+            "nome": "Dádiva da Ofensiva Irresistível",
+            "texto": "Seu dano físico ignora resistência, e um 20 no ataque causa dano extra igual ao atributo aumentado. Aumenta só Força ou Destreza."
+          },
+          {
+            "nome": "Dádiva da Recordação de Magia",
+            "texto": "Ao usar um espaço de 1º a 4º círculo, role 1d4: se sair o número do círculo, o espaço não é gasto. Aumenta só Inteligência, Sabedoria ou Carisma. Exige conjuração."
+          },
+          {
+            "nome": "Dádiva do Espírito da Noite",
+            "texto": "Na penumbra ou no escuro, fique Invisível com uma ação bônus e tenha resistência a quase todo dano."
+          },
+          { "nome": "Dádiva da Visão Verdadeira", "texto": "Você tem visão verdadeira de 18 m." }
+        ]
+      },
+      {
+        "tipo": "somar",
+        "titulo": "Atributo da Dádiva Épica",
+        "texto": "Some 1 em um atributo, até o máximo de 30.",
+        "niveis": [19],
+        "campos": ["forca", "destreza", "constituicao", "inteligencia", "sabedoria", "carisma"],
+        "pontos": 1,
+        "por_campo": 1,
+        "limite": 30
+      },
+      {
+        "tipo": "anotar",
+        "titulo": "Magias novas",
+        "texto": "Se aprendeu ou preparou magias neste nível, procure e adicione aqui. Você pode pular e fazer depois.",
+        "so": { "classe": ["Bardo", "Bruxo", "Clérigo", "Druida", "Feiticeiro", "Guardião", "Mago", "Paladino"] },
+        "campo": "magias_preparadas",
+        "opcional": true,
+        "sugestoes": { "secao": "magias", "igual": { "classe": "classe" } }
+      },
+      {
+        "tipo": "vida",
+        "titulo": "Pontos de Vida",
+        "texto": "Use o valor fixo da classe ou role o Dado de Vida. O modificador de Constituição entra sozinho.",
+        "campo": "vida_maxima",
+        "soma": "mod_constituicao",
+        "minimo": 1,
+        "retroativo": true,
+        "extras": [{ "nome": "Tenacidade dos anões", "valor": 1, "so": { "especie": ["Anão"] } }]
+      },
+      { "tipo": "numeros", "tabela": "tabela", "campo": "tracos", "prefixo": "Números da classe" },
+      { "tipo": "numeros", "tabela": "magia", "campo": "magias_preparadas", "prefixo": "Magias da classe" }
+    ]
+  },
   "ficha": {
     "atributos": [
       {

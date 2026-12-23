@@ -4,18 +4,11 @@ name: Apps (Windows e Android)
 # (Releases > "Última versão"). Os apps abrem o site publicado, então o
 # conteúdo se atualiza sozinho; só é preciso gerar de novo quando a "casca"
 # dos apps muda.
+#
+# Só roda pelo botão "Run workflow", por enquanto: sem uma assinatura fixa
+# (segredo ANDROID_KEYSTORE_B64), cada APK novo obriga as pessoas a desinstalar o anterior.
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - 'electron/**'
-      - 'capacitor.config.json'
-      - 'android-recursos/**'
-      - 'scripts/android-permissoes.mjs'
-      - 'icones/**'
-      - 'package.json'
-      - '.github/workflows/apps.yml'
 
 permissions:
   contents: write

@@ -14,6 +14,8 @@ import { iniciarVez, minhaVez } from './vez.js';
 import { iniciarDados3d, codificar } from './dados3d.js';
 import { atalhosDe, htmlAtalhos, editarAtalhos } from './atalhos.js';
 import { baixarFichaPdf } from './fichapdf.js';
+import { htmlNivel, abrirGuiaDeNivel, desfazerSubida } from './nivel.js';
+import { aplicarMudancas } from './nivel-regras.js';
 import { PACOTE_DEMO, entrarDemo, sairDemo } from './demo.js';
 import { iniciarComunidade } from './comunidade.js';
 
@@ -442,7 +444,8 @@ function renderFicha() {
 
   const secao = (titulo, corpo, cls = '') => corpo ? `<section class="${cls}" data-secao="${esc(titulo || '')}">${titulo ? `<h3>${esc(titulo)}</h3>` : ''}${corpo}</section>` : '';
   const meusAtalhos = atalhosDe(p), editavel = possoEditar(p);
-  let html = meusAtalhos.length || editavel ? `<section class="ficha-atalhos"><h3>Atalhos</h3><div class="rolagens">${htmlAtalhos(meusAtalhos)}
+  let html = htmlNivel(pac, p, editavel);
+  html += meusAtalhos.length || editavel ? `<section class="ficha-atalhos"><h3>Atalhos</h3><div class="rolagens">${htmlAtalhos(meusAtalhos)}
     ${editavel ? `<button data-editar-atalhos>${meusAtalhos.length ? '✎ Mudar' : '★ Criar atalho de rolagem'}</button>` : ''}</div></section>` : '';
   for (const sec of secoesDaFicha(pac)) {
     let corpo = '';
@@ -481,6 +484,8 @@ $('#ficha').addEventListener('click', (e) => {
   else if ('pdf' in d) baixarPdf(p, e.target);
   else if (d.atalho) rolarAtalho(d.atalho, p);
   else if ('editarAtalhos' in d) abrirAtalhos(p);
+  else if ('subirNivel' in d) abrirGuiaDeNivel(p.id, { pacoteDe, rolarNoChat, avisar });
+  else if ('desfazerNivel' in d) { if (confirmarDuasVezes(e.target)) desfazerSubida(pacoteDe(p), p, avisar); }
   else if (e.target.closest('[data-retrato]')) {
     escolherImagem((src) => {
       p.retrato = src;
@@ -564,11 +569,7 @@ function personagemAlvo() {
 }
 // aplica um item do Manual na ficha: { campo: valor } troca, { '+campo': n } soma, { '<<campo': texto } acrescenta uma linha
 function aplicarNaFicha(p, mudancas) {
-  for (const [k, v] of Object.entries(mudancas)) {
-    if (k.startsWith('+')) p.valores[k.slice(1)] = (Number(p.valores[k.slice(1)]) || 0) + Number(v);
-    else if (k.startsWith('<<')) { const c = k.slice(2), atual = String(p.valores[c] || '').trim(); if (!atual.split('\n').includes(v)) p.valores[c] = atual ? atual + '\n' + v : v; }
-    else p.valores[k] = v;
-  }
+  aplicarMudancas(p.valores, mudancas);
   // recursos novos começam cheios até o máximo novo
   const v = calcularFicha(pacoteDe(p), p);
   for (const c of pacoteDe(p).ficha.campos || []) if (c.tipo === 'recurso' && (p.recursos[c.id] ?? 0) > v[`${c.id}_max`]) p.recursos[c.id] = v[`${c.id}_max`];

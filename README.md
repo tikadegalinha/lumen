@@ -9,7 +9,7 @@ Mesa virtual de RPG que funciona com qualquer sistema. O Lumen não conhece nenh
 * **Windows (.exe) e Android (.apk):** baixe em [Releases > Última versão](https://github.com/tikadegalinha/lumen/releases/tag/ultima-versao). Os dois abrem o site publicado, então se atualizam sozinhos. Sem internet, usam a última versão baixada.
 * **iPhone e iPad:** abra o site no Safari, toque em Compartilhar e depois em **Adicionar à Tela de Início**.
 
-Os apps são gerados pelo GitHub Actions (workflow *Apps*). Ele roda sozinho quando a parte nativa muda, ou pelo botão *Run workflow*. Para o APK novo instalar por cima do antigo, a assinatura precisa ser sempre a mesma: o dono do repositório guarda a chave no segredo `ANDROID_KEYSTORE_B64` (Settings › Secrets and variables › Actions). Sem ele, cada APK sai com uma assinatura diferente.
+Os apps são gerados pelo GitHub Actions (workflow *Apps*). Por enquanto ele só roda pelo botão *Run workflow*. Para o APK novo instalar por cima do antigo, a assinatura precisa ser sempre a mesma: o dono do repositório guarda a chave no segredo `ANDROID_KEYSTORE_B64` (Settings › Secrets and variables › Actions). Sem ele, cada APK sai com uma assinatura diferente.
 
 ## Como usar
 
@@ -26,6 +26,7 @@ Abra o site, escolha o pacote na aba **Pacotes** e crie personagens na aba **Per
 * **Dados 3D:** os dados rolam pela mesa e todos veem o mesmo resultado cair. O botão **Dados 3D**, no chat, liga e desliga só no aparelho de cada um. Quem pede menos movimento no sistema começa com eles desligados.
 * **Atalhos de rolagem:** o botão **★ Atalhos** (no chat ou na ficha) guarda em botões as rolagens que cada jogador mais usa, com dano se quiser. Ficam no personagem e vão com ele para a conta e para a mesa online; os de quem fala sem personagem ficam só no aparelho.
 * **Ficha em PDF:** o botão **PDF** no topo da ficha baixa um arquivo para imprimir ou guardar, em qualquer sistema. O app de Android não salva arquivos: nele, abra o site no Chrome.
+* **Subir de nível:** nos sistemas que têm nível, o botão no topo da ficha abre um guia: ele mostra o que a classe ganha, pede as escolhas, mostra o antes e o depois e só então muda a ficha. **Desfazer nível** volta a ficha e mantém o que você mudou depois.
 
 ## Dados aceitos
 
@@ -53,6 +54,27 @@ Veja [`packs/exemplo-d20.json`](packs/exemplo-d20.json). Resumo:
 * `condicoes`, `combate`, `compendio` (`itens`, `magias`, `monstros`)
 
 Funções nas fórmulas: `floor`, `ceil`, `round`, `abs`, `min`, `max`, `if(cond, a, b)`.
+
+### Subida de nível (opcional)
+
+A chave `nivel` liga o guia de subida de nível. Sem ela, o botão não aparece. Exemplos: `exemplo-d20.json` (o mais simples), `orc-3acoes.json`, `dnd5e-srd.json` (classes) e `fabula-ultima.json` (nível por classe).
+
+* `campo`: o atributo que guarda o nível. `maximo`: o último nível. `fonte`: crédito mostrado no fim do guia
+* `experiencia`: `{ campo, custo }` desconta pontos ao subir
+* `classe` e `classes`: o atributo da classe e, por nome, `dado` (de vida), `niveis` (`{ "2": [{ nome, texto, mudancas, limites }] }`), `subclasse`, `tabela` e `magia` (`{ "Fúrias": { "1": 2, "3": 3 } }` quer dizer 2 até o nível 2 e 3 do nível 3 em diante)
+* `multiclasse`: para sistemas em que cada classe tem o próprio nível
+* `passos`: o que o guia pergunta, em ordem. Todos aceitam `titulo`, `texto`, `niveis` (só nesses), `niveis_por` (outra lista por classe) e `so` (`{ "especie": ["Elfo"] }`)
+
+| `tipo` | O que faz |
+|---|---|
+| `texto` | só explica; com `campo` e `linha`, anota na ficha |
+| `caracteristicas`, `subclasse`, `numeros` | mostram e anotam o que está em `classes` |
+| `somar` | distribui `pontos` entre `campos`, com `valor`, `por_campo` e `limite` (número ou fórmula com `nivel`) |
+| `anotar`, `linhas` | a pessoa escolhe ou escreve, e o texto vai para `campo` |
+| `vida` | valor fixo, dado rolado ou digitado, mais o campo de `soma` |
+| `classe`, `poder`, `dominio` | usam `multiclasse` e o compêndio |
+
+O que o guia muda sozinho: o nível, os campos escolhidos e os recursos, que sobem o mesmo tanto que o máximo.
 
 ## Sugestões e erros
 
