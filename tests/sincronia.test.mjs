@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { separarDesenhos, juntarDesenhos, separarCombate, juntarCombate, donosDoToken, juntarApagados, juntarPersonagens, dividirPacote, NOME_ESCONDIDO } from '../js/sincronia.js';
+import { separarDesenhos, juntarDesenhos, separarCombate, juntarCombate, donosDoToken, juntarApagados, juntarPersonagens, dividirPacote, NOME_ESCONDIDO, cenasParaConta } from '../js/sincronia.js';
 import { validarPacote } from '../js/pack.js';
 
 test('armadilha escondida sai do mapa público e volta no mesmo lugar para o mestre', () => {
@@ -68,4 +68,16 @@ test('pacote com HTML no lugar de número é recusado', () => {
   const p = JSON.parse(readFileSync(new URL('../packs/exemplo-d20.json', import.meta.url)));
   p.ficha.atributos[0].min = '"><img src=x onerror=alert(1)>';
   assert.equal(validarPacote(p).ok, false);
+});
+
+test('cena com imagem que não subiu vai com ela dentro, se couber; senão fica marcada', () => {
+  const cenas = [{ id: 'a', cfg: { fundo: '@img:x' } }, { id: 'b', cfg: { fundo: '@img:y' } }, { id: 'c', cfg: { fundo: 'biblioteca/m.jpg' } }];
+  const falhas = { x: 'data:' + 'x'.repeat(100), y: 'data:' + 'y'.repeat(900) };
+  const r = cenasParaConta(cenas, falhas, 50, 600);
+  assert.equal(r.cenas[0].cfg.fundo, falhas.x);
+  assert.equal(r.cenas[1].cfg.fundo, '@img:y');
+  assert.deepEqual(r.faltam, ['y']);
+  assert.ok(JSON.stringify(r.cenas).length + 50 <= 600);
+  assert.equal(cenas[0].cfg.fundo, '@img:x'); // não mexe nas cenas do aparelho
+  assert.deepEqual(cenasParaConta(cenas, {}, 0, 600), { cenas, faltam: [] });
 });

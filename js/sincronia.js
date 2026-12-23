@@ -85,3 +85,19 @@ export function impressao(texto) {
   }
   return `${texto.length.toString(36)}-${(a >>> 0).toString(36)}${(b >>> 0).toString(36)}`;
 }
+
+// ---------- cenas na conta ----------
+// falhas: { id: src } das imagens que não subiram. A cena leva a imagem dentro, como antes, se couber;
+// senão vai só com o id, e "faltam" diz quais ainda precisam subir. A conta nunca perde a cópia sem aviso.
+export function cenasParaConta(cenas, falhas, resto, limite) {
+  let espaco = limite - resto - JSON.stringify(cenas).length;
+  const faltam = new Set();
+  const lista = cenas.map(c => {
+    const id = Object.keys(falhas).find(k => c.cfg?.fundo === '@img:' + k);
+    if (!id) return c;
+    if (falhas[id].length > espaco) { faltam.add(id); return c; }
+    espaco -= falhas[id].length;
+    return { ...c, cfg: { ...c.cfg, fundo: falhas[id] } };
+  });
+  return { cenas: lista, faltam: [...faltam] };
+}
