@@ -24,6 +24,7 @@
     </div>
     <span id="selo-online" class="selo-online" hidden></span>
     <div id="vez" class="vez" hidden></div>
+    <div id="selo-demo" class="selo-demo" hidden>Demonstração <button data-guia="abrir">Guia</button><button data-guia="sair">Sair</button></div>
     <div class="topo-acoes">
       <label class="campo-inline">Seu nome
         <input id="nome-jogador" maxlength="30" autocomplete="off">
@@ -53,6 +54,11 @@
       <canvas id="mapa"></canvas>
       <div id="painel-token" class="painel-flutuante" hidden></div>
       <div class="dica-mesa" id="dica-mesa"></div>
+      <div id="guia" class="guia" role="region" aria-label="Primeiros passos" aria-live="polite" hidden>
+        <div class="tut-topo"><strong></strong><small></small><button data-guia="fechar" aria-label="Fechar guia">✕</button></div>
+        <p></p>
+        <div class="guia-acoes"></div>
+      </div>
       <button id="btn-painel" class="btn-painel" aria-expanded="false">💬 Painel</button>
     </section>
 
@@ -66,6 +72,7 @@
         <button role="tab" data-aba="compendio">Manual</button>
         <button role="tab" data-aba="pacotes">Pacotes</button>
         <button role="tab" data-aba="online">Online</button>
+        <button id="btn-mais-abas" title="Mostrar todas as abas" hidden>Mais abas</button>
       </div>
 
       <div class="aba-conteudo" id="aba-chat">
@@ -115,7 +122,8 @@
       <div class="menu-marca"><span class="marca-luz" aria-hidden="true"></span>Lumen</div>
       <p class="menu-sub">Mesa virtual para qualquer sistema</p>
       <div class="menu-grade">
-        <button data-menu="continuar" class="primario"><b>Continuar a mesa</b><small id="menu-mesa-atual"></small></button>
+        <button data-menu="continuar" class="primario"><b id="menu-continuar">Continuar a mesa</b><small id="menu-mesa-atual"></small></button>
+        <button data-menu="demo"><b>Mesa de demonstração</b><small>Um combate pronto, com guia. Sem criar nada</small></button>
         <button data-menu="mapa-novo"><b>Mapa novo</b><small>Em branco ou de um mapa pronto</small></button>
         <button data-menu="manuais"><b>Manuais</b><small>Regras, classes, itens e bestiário de cada sistema</small></button>
         <button data-menu="fichas"><b>Fichas</b><small>Criar e abrir personagens</small></button>
@@ -124,6 +132,7 @@
       </div>
       <div id="menu-detalhe"></div>
       <label class="menu-abrir"><input type="checkbox" id="menu-ao-abrir"> Mostrar este menu quando o Lumen abrir</label>
+      <p class="menu-versao">Versão 1.5</p>
     </div>
   </div>
   <input type="file" id="arquivo-livro" accept="application/pdf,.pdf" hidden multiple>

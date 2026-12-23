@@ -21,7 +21,8 @@ function carregar() {
       return { ...base, ...salvo, mesa: { ...base.mesa, ...(salvo.mesa || {}) } };
     }
   } catch { /* estado corrompido: começa de novo */ }
-  return inicial();
+  // primeira vez neste aparelho: começa só com as abas essenciais (js/comeco.js)
+  return { ...inicial(), comeco: { abas: [] } };
 }
 
 export const estado = carregar();

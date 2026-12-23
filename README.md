@@ -13,6 +13,8 @@ Os apps são gerados pelo GitHub Actions (workflow *Apps*). Ele roda sozinho qua
 
 ## Como usar
 
+Na primeira visita, o menu oferece uma **mesa de demonstração**: um combate pronto com um guia de cinco passos (link direto: `?demo`). Quem é novo vê só as abas Chat, Mapa e Fichas; as outras aparecem quando são usadas, no fim do guia ou pelo botão **Mais abas**.
+
 Abra o site, escolha o pacote na aba **Pacotes** e crie personagens na aba **Personagens**.
 
 * **Mesa:** arraste tokens, arraste o vazio para andar, roda do mouse para zoom. Atalhos: `V` mover, `R` régua, `T` token, `Delete` remove o token selecionado, `Esc` fecha a ficha.

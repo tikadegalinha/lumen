@@ -22,7 +22,7 @@ const guardarLivro = (l) => tx('readwrite', st => st.put(l));
 const apagarLivro = (id) => tx('readwrite', st => st.delete(id));
 
 export function iniciarMenu(D) {
-  // D: { pacotes(), usarPacote(id), irParaAba(nome), novoMapa(pronto), avisar }
+  // D: { pacotes(), usarPacote(id), irParaAba(nome), novoMapa(pronto), abrirDemo(), avisar }
   const el = $('#menu-inicial'), det = $('#menu-detalhe');
   if (estado.menuAoAbrir === undefined) estado.menuAoAbrir = true;
   $('#menu-ao-abrir').checked = estado.menuAoAbrir;
@@ -31,6 +31,13 @@ export function iniciarMenu(D) {
   function abrir() {
     const n = estado.mesa?.tokens?.length || 0;
     $('#menu-mesa-atual').textContent = `${estado.mesa?.fundoNome || 'Mapa atual'} · ${n} ${n === 1 ? 'token' : 'tokens'}`;
+    // quem é novo e ainda não pôs nada no mapa: a demonstração vem primeiro e em destaque
+    const novato = !!estado.comeco && !estado.demo && !n && !estado.mesa?.fundo;
+    const demo = $('[data-menu="demo"]'), continuar = $('[data-menu="continuar"]');
+    demo.classList.toggle('primario', novato); continuar.classList.toggle('primario', !novato);
+    demo.style.order = novato ? -1 : '';
+    $('#menu-continuar').textContent = novato ? 'Mesa vazia' : 'Continuar a mesa';
+    if (novato) $('#menu-mesa-atual').textContent = 'Montar do seu jeito';
     det.innerHTML = ''; el.hidden = false;
   }
   const fechar = () => { el.hidden = true; };
@@ -40,6 +47,7 @@ export function iniciarMenu(D) {
     const b = e.target.closest('button'); if (!b) return;
     const m = b.dataset.menu, d = b.dataset;
     if (m === 'continuar') fechar();
+    if (m === 'demo') { fechar(); D.abrirDemo(); }
     if (m === 'mapa-novo') det.innerHTML = `<div class="menu-linha"><b>Mapa novo</b><button data-novo="branco">Em branco</button><button class="primario" data-novo="pronto">Escolher mapa pronto</button></div>
       <p class="ajuda">O mapa atual fica guardado em Mapa › Cenas, se tiver alguma coisa nele.</p>`;
     if (d.novo) { fechar(); D.irParaAba('montar'); D.novoMapa(d.novo === 'pronto'); }
