@@ -69,7 +69,8 @@ test('na mesa: o jogador ouve o mestre, não manda no som e tem o próprio volum
 
   await irPara(bia, 'online');
   await bia.locator('[data-on="sair-mesa"]').click();
-  await expect(bia.locator('#painel-som')).not.toContainText('Combate');
+  await expect(bia.locator('#painel-som')).not.toContainText('Tocando');
+  await expect(bia.locator('.som-grade [aria-pressed="true"]')).toHaveCount(0);
 
   await tocar(mestre, 'musicas|combate'); await tocar(mestre, 'ambientes|chuva');
   await expect.poll(() => volume(caio)).toBeLessThan(0.0005);
@@ -80,9 +81,19 @@ test('página aberta sem nenhum toque: o botão pede um toque e aí a mesa toca'
   await abrirSom(mestre);
   await tocar(mestre, 'musicas|estrada');
   await expect(bia.locator('#btn-som')).toHaveClass(/ativo/);
-  await bia.goto(`/?mesa=${codigo}`);
-  await expect(bia.locator('#btn-som')).toContainText('Ouvir a mesa');
-  await bia.locator('#btn-som').click();
-  await expect(bia.locator('#btn-som')).toHaveClass(/ativo/);
-  await expect(bia.locator('#painel-som')).toBeHidden();
+  const aba = await bia.context().newPage(); // outra aba da Bia, que já está na conta
+  await aba.addInitScript(() => { // o Playwright conta como toque: aqui o som só sai depois de um clique de verdade
+    const Original = window.AudioContext; let tocou = false;
+    window.AudioContext = class extends Original {
+      constructor() { super(); this.suspend(); }
+      get state() { return tocou ? super.state : 'suspended'; }
+      resume() { return tocou ? super.resume() : Promise.reject(new DOMException('sem toque', 'NotAllowedError')); }
+    };
+    addEventListener('click', () => { tocou = true; }, true);
+  });
+  await aba.goto(`/?mesa=${codigo}`);
+  await expect(aba.locator('#btn-som')).toContainText('Ouvir a mesa');
+  await aba.locator('#btn-som').click();
+  await expect(aba.locator('#btn-som')).toHaveClass(/ativo/);
+  await expect(aba.locator('#painel-som')).toBeHidden();
 });

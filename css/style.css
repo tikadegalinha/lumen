@@ -387,7 +387,10 @@ body.jogador [data-modo="desenho"], body.jogador [data-modo="nevoa"], body.jogad
 .som-grade button { display: grid; justify-items: center; gap: 2px; padding: 6px 2px; font-size: 11px; }
 .som-grade b { font-size: 18px; font-weight: 400; }
 .som-grade [aria-pressed="true"] { border-color: var(--luz); background: #2e2a1f; color: var(--luz-2); }
+@media (min-width: 761px) { #nome-jogador::placeholder { color: transparent; } } /* no PC o rótulo já está ao lado */
 @media (max-width: 760px) {
+  .topo .campo-inline { font-size: 0; } /* o rótulo vira texto dentro do campo, para o botão de som caber na mesma linha */
+  .topo .campo-inline input { font-size: 14px; }
   .btn-som:not(.pede) span { display: none; }
   .painel-som { left: 8px; right: 8px; width: auto; max-height: 62vh; z-index: 18; }
 }
