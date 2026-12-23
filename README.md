@@ -9,7 +9,7 @@ Mesa virtual de RPG que funciona com qualquer sistema. O Lumen não conhece nenh
 * **Windows (.exe) e Android (.apk):** baixe em [Releases > Última versão](https://github.com/tikadegalinha/lumen/releases/tag/ultima-versao). Os dois abrem o site publicado, então se atualizam sozinhos. Sem internet, usam a última versão baixada.
 * **iPhone e iPad:** abra o site no Safari, toque em Compartilhar e depois em **Adicionar à Tela de Início**.
 
-Os apps são gerados pelo GitHub Actions (workflow *Apps*). Ele roda sozinho quando a parte nativa muda, ou pelo botão *Run workflow*.
+Os apps são gerados pelo GitHub Actions (workflow *Apps*). Ele roda sozinho quando a parte nativa muda, ou pelo botão *Run workflow*. Para o APK novo instalar por cima do antigo, a assinatura precisa ser sempre a mesma: o dono do repositório guarda a chave no segredo `ANDROID_KEYSTORE_B64` (Settings › Secrets and variables › Actions). Sem ele, cada APK sai com uma assinatura diferente.
 
 ## Como usar
 

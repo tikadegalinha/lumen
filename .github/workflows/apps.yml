@@ -56,6 +56,15 @@ jobs:
       - name: Permissão para vibrar (aviso de vez)
         run: node scripts/android-permissoes.mjs
       - run: npx cap sync android
+      # O Android só atualiza por cima um app com a mesma assinatura. Sem o segredo, cada geração usa uma chave nova.
+      - name: Assinatura fixa do APK
+        env:
+          CHAVE: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+        run: |
+          if [ -z "$CHAVE" ]; then echo "::warning::Sem ANDROID_KEYSTORE_B64: este APK não instala por cima do anterior."; exit 0; fi
+          mkdir -p ~/.android
+          printf '%s' "$CHAVE" | tr -d '[:space:]' | base64 -d > ~/.android/debug.keystore
+          keytool -list -keystore ~/.android/debug.keystore -storepass android -alias androiddebugkey > /dev/null
       - name: Gerar APK
         working-directory: android
         run: ./gradlew assembleDebug --no-daemon
