@@ -49,12 +49,13 @@ input:focus, select:focus, textarea:focus, button:focus-visible { outline: 2px s
 .campo-inline input { width: 160px; }
 
 /* Layout */
-.layout { flex: 1; display: grid; grid-template-columns: 64px 1fr var(--lateral); min-height: 0; }
+.layout { flex: 1; display: grid; grid-template-columns: 64px 1fr var(--lateral); grid-template-rows: minmax(0, 1fr); min-height: 0; }
 .ferramentas {
   display: flex; flex-direction: column; gap: 6px; padding: 8px; background: var(--fundo-2);
-  border-right: 1px solid var(--borda);
+  border-right: 1px solid var(--borda); overflow-y: auto; scrollbar-width: thin;
 }
 .ferramentas button {
+  flex: none;
   display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 0; font-size: 18px;
 }
 .ferramentas button span { font-size: 10px; color: var(--texto-2); }
@@ -144,7 +145,8 @@ input:focus, select:focus, textarea:focus, button:focus-visible { outline: 2px s
 .ficha h3 { margin: 0 0 8px; font-size: 12px; text-transform: uppercase; letter-spacing: .6px; color: var(--texto-2); }
 .ficha-grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
 .ficha-campo { display: grid; gap: 4px; font-size: 12px; color: var(--texto-2); }
-.ficha-campo input[type=number] { width: 100%; }
+.ficha-campo { min-width: 0; }
+.ficha-campo input:not([type=checkbox]), .ficha-campo select { width: 100%; min-width: 0; }
 .ficha-campo.calc { background: var(--fundo-3); border-radius: 6px; padding: 6px 8px; }
 .ficha-campo.calc output { font-size: 18px; font-weight: 700; color: var(--texto); }
 .ficha-campo.caixa { display: flex; align-items: center; gap: 6px; }
@@ -187,7 +189,11 @@ input:focus, select:focus, textarea:focus, button:focus-visible { outline: 2px s
 .rot { display: grid; gap: 4px; color: var(--texto-2); font-size: 12px; }
 .tres { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .tres input { width: 100%; }
-.painel-flutuante { width: 270px; max-height: calc(100% - 24px); overflow: auto; z-index: 3; }
+.painel-flutuante { width: 270px; max-height: calc(100% - 24px); overflow: auto; z-index: 3; grid-template-columns: minmax(0, 1fr); }
+.painel-flutuante .linha { flex-wrap: wrap; }
+.painel-flutuante select { width: 100%; }
+/* o botão de fechar continua à vista quando o painel é rolado */
+.painel-flutuante > .linha-topo { position: sticky; top: -12px; z-index: 1; background: var(--fundo-2); margin: -12px -12px 0; padding: 12px 12px 6px; }
 .painel-flutuante .chips .chip { padding: 2px 8px; }
 .linha-topo { display: flex; align-items: center; gap: 8px; }
 .linha-topo input { flex: 1; min-width: 0; font-weight: 600; }
@@ -229,7 +235,7 @@ button:disabled { opacity: .45; cursor: default; }
 
 @media (max-width: 900px) {
   .opcoes-modo { right: 12px; }
-  .painel-flutuante { top: auto; bottom: 40px; }
+  .painel-flutuante { top: auto; bottom: 40px; max-height: calc(100% - 52px); }
 }
 .lista img.mini { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; object-position: 50% 20%; }
 .janela textarea { width: 100%; resize: vertical; }
@@ -264,7 +270,7 @@ button:disabled { opacity: .45; cursor: default; }
   .dica-mesa { display: none; }
   .opcoes-modo { right: 10px; left: 10px; }
   .painel-flutuante { left: 10px; right: 10px; width: auto; top: auto; bottom: 60px; max-height: 55%; }
-  .ficha { left: 6px; right: 6px; top: 50px; width: auto; max-height: calc(100vh - 60px); }
+  .ficha { left: 6px; right: 6px; top: 50px; width: auto; max-height: calc(100vh - 60px); padding-bottom: 64px; }
 }
 
 /* ---------- online ---------- */
@@ -283,7 +289,7 @@ body.jogador [data-modo="desenho"], body.jogador [data-modo="nevoa"], body.jogad
 .entrega-img { max-width: 100%; max-height: 60vh; display: block; margin: 8px auto; border-radius: 8px; }
 
 /* ---------- ficha em seções (modelo da ficha oficial) ---------- */
-.ficha-titulo { flex: 1; display: grid; gap: 2px; }
+.ficha-titulo { flex: 1; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; }
 .ficha-titulo small { color: var(--texto-2); font-size: 11px; }
 .ficha section.destaque { background: rgba(242,184,75,.06); border: 1px solid rgba(242,184,75,.22); border-radius: 10px; padding: 10px; }
 .ficha-campo.largo { grid-column: 1 / -1; }
@@ -328,4 +334,6 @@ body.jogador [data-modo="desenho"], body.jogador [data-modo="nevoa"], body.jogad
 .tut-acoes span { display: flex; gap: 6px; margin-left: auto; }
 @media (max-width: 1000px) {
   .tutorial-ficha { top: auto; bottom: 12px; left: 12px; right: 12px; width: auto; max-height: 45vh; overflow: auto; z-index: 17; }
+  /* espaço para rolar as últimas seções para cima do guia */
+  body:has(.tutorial-ficha) .ficha { padding-bottom: calc(45vh + 24px); }
 }

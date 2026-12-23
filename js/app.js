@@ -254,7 +254,8 @@ $('#lista-personagens').addEventListener('click', (e) => {
   }
 });
 
-function abrirFicha(id) { if (fichaAberta !== id) fecharTutorial(); fichaAberta = id; renderFicha(); }
+// no celular o painel de abas cobre a ficha, então ele fecha quando a ficha abre
+function abrirFicha(id) { if (fichaAberta !== id) fecharTutorial(); fichaAberta = id; mostrarPainel(false); renderFicha(); }
 function fecharFicha() { fichaAberta = null; $('#ficha').hidden = true; fecharTutorial(); }
 
 // ---------- Tutorial da ficha: um passo por parte da ficha, com o texto do sistema ----------
@@ -574,11 +575,13 @@ function aplicarPapel() {
   mesa.desenhar();
 }
 
-$('#btn-painel').addEventListener('click', (e) => {
-  const aberto = document.body.classList.toggle('painel-aberto');
-  e.currentTarget.setAttribute('aria-expanded', aberto);
-  e.currentTarget.textContent = aberto ? '✕ Fechar painel' : '💬 Painel';
-});
+// painel de abas do celular (no PC ele fica sempre visível e isto não muda nada)
+function mostrarPainel(aberto) {
+  document.body.classList.toggle('painel-aberto', aberto);
+  $('#btn-painel').setAttribute('aria-expanded', aberto);
+  $('#btn-painel').textContent = aberto ? '✕ Fechar painel' : '💬 Painel';
+}
+$('#btn-painel').addEventListener('click', () => mostrarPainel(!document.body.classList.contains('painel-aberto')));
 
 $('#nome-jogador').value = estado.jogador;
 $('#nome-jogador').addEventListener('change', (e) => { estado.jogador = e.target.value.trim(); mudou('jogador'); });
@@ -602,7 +605,7 @@ const mapa = iniciarMapa({
 });
 const mesa = mapa.mesa;
 const mestre = iniciarMestre({ postar, avisar, pacoteAtivo, mapa });
-painelOnline = iniciarOnline({ avisar, pacoteAtivo, irParaChat: (texto) => { irParaAba('chat'); document.body.classList.add('painel-aberto'); const i = $('#chat-texto'); i.value = texto; i.focus(); } });
+painelOnline = iniciarOnline({ avisar, pacoteAtivo, irParaChat: (texto) => { irParaAba('chat'); mostrarPainel(true); const i = $('#chat-texto'); i.value = texto; i.focus(); } });
 aoMudarNuvem((ev) => {
   if (typeof ev === 'object' && ev.sinal) { mesa.sinal(ev.sinal.x, ev.sinal.y, '#7fd1ff', true); return; }
   if (typeof ev === 'object' && ev.entrega) { avisar(`${ev.entrega.autor} entregou algo para você`); return; }
