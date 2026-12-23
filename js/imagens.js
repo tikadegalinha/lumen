@@ -33,7 +33,7 @@ async function idDe(src) {
   return [...new Uint8Array(h)].slice(0, 16).map(b => b.toString(16).padStart(2, '0')).join('');
 }
 
-// Tira a imagem de dentro das cenas. Se o navegador não deixar gravar, a cena fica como estava.
+// Tira a imagem de dentro das cenas, só depois de gravada e conferida no lugar novo. Se o navegador não deixar gravar, a cena fica como estava.
 export async function separarImagens(cenas) {
   let mudaram = false;
   for (const c of cenas) {
@@ -43,9 +43,23 @@ export async function separarImagens(cenas) {
       if (src.length > LIMITE) src = await imagemDeFundo(await (await fetch(src)).blob(), LIMITE);
       const id = await idDe(src);
       await gravarImagem(id, src);
+      if (await lerImagem(id) !== src) throw new Error('a imagem gravada não confere');
       c.cfg.fundo = MARCA + id;
       mudaram = true;
     } catch (e) { console.warn('[imagens]', e); }
   }
   return mudaram;
+}
+
+// Imagem de cena apagada espera 30 dias: outro aparelho ou outra aba pode trazer a cena de volta nesse meio tempo.
+const ESPERA = 30 * 864e5;
+export function porNoLixo(estado, id) { estado.lixo = { ...estado.lixo, [id]: Date.now() }; }
+// Devolve o que já pode ser apagado e tira da lista o que voltou a ser usado.
+export function lixoVencido(estado, agora = Date.now()) {
+  const usadas = imagensDasCenas(estado.cenas), vencidas = [];
+  for (const [id, hora] of Object.entries(estado.lixo || {})) {
+    if (usadas.has(id)) delete estado.lixo[id];
+    else if (agora - hora > ESPERA) vencidas.push(id);
+  }
+  return vencidas;
 }

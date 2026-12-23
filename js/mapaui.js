@@ -5,7 +5,7 @@ import { escolherMapa, escolherImagem, imagemDeFundo, janela } from './bibliotec
 import { calcularFicha } from './pack.js';
 import { rolar, avaliar, descrever, contextoDados } from './dice.js';
 import { cobertura, paredesDe } from './visao.js';
-import { lerImagem, apagarImagem, idDaImagem, imagensDasCenas, separarImagens } from './imagens.js';
+import { lerImagem, apagarImagem, idDaImagem, separarImagens, porNoLixo, lixoVencido } from './imagens.js';
 import { lerMapaVtt, desenhosDoVtt, MAX_CASAS } from './uvtt.js';
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -20,6 +20,7 @@ export function iniciarMapa(D) {
   if (typeof estado.notas !== 'string') estado.notas = '';
   // cenas guardadas por versões antigas trazem a imagem dentro
   separarImagens(estado.cenas).then(m => { if (m) mudou('cenas'); });
+  lixoVencido(estado).forEach(apagarImagem);
 
   // nome para o chat: numa mesa online, o de um token escondido não aparece
   const nomeNoChat = (t) => D.nomePublico?.(t) || t.nome;
@@ -229,8 +230,9 @@ export function iniciarMapa(D) {
     if (d.cenaApagar) {
       if (!confirmar(b)) return;
       const id = idDaImagem(estado.cenas.find(x => x.id === d.cenaApagar)?.cfg.fundo);
-      estado.cenas = estado.cenas.filter(x => x.id !== d.cenaApagar); mudou('cenas');
-      if (id && !imagensDasCenas(estado.cenas).has(id)) apagarImagem(id);
+      estado.cenas = estado.cenas.filter(x => x.id !== d.cenaApagar);
+      if (id) porNoLixo(estado, id);
+      mudou('cenas');
     }
     if (d.m === 'limpar-tokens') { if (!confirmar(b)) return; C.tokens = []; mesa.selecionar([]); mudou('mesa'); }
   });

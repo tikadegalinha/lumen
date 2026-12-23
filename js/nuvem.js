@@ -21,8 +21,8 @@
 //   mesas/{mid}/privado/{id}         sussurros e entregas { de, para, ... }
 import { estado, mudou, ouvir } from './store.js';
 import { validarPacote } from './pack.js';
-import { lerImagem, gravarImagem, imagensDasCenas, separarImagens } from './imagens.js';
-import { separarDesenhos, juntarDesenhos, separarCombate, juntarCombate, donosDoToken, juntarApagados, juntarPersonagens, dividirPacote, MAX_PARTES, NOME_ESCONDIDO } from './sincronia.js';
+import { lerImagem, gravarImagem, apagarImagem, imagensDasCenas, separarImagens, lixoVencido } from './imagens.js';
+import { separarDesenhos, juntarDesenhos, separarCombate, juntarCombate, donosDoToken, juntarApagados, juntarPersonagens, cenasParaConta, dividirPacote, MAX_PARTES, NOME_ESCONDIDO } from './sincronia.js';
 
 const B = 'https://www.gstatic.com/firebasejs/10.12.2/';
 const ouvintes = new Set();
@@ -128,7 +128,8 @@ function ouvirConta(u) {
       // a mesa abriu antes de a conta avisar que o personagem foi apagado: tira a ficha de lá também
       if (NUVEM.mesa) for (const id of Object.keys(apagados)) if (enviados.fichas.delete(id)) F.deleteDoc(F.doc(db, 'mesas', NUVEM.mesa.id, 'fichas', id)).catch(erro);
       if (d.mestre) estado.mestre = d.mestre;
-      if (d.cenas) { estado.cenas = d.cenas; imagensNaConta = imagensDasCenas(d.cenas); }
+      if (d.cenas) { estado.cenas = d.cenas; imagensNaConta = imagensDasCenas(d.cenas); for (const id of d.faltam || []) imagensNaConta.delete(id); }
+      if (d.lixo) estado.lixo = { ...d.lixo, ...estado.lixo };
       if (typeof d.notas === 'string') estado.notas = d.notas;
       if (Array.isArray(d.pacotesImportados)) estado.pacotesImportados = d.pacotesImportados;
       enviados.dados = j;
@@ -145,7 +146,8 @@ function ouvirConta(u) {
 }
 
 // ---------- imagens das cenas ----------
-let imagensNaConta = new Set(); // as que já estão na conta
+const LIMITE_CONTA = 900000;
+let imagensNaConta = new Set(); // as que o servidor já confirmou
 const docImagem = (id) => F.doc(db, 'users', uid(), 'dados', 'img_' + id);
 export async function baixarImagem(id) {
   if (!uid()) return null;
@@ -160,33 +162,39 @@ async function arrumarCenas() {
   for (const id of imagensDasCenas(cenas)) if (estado.cenas === cenas && !(await lerImagem(id))) await baixarImagem(id);
 }
 
+// A imagem só conta como guardada depois que o servidor confirma. Quem salvar enquanto ela sobe espera junto.
+const subindo = new Map();
+function subirImagem(id, src) {
+  if (!subindo.has(id)) subindo.set(id, F.setDoc(docImagem(id), { src }).then(() => { imagensNaConta.add(id); }).finally(() => subindo.delete(id)));
+  return subindo.get(id);
+}
 async function salvarDados() {
   if (!uid() || !contaPronta) return;
-  // as imagens novas sobem antes das cenas que apontam para elas
-  const dono = uid(), novas = [], lote = [];
-  for (const id of imagensDasCenas(estado.cenas)) {
-    if (imagensNaConta.has(id)) continue;
+  // as cenas só são gravadas apontando para uma imagem depois que ela está na conta
+  const dono = uid(), falhas = {};
+  await Promise.all([...imagensDasCenas(estado.cenas)].map(async (id) => {
+    if (imagensNaConta.has(id)) return;
     const src = await lerImagem(id);
-    if (src) novas.push([id, src]);
-  }
-  if (uid() !== dono || !contaPronta) return; // trocou de conta enquanto lia
-  for (const [id, src] of novas) {
-    imagensNaConta.add(id);
-    lote.push(F.setDoc(docImagem(id), { src }).catch(e => { imagensNaConta.delete(id); throw e; }));
-  }
-  gravarPrincipal(lote);
-  await Promise.all(lote);
-}
-function gravarPrincipal(lote) {
-  const meus = estado.personagens.filter(p => !p.demo && (!p.dono || p.dono === uid())).map(p => ({ ...p, dono: uid() }));
-  const j = JSON.stringify({ personagens: meus, mestre: estado.mestre, cenas: estado.cenas, notas: estado.notas, pacotesImportados: estado.pacotesImportados, apagados: estado.apagados || {} });
+    if (!src || uid() !== dono) return;
+    try { await subirImagem(id, src); } catch (e) { console.warn('[nuvem] imagem', e?.code || e); falhas[id] = src; }
+  }));
+  if (uid() !== dono || !contaPronta) return; // trocou de conta enquanto subia
+  const vencidas = lixoVencido(estado);
+  const meus = estado.personagens.filter(p => !p.demo && (!p.dono || p.dono === dono)).map(p => ({ ...p, dono }));
+  const resto = { personagens: meus, mestre: estado.mestre, notas: estado.notas, pacotesImportados: estado.pacotesImportados, apagados: estado.apagados || {}, lixo: estado.lixo || {} };
+  // cena nova, ainda sem subir, pode ter entrado durante a espera: também conta como faltando
+  const { cenas, faltam } = cenasParaConta(estado.cenas, falhas, JSON.stringify(resto).length + 200, LIMITE_CONTA);
+  for (const id of imagensDasCenas(cenas)) if (!imagensNaConta.has(id) && !faltam.includes(id)) faltam.push(id);
+  const j = JSON.stringify({ ...resto, cenas, ...(faltam.length ? { faltam } : {}) });
   if (j === enviados.dados) return;
   enviados.dados = j;
-  if (j.length > 900000) { avisar('erro:Seus dados passaram do limite da nuvem. Use imagens menores nos retratos e cenas.'); return; }
-  lote.push(F.setDoc(F.doc(db, 'users', uid(), 'dados', 'principal'), { j, em: Date.now() }));
-  // imagem que nenhuma cena usa mais
-  const usadas = imagensDasCenas(estado.cenas);
-  for (const id of [...imagensNaConta]) if (!usadas.has(id)) { imagensNaConta.delete(id); lote.push(F.deleteDoc(docImagem(id))); }
+  if (j.length > LIMITE_CONTA) { avisar('erro:Seus dados passaram do limite da nuvem. Use imagens menores nos retratos e cenas.'); return; }
+  await F.setDoc(F.doc(db, 'users', dono, 'dados', 'principal'), { j, em: Date.now() });
+  for (const id of vencidas) {
+    if (uid() !== dono) return;
+    imagensNaConta.delete(id); delete estado.lixo?.[id];
+    await Promise.all([F.deleteDoc(docImagem(id)), apagarImagem(id)]);
+  }
 }
 function erro(e) { console.warn('[nuvem]', e?.code || e); if (e?.code === 'permission-denied') avisar('erro:O servidor recusou o acesso. Confira se você está na mesa.'); }
 
