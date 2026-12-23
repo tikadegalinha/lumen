@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { validarPacote, novoPersonagem, calcularFicha } from '../js/pack.js';
+import { rolar } from '../js/dice.js';
 
 const exemplo = JSON.parse(readFileSync(new URL('../packs/exemplo-d20.json', import.meta.url)));
 
@@ -68,4 +69,40 @@ test('tutorial da ficha: passos precisam de texto e de uma seção que exista', 
   assert.ok(validarPacote(p).avisos.some(a => a.includes('Não existe')));
   p.ficha.tutorial.push({ secao: 'Atributos' });
   assert.ok(validarPacote(p).erros.some(e => e.includes('precisa de "texto"')));
+});
+
+const dnd = JSON.parse(readFileSync(new URL('../packs/dnd5e-srd.json', import.meta.url)));
+
+test('recurso com "inicial" não começa cheio', () => {
+  const p = novoPersonagem(dnd);
+  assert.equal(p.recursos.vida_temp, 0);
+  assert.equal(p.recursos.vida, calcularFicha(dnd, p).vida_max);
+  const ruim = structuredClone(exemplo);
+  ruim.ficha.campos.find(c => c.tipo === 'recurso').inicial = 'zero';
+  assert.ok(validarPacote(ruim).erros.some(e => e.includes('inicial')));
+});
+
+test('manual de D&D: completo, sem repetidos e com dados que rolam', () => {
+  const { itens, magias, monstros } = dnd.compendio;
+  assert.equal(magias.length, 339);
+  assert.equal(monstros.length, 331);
+  assert.ok(itens.length > 250);
+  const campos = new Set([...dnd.ficha.atributos, ...dnd.ficha.campos].map(c => c.id));
+  for (const lista of [itens, magias, monstros]) {
+    assert.equal(new Set(lista.map(i => i.id)).size, lista.length);
+    assert.equal(new Set(lista.map(i => i.nome)).size, lista.length);
+    for (const i of lista) {
+      for (const k of ['dano', 'cura', 'ataque']) if (i[k]) assert.doesNotThrow(() => rolar(i[k]), `${i.nome}: ${k} ${i[k]}`);
+      for (const op of Object.values(i.aplicar || {})) for (const k of Object.keys(op)) assert.ok(campos.has(k.replace(/^(<<|\+)/, '')), `${i.nome}: ${k}`);
+    }
+  }
+});
+
+test('manual de D&D está em português', () => {
+  const ingles = /\b(the|and|with|target|creature|damage|saving|throw|failure|within|until)\b/i;
+  for (const i of Object.values(dnd.compendio).flat()) {
+    const texto = i.texto.replace(/Em inglês: .*$/, '');
+    assert.doesNotMatch(texto, ingles, i.nome);
+    assert.match(i.texto, /Em inglês: .+\.$/, i.nome);
+  }
 });

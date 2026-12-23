@@ -50,6 +50,7 @@ export function validarPacote(p) {
     if (!c.nome) err(`campo "${c.id}": falta "nome"`);
     if (c.tipo === 'recurso') {
       if (!c.max) err(`campo "${c.id}": recurso precisa de "max"`);
+      if (c.inicial !== undefined && !Number.isFinite(c.inicial)) err(`campo "${c.id}": "inicial" precisa ser um número`);
       // o valor atual do recurso fica disponível como <id>_atual
       if (c.id) { ids.add(`${c.id}_atual`); ids.add(`${c.id}_max`); }
     } else if (!c.formula) err(`campo "${c.id}": falta "formula"`);
@@ -165,7 +166,8 @@ export function novoPersonagem(pacote, nome = 'Novo personagem') {
     municao: Object.fromEntries((pacote.ficha.municoes || []).map(m => [m.id, m.padrao ?? 0])),
   };
   const calc = calcularFicha(pacote, p);
-  for (const c of pacote.ficha.campos || []) if (c.tipo === 'recurso') p.recursos[c.id] = calc[`${c.id}_max`] ?? 0;
+  // recurso começa cheio, a não ser que o pacote diga outro valor em "inicial" (ex.: vida temporária)
+  for (const c of pacote.ficha.campos || []) if (c.tipo === 'recurso') p.recursos[c.id] = c.inicial ?? calc[`${c.id}_max`] ?? 0;
   return p;
 }
 
