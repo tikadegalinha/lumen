@@ -365,3 +365,13 @@ body.jogador [data-modo="desenho"], body.jogador [data-modo="nevoa"], body.jogad
   /* espaço para rolar as últimas seções para cima do guia */
   body:has(.tutorial-ficha) .ficha { padding-bottom: calc(45vh + 24px); }
 }
+
+/* Atalhos de rolagem */
+.atalhos-chat { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 12px 2px; border-top: 1px solid var(--borda); max-height: 104px; overflow-y: auto; flex: none; }
+.atalhos-chat + .dados-rapidos { border-top: 0; }
+.atalhos-chat[hidden] + .dados-rapidos { border-top: 1px solid var(--borda); }
+[data-atalho] { border-color: rgba(242, 184, 75, .5); color: var(--luz-2); max-width: 100%; overflow-wrap: anywhere; }
+.atalhos-chat [data-atalho] { padding: 5px 10px; font-size: 13px; }
+#btn-atalhos { color: var(--luz-2); }
+.erro-atalho { margin: 0; color: var(--erro); font-size: 13px; }
+.bloco .rot select { width: 100%; min-width: 0; }
