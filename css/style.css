@@ -314,6 +314,7 @@ body.jogador [data-modo="desenho"], body.jogador [data-modo="nevoa"], body.jogad
 .menu-linha { display: flex; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,.06); }
 .menu-linha span, .menu-linha b { flex: 1; }
 .menu-abrir { display: flex; gap: 8px; align-items: center; justify-content: center; margin-top: 18px; color: var(--texto-2); font-size: 13px; }
+.menu-versao { text-align: center; margin: 8px 0 0; color: var(--texto-2); font-size: 12px; }
 .menu-grade .primario small { color: rgba(0,0,0,.65); }
 
 /* ---------- começo: guia da demonstração e abas essenciais ---------- */
