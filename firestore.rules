@@ -53,6 +53,13 @@ service cloud.firestore {
         allow read: if membro();
         allow write: if mestre();
       }
+      // dano que um jogador causou no token de outra pessoa: ele só pede, e o aparelho do mestre aplica e apaga
+      match /danos/{d} {
+        allow read, delete: if mestre();
+        allow create: if membro() && request.resource.data.uid == request.auth.uid
+          && request.resource.data.tid is string
+          && request.resource.data.valor is int && request.resource.data.valor > 0;
+      }
       // fichas levadas para a mesa: o dono e o mestre mudam
       match /fichas/{c} {
         allow read: if membro();

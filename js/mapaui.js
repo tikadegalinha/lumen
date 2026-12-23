@@ -340,6 +340,10 @@ export function iniciarMapa(D) {
   }
 
   function aplicarVida(t, delta, secreta = false) {
+    if (D.vidaDeOutro?.(t)) { // na mesa online, quem muda a vida dos outros é o aparelho do mestre
+      if (delta < 0) D.pedirDano(t, -delta, secreta); else if (delta > 0) D.avisar('Só o mestre ou o dono pode curar esse token');
+      return;
+    }
     const p = t.cid && personagem(t.cid);
     const v = vidaDoToken(t);
     if (!v) return;
@@ -347,6 +351,11 @@ export function iniciarMapa(D) {
     if (p) { const rec = recursoVida(D.pacoteDe(p)); p.recursos[rec.id] = novo; mudou('personagens'); }
     else { t.pv = novo; mudou('mesa'); }
     D.postar({ tipo: 'sistema', texto: `${nomeNoChat(t)} ${delta < 0 ? 'levou ' + -delta + ' de dano' : 'recuperou ' + delta} (${novo}/${v.max})${novo === 0 ? ' e caiu!' : ''}` }, secreta);
+  }
+  // dano que um jogador causou, chegando ao mestre
+  function receberDano({ tid, valor, secreta }) {
+    const t = estado.mesa.tokens.find(x => x.id === tid);
+    if (t && valor > 0) aplicarVida(t, -valor, !!secreta); // ataque secreto: o texto do dano fica só com o mestre
   }
   function alternarCond(t, id, forcar) {
     const p = t.cid && personagem(t.cid), alvo = p || t;
@@ -453,7 +462,7 @@ export function iniciarMapa(D) {
     } else resultado = acertou ? 'Acertou.' : falha ? 'Falha crítica.' : `Errou${defesa !== null ? ` (defesa ${defesa})` : ''}.`;
     D.postar({ tipo: 'rolagem', autor: nomeNoChat(a), rotulo: `${atk.nome} em ${nomeNoChat(alvo)}${cob !== 'nenhuma' ? ' · cobertura ' + ({ meia: 'meia', tres_quartos: 'três quartos' })[cob] : ''}`,
       expressao: atk.ataque, total: ra.total, detalhes: [...detalhes, resultado], marca: critico ? 'critico' : acertou ? '' : 'falha', dados3d: codificar(ra.rolagens, dadosDoDano) });
-    if (danoFinal !== null && vidaDoToken(alvo)) aplicarVida(alvo, -danoFinal, D.modoSecreto()); // a vida muda para todos; o texto segue a rolagem
+    if (danoFinal !== null && (vidaDoToken(alvo) || D.vidaDeOutro?.(alvo))) aplicarVida(alvo, -danoFinal, D.modoSecreto()); // a vida muda para todos; o texto segue a rolagem
     mudou('personagens'); mudou('mesa');
   }
 
@@ -570,5 +579,5 @@ export function iniciarMapa(D) {
   }
 
   renderMontar(); renderCombate(); usarModo('mover');
-  return { mesa, aoMudar, colocarMonstro, entrarNoCombate, novoMapa };
+  return { mesa, aoMudar, colocarMonstro, entrarNoCombate, novoMapa, receberDano };
 }

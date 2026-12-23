@@ -5,7 +5,7 @@ import { validarPacote, novoPersonagem, calcularFicha, secoesDaFicha, valorOpcao
 import { iniciarMapa } from './mapaui.js';
 import { escolherImagem } from './biblioteca.js';
 import { iniciarMestre } from './mestre.js';
-import { iniciarNuvem, NUVEM, aoMudarNuvem, souMestre, podeMexer, postarOnline, sussurrar, postarSecreto, enviarSinal, levarFicha, apagarPersonagem, nomePublico, baixarImagem, pausarMesa } from './nuvem.js';
+import { iniciarNuvem, NUVEM, aoMudarNuvem, souMestre, podeMexer, postarOnline, sussurrar, postarSecreto, enviarSinal, levarFicha, apagarPersonagem, nomePublico, vidaDeOutro, pedirDano, baixarImagem, pausarMesa } from './nuvem.js';
 import { iniciarOnline, mostrarEntrega } from './onlineui.js';
 import { iniciarMenu } from './menu.js';
 import { iniciarAtualizar } from './atualizar.js';
@@ -703,12 +703,14 @@ const mapa = iniciarMapa({
   podeMexer: (t) => !online() || podeMexer(t),
   nomePublico, baixarImagem, modoSecreto, minhaVez,
   aoSinal: (x, y) => { if (online()) enviarSinal(x, y); },
+  vidaDeOutro, pedirDano,
 });
 const mesa = mapa.mesa;
 const mestre = iniciarMestre({ postar, avisar, pacoteAtivo, mapa });
 painelOnline = iniciarOnline({ avisar, pacoteAtivo, irParaChat: (texto) => { irParaAba('chat'); mostrarPainel(true); const i = $('#chat-texto'); i.value = texto; i.focus(); } });
 aoMudarNuvem((ev) => {
   if (typeof ev === 'object' && ev.sinal) { mesa.sinal(ev.sinal.x, ev.sinal.y, '#7fd1ff', true); return; }
+  if (typeof ev === 'object' && ev.dano) { mapa.receberDano(ev.dano); return; }
   if (typeof ev === 'object' && ev.entrega) { avisar(`${ev.entrega.autor} entregou algo para você`); return; }
   if (ev === 'mesa' || ev === 'conta' || ev === 'membros') { aplicarPapel(); renderPersonagens(); }
 });
