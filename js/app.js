@@ -8,6 +8,8 @@ import { iniciarMestre } from './mestre.js';
 import { iniciarNuvem, NUVEM, aoMudarNuvem, souMestre, podeMexer, postarOnline, sussurrar, enviarSinal, levarFicha } from './nuvem.js';
 import { iniciarOnline, mostrarEntrega } from './onlineui.js';
 import { iniciarMenu } from './menu.js';
+import { iniciarComeco } from './comeco.js';
+import { PACOTE_DEMO, entrarDemo, sairDemo } from './demo.js';
 
 const PACOTES_EMBUTIDOS = ['packs/exemplo-d20.json', 'packs/dnd5e-srd.json', 'packs/fate-core.json', 'packs/cairn.json', 'packs/ironsworn.json', 'packs/forged-dark.json', 'packs/orc-3acoes.json', 'packs/d100-orc.json', 'packs/fabula-ultima.json'];
 const $ = (s, el = document) => el.querySelector(s);
@@ -17,6 +19,7 @@ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<'
 let pacotes = {};       // id -> pacote
 let fichaAberta = null; // id do personagem
 let painelOnline = null;
+let comeco = null;      // abas de quem é novo e guia da demonstração
 
 // ---------- Pacotes ----------
 
@@ -407,6 +410,7 @@ function renderFicha() {
     <div class="linha-acoes"><button class="perigo" data-apagar>Apagar personagem</button></div>`;
   if (foco) { const f = el.querySelector(`[data-campo="${foco}"]`); f?.focus(); }
   if (tutorial) marcarTutorial();
+  comeco?.fez('ficha');
 }
 
 function fmtNum(n) { return typeof n === 'number' ? (Number.isInteger(n) ? n : n.toFixed(1)) : n; }
@@ -558,6 +562,7 @@ function avisar(texto) {
 }
 
 function irParaAba(nome) {
+  comeco?.revelar(nome);
   $$('.abas [data-aba]').forEach(x => x.classList.toggle('ativo', x.dataset.aba === nome));
   $$('.aba-conteudo').forEach(x => { x.hidden = x.id !== `aba-${nome}`; });
 }
@@ -568,6 +573,7 @@ function aplicarPapel() {
   const j = souJogador();
   document.body.classList.toggle('jogador', j);
   document.body.classList.toggle('online', online());
+  if (online()) comeco.revelar('online', 'combate');
   if (j && ['montar', 'mestre'].includes($('.abas .ativo')?.dataset.aba)) irParaAba('chat');
   if (j && ['desenho', 'nevoa'].includes(mesa.st.modo)) $('[data-modo="mover"]').click();
   $('#selo-online').hidden = !online();
@@ -596,6 +602,25 @@ ouvir((ev) => {
   mestre.aoMudar(ev.tipo);
 });
 
+// ---------- Mesa de demonstração ----------
+const fecharPainel = () => { if (document.body.classList.contains('painel-aberto')) $('#btn-painel').click(); };
+
+function abrirDemo() {
+  if (online()) { avisar('Saia da mesa online antes de abrir a demonstração'); return; }
+  mesa.selecionar([]); fecharFicha(); fecharPainel();
+  entrarDemo(pacotes[PACOTE_DEMO]);
+  irParaAba('chat'); comeco.irPara(0); mesa.enquadrar();
+  // no celular o mapa inteiro deixa os tokens pequenos demais para o dedo
+  if (matchMedia('(max-width: 760px)').matches) for (let i = 0; i < 3; i++) mesa.zoom(1);
+}
+function fecharDemo() {
+  if (!estado.demo) return;
+  mesa.selecionar([]);
+  if (estado.personagens.find(p => p.id === fichaAberta)?.demo) fecharFicha();
+  sairDemo();
+  comeco.render(); mesa.enquadrar();
+}
+
 await carregarPacotes();
 const mapa = iniciarMapa({
   pacoteAtivo, pacoteDe, postar, rolarNoChat, abrirFicha, avisar, nomeJogador,
@@ -611,9 +636,17 @@ aoMudarNuvem((ev) => {
   if (typeof ev === 'object' && ev.entrega) { avisar(`${ev.entrega.autor} entregou algo para você`); return; }
   if (ev === 'mesa' || ev === 'conta' || ev === 'membros') { aplicarPapel(); renderPersonagens(); }
 });
+comeco = iniciarComeco({ fecharFicha, sairDemo: () => { fecharDemo(); avisar('Demonstração encerrada'); } });
+aoMudarNuvem((ev) => {
+  // uma mesa online começa com o mapa da pessoa, não com o da demonstração
+  if (ev === 'vai-abrir-mesa') { fecharDemo(); return; }
+  // quem entra com uma conta que já tinha dados não é novo: mostra todas as abas
+  if (ev === 'conta-nova' && estado.comeco) { estado.comeco.conta = NUVEM.user.uid; mudou('comeco'); return; }
+  if (ev === 'conta-antiga') { if (estado.comeco?.conta !== NUVEM.user.uid) comeco.liberarTudo(); return; }
+});
 iniciarNuvem();
-iniciarMenu({
-  pacotes: () => Object.values(pacotes), avisar, irParaAba, novoMapa: (p) => mapa.novoMapa(p),
+const menu = iniciarMenu({
+  pacotes: () => Object.values(pacotes), avisar, irParaAba, abrirDemo, novoMapa: (p) => { fecharDemo(); mapa.novoMapa(p); },
   usarPacote: (id) => { if (estado.pacoteAtivo !== id) { estado.pacoteAtivo = id; mudou('pacote'); } },
 });
 renderPacotes();
@@ -622,6 +655,11 @@ renderPersonagens();
 renderFalarComo();
 renderCompendio();
 if (!estado.chat.length) postar({ tipo: 'sistema', texto: 'Bem-vindo ao Lumen. Digite /ajuda para ver como rolar dados.' });
+
+// links especiais: ?demo abre a demonstração; quem é novo e chegou por um convite vai direto para o login
+const link = new URLSearchParams(location.search);
+if (link.has('demo')) { history.replaceState(null, '', location.pathname); menu.fechar(); abrirDemo(); }
+else if (link.get('mesa') && estado.comeco) { irParaAba('online'); if (!document.body.classList.contains('painel-aberto')) $('#btn-painel').click(); }
 
 // App instalável: registra o service worker quando o site é servido por http(s).
 if ('serviceWorker' in navigator && location.protocol.startsWith('http') && !window.lumenNativo) {

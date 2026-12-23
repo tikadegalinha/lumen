@@ -96,7 +96,7 @@ export async function sair() { await salvarDados().catch(() => {}); await A.sign
 function ouvirConta(u) {
   // dados pessoais (personagens, bestiário, cenas, notas, pacotes)
   unsubConta.push(F.onSnapshot(F.doc(db, 'users', u, 'dados', 'principal'), (s) => {
-    if (!s.exists()) { salvarDados(); return; }
+    if (!s.exists()) { if (!s.metadata.fromCache) avisar('conta-nova'); salvarDados(); return; }
     if (s.metadata.hasPendingWrites) return;
     const j = s.data().j;
     if (j === enviados.dados) return;
@@ -113,6 +113,7 @@ function ouvirConta(u) {
       if (Array.isArray(d.pacotesImportados)) estado.pacotesImportados = d.pacotesImportados;
       enviados.dados = j;
       ['personagens', 'mestre', 'cenas', 'pacote'].forEach(mudou);
+      avisar('conta-antiga');
     } finally { aplicandoRemoto = false; }
   }, erro));
   unsubConta.push(F.onSnapshot(F.collection(db, 'users', u, 'mesas'), (s) => {
@@ -122,7 +123,7 @@ function ouvirConta(u) {
 }
 async function salvarDados() {
   if (!uid()) return;
-  const meus = estado.personagens.filter(p => !p.dono || p.dono === uid()).map(p => ({ ...p, dono: uid() }));
+  const meus = estado.personagens.filter(p => !p.demo && (!p.dono || p.dono === uid())).map(p => ({ ...p, dono: uid() }));
   const j = JSON.stringify({ personagens: meus, mestre: estado.mestre, cenas: estado.cenas, notas: estado.notas, pacotesImportados: estado.pacotesImportados });
   if (j === enviados.dados) return;
   enviados.dados = j;
@@ -192,6 +193,7 @@ async function abrirMesa(id, levarMapaAtual = false) {
   sairDaMesaLocal();
   const s = await F.getDoc(F.doc(db, 'mesas', id));
   if (!s.exists()) throw new Error('Essa mesa não existe mais.');
+  avisar('vai-abrir-mesa');
   NUVEM.mesa = { id, ...s.data() };
   localGuardado = { mesa: estado.mesa, combate: estado.combate, chat: estado.chat };
   if (NUVEM.mesa.pacote) { estado.pacoteAtivo = NUVEM.mesa.pacote; mudou('pacote'); }
