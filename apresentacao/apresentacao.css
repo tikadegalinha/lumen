@@ -1,0 +1,109 @@
+@font-face { font-family: "Grenze Gotisch"; src: url(fontes/grenze-gotisch-latin-wght-normal.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Alegreya Sans"; src: url(fontes/alegreya-sans-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Alegreya Sans"; src: url(fontes/alegreya-sans-latin-700-normal.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+
+:root {
+  color-scheme: dark;
+  --noite: #14110d;
+  --pedra: #211c16;
+  --vela: #f2b84b;
+  --brasa: #7a1f14;
+  --osso: #f6ecd9;
+  --osso-2: #cbbda3;
+  --lado: max(5vw, 18px, calc((100vw - 1300px) / 2));
+}
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+body { margin: 0; background: var(--noite); color: var(--osso); font: 19px/1.5 "Alegreya Sans", system-ui, sans-serif; overflow-x: clip; }
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; }
+h1, h2, h3 { font-family: "Grenze Gotisch", Georgia, serif; font-weight: 600; line-height: 1.02; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(46px, 6.4vw, 92px); }
+h2 { font-size: clamp(38px, 4.6vw, 64px); }
+h3 { font-family: inherit; font-weight: 700; font-size: clamp(23px, 2vw, 27px); line-height: 1.15; }
+p { margin: 0; max-width: 60ch; text-wrap: pretty; }
+:focus-visible { outline: 3px solid var(--vela); outline-offset: 3px; border-radius: 4px; }
+
+.botao { display: inline-block; background: var(--vela); color: #1d1303; font-weight: 700; font-size: 22px; line-height: 1; text-decoration: none; padding: 19px 32px; border-radius: 6px; }
+.botao:hover { background: #ffd88a; }
+.botao:focus-visible { outline-color: var(--osso); }
+.botao.menor { font-size: 18px; padding: 14px 18px; white-space: nowrap; }
+
+.topo { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 28px; padding: 9px var(--lado); background: var(--noite); }
+.marca { display: flex; align-items: center; gap: 10px; font: 600 32px/1 "Grenze Gotisch", Georgia, serif; text-decoration: none; margin-right: auto; }
+.marca i { width: 15px; height: 15px; border-radius: 50%; background: var(--vela); box-shadow: 0 0 14px 4px rgba(242, 184, 75, .5); }
+.topo nav { display: flex; gap: 26px; }
+.topo nav a { text-decoration: none; padding: 10px 0; }
+.topo nav a:hover { color: var(--vela); }
+
+/* Abertura: a mesma cripta duas vezes, apagada embaixo e acesa só no círculo da tocha */
+.hero { position: relative; min-height: min(820px, calc(100svh - 65px)); display: grid; align-items: center; padding: 48px var(--lado); overflow: hidden; touch-action: pan-y; }
+.cena, .aceso { position: absolute; inset: 0; background: url(../biblioteca/mapas/cripta.jpg) center / cover; }
+.cena { --x: 73%; --y: 53%; --raio: clamp(210px, 25vw, 380px); }
+.cena::before { content: ""; position: absolute; inset: 0; background: rgba(13, 10, 7, .86); }
+.aceso { -webkit-mask: radial-gradient(circle var(--raio) at var(--x) var(--y), #000 62%, transparent); mask: radial-gradient(circle var(--raio) at var(--x) var(--y), #000 62%, transparent); }
+.ficha-mapa { position: absolute; width: clamp(50px, 5.4vw, 84px); aspect-ratio: 1; object-fit: cover; object-position: 50% 12%; border-radius: 50%; border: 4px solid var(--vela); transform: translate(-50%, -50%); box-shadow: 0 6px 14px rgba(0, 0, 0, .6); }
+.inimigo { border-color: #d3513c; }
+.chamada { position: relative; max-width: min(620px, 48vw); display: grid; gap: 24px; justify-items: start; text-shadow: 0 2px 12px #000; pointer-events: none; }
+.chamada .botao { text-shadow: none; pointer-events: auto; }
+.chamada p { font-size: 22px; line-height: 1.42; }
+
+.texto { display: grid; gap: 14px; }
+.texto p, .recursos p, .online li p { color: var(--osso-2); }
+
+.mesa { background: var(--brasa); padding: clamp(56px, 7vw, 100px) var(--lado) 0; }
+.mesa .texto { grid-template-columns: 1fr 1fr; gap: 14px 6vw; align-items: end; margin: 0 0 40px; }
+.mesa .texto p { color: var(--osso); }
+.tela { width: 100%; border-radius: 10px 10px 0 0; box-shadow: 0 -4px 50px rgba(0, 0, 0, .45); }
+
+.recursos { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(56px, 6vw, 92px) clamp(28px, 4vw, 60px); padding: clamp(64px, 8vw, 120px) var(--lado); }
+.recursos article { display: grid; gap: 22px; align-content: start; }
+.recursos article > div { display: grid; gap: 10px; }
+.recursos img { width: 100%; border-radius: 8px; aspect-ratio: 3 / 2; object-fit: cover; object-position: top; }
+.recursos .largo { grid-column: 1 / -1; grid-template-columns: 1.5fr 1fr; gap: clamp(28px, 4vw, 60px); align-items: center; }
+.recursos .inverso { grid-template-columns: 1fr 1.5fr; }
+.recursos .inverso img { order: 2; aspect-ratio: 5 / 4; }
+
+.sistemas { background: var(--osso); color: #231a10; padding: clamp(64px, 8vw, 112px) var(--lado); }
+.sistemas .texto p { color: #5a4a35; }
+.sistemas ul { list-style: none; padding: 0; margin-block: 40px 32px; display: grid; grid-template-columns: repeat(2, 1fr); column-gap: 5vw; }
+.sistemas li { border-top: 2px solid #231a10; padding: 18px 0 24px; display: grid; gap: 6px; }
+.sistemas li p { color: #5a4a35; }
+.sistemas :focus-visible { outline-color: var(--brasa); }
+.sistemas .extra { max-width: none; font-size: 21px; }
+
+.celular { display: grid; grid-template-columns: 1fr 1.1fr; gap: 5vw; align-items: center; padding: clamp(64px, 8vw, 120px) var(--lado); }
+.aparelhos { display: flex; gap: 4%; justify-content: center; }
+.aparelhos img { width: 46%; max-width: 300px; border: 8px solid #3a3229; border-radius: 34px; }
+.aparelhos img + img { margin-top: 56px; margin-bottom: -56px; }
+
+.online { background: var(--pedra); padding: clamp(64px, 8vw, 112px) var(--lado); }
+.online ol { list-style: none; counter-reset: passo; padding: 0; margin-block: 44px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px 4vw; }
+.online li { counter-increment: passo; display: grid; gap: 8px; align-content: start; }
+.online li::before { content: counter(passo); font: 600 84px/.8 "Grenze Gotisch", Georgia, serif; color: var(--vela); margin-bottom: 10px; }
+
+footer { padding: 36px var(--lado) calc(36px + env(safe-area-inset-bottom)); color: var(--osso-2); font-size: 16px; display: grid; gap: 8px; }
+footer p { max-width: 90ch; }
+
+@media (max-width: 860px) {
+  .topo nav { display: none; }
+  .hero { align-items: start; min-height: max(700px, calc(100svh - 65px)); padding-top: 40px; }
+  .cena { --x: 52%; --y: 80%; --raio: 185px; background-position: 50% 50%; }
+  .aceso { background-position: 50% 50%; }
+  .chamada { max-width: none; gap: 18px; }
+  .chamada p { font-size: 20px; }
+  .cena > .ficha-mapa:nth-child(2) { left: 36% !important; top: 78% !important; }
+  .cena > .ficha-mapa:nth-child(3) { left: 56% !important; top: 88% !important; }
+  .cena > .ficha-mapa:nth-child(4) { left: 68% !important; top: 75% !important; }
+  .aceso .ficha-mapa:nth-child(2) { left: 50% !important; top: 68% !important; }
+  .mesa .texto, .celular, .recursos, .recursos .largo, .recursos .inverso { grid-template-columns: 1fr; }
+  .recursos .inverso img { order: 0; }
+  .online ol { grid-template-columns: 1fr; }
+  .online li { grid-template-columns: 56px 1fr; }
+  .online li::before { grid-row: 1 / 3; font-size: 64px; }
+  .online li p { grid-column: 2; }
+}
+@media (max-width: 560px) {
+  .sistemas ul { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
