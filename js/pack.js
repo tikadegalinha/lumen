@@ -158,6 +158,35 @@ function acharCiclo(deps) {
   return null;
 }
 
+// ---------- Ordem da ficha ----------
+
+const TITULOS_BLOCO = { recursos: 'Recursos', municao: 'Munição', ataques: 'Ataques', rolagens: 'Rolagens', condicoes: 'Condições', notas: 'Anotações' };
+
+// As seções na ordem em que a ficha aparece (na tela e no PDF): as do pacote e, depois, o que nenhuma delas pegou.
+// Devolve [{ titulo, itens: [ids], recursos: [ids], bloco, colunas, texto, destaque }]. Cada item e bloco aparece uma vez só.
+export function secoesDaFicha(pacote) {
+  const F = pacote.ficha, campos = F.campos || [];
+  const ehRecurso = (id) => campos.some(c => c.id === id && c.tipo === 'recurso');
+  const usados = new Set(), blocosUsados = new Set(), secoes = [];
+  const por = (titulo, ids, bloco, extra) => {
+    const itens = ids.filter(id => !usados.has(id));
+    itens.forEach(id => usados.add(id));
+    const recursos = itens.filter(ehRecurso);
+    if (blocosUsados.has(bloco)) bloco = undefined;
+    if (bloco) blocosUsados.add(bloco);
+    if (bloco === 'recursos') { bloco = undefined; for (const c of campos) if (c.tipo === 'recurso' && !usados.has(c.id)) { usados.add(c.id); recursos.push(c.id); } }
+    secoes.push({ titulo, itens: itens.filter(id => !ehRecurso(id)), recursos, bloco, ...extra });
+  };
+  for (const s of F.secoes || []) por(s.titulo, s.itens || [], s.bloco, { colunas: s.colunas, texto: s.texto, destaque: s.destaque });
+  const grupos = new Map();
+  const noGrupo = (g, id) => { if (!grupos.has(g)) grupos.set(g, []); grupos.get(g).push(id); };
+  for (const a of F.atributos) if (!usados.has(a.id)) noGrupo(a.grupo || 'Ficha', a.id);
+  for (const c of campos) if (!usados.has(c.id) && c.tipo !== 'recurso' && !c.oculto) noGrupo(c.grupo || 'Calculado', c.id);
+  for (const [g, ids] of grupos) por(g, ids);
+  for (const b of Object.keys(TITULOS_BLOCO)) if (!blocosUsados.has(b)) por(TITULOS_BLOCO[b], [], b);
+  return secoes;
+}
+
 // ---------- Personagens ----------
 
 export function novoPersonagem(pacote, nome = 'Novo personagem') {
