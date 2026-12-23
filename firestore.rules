@@ -31,11 +31,27 @@ service cloud.firestore {
         allow read: if membro();
         allow write: if mestre() || (d == 'combate' && membro());
       }
-      // um documento por token
+      // um documento por token. "donos" diz quem pode mexer além do mestre.
+      // Tokens antigos, sem "donos", seguem a regra de antes até o mestre abrir a mesa e regravá-los.
       match /tokens/{t} {
+        function meuDepois() { return request.auth.uid in request.resource.data.donos; }
+        function meuAntes() { return !('donos' in resource.data) || request.auth.uid in resource.data.donos; }
         allow read: if membro();
-        allow create, update: if membro();
-        allow delete: if mestre() || (membro() && resource.data.j.matches('.*"dono":"' + request.auth.uid + '".*'));
+        allow create: if mestre() || (membro() && meuDepois());
+        allow update: if mestre() || (membro() && meuAntes() && meuDepois());
+        allow delete: if mestre() || (membro() && 'donos' in resource.data && request.auth.uid in resource.data.donos);
+      }
+      // o que está escondido (tokens, armadilhas, quem são os escondidos do combate): só o mestre
+      match /ocultos/{t} {
+        allow read, write: if mestre();
+      }
+      match /segredos/{s} {
+        allow read, write: if mestre();
+      }
+      // pacote de sistema importado pelo mestre, em partes
+      match /pacote/{n} {
+        allow read: if membro();
+        allow write: if mestre();
       }
       // fichas levadas para a mesa: o dono e o mestre mudam
       match /fichas/{c} {
