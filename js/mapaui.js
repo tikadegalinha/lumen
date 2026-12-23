@@ -108,6 +108,7 @@ export function iniciarMapa(D) {
   function usarModo(m) {
     if (D.jogador?.() && (m === 'desenho' || m === 'nevoa')) m = 'mover';
     mesa.setModo(m);
+    document.body.classList.toggle('mirando', m === 'alvo');
     $$('[data-modo]').forEach(b => b.classList.toggle('ativo', b.dataset.modo === m));
     renderOpcoes();
   }
@@ -309,7 +310,7 @@ export function iniciarMapa(D) {
     if (d.tkAura !== undefined) { const r = Number(d.tkAura); t.aura = r ? { r, cor: t.aura?.cor || '#ffd34d', luz: !!t.aura?.luz } : null; mudou('mesa'); }
     if (d.tk === 'esconder' || d.tk === 'mostrar') { L.forEach(x => { x.oculto = d.tk === 'esconder'; }); mudou('mesa'); }
     if (d.tk === 'ficha') D.abrirFicha(t.cid);
-    if (d.tkAtk !== undefined) { atacando = { tid: t.id, ataque: ataquesDe(t)[Number(d.tkAtk)] }; usarModo('alvo'); $('#dica-mesa').textContent = `Toque no alvo de ${atacando.ataque.nome}. Esc cancela.`; return; }
+    if (d.tkAtk !== undefined) { atacando = { tid: t.id, ataque: ataquesDe(t)[Number(d.tkAtk)] }; usarModo('alvo'); $('#dica-mesa').textContent = `Toque no alvo de ${atacando.ataque.nome}. Esc cancela.`; D.avisar(`Toque no alvo de ${atacando.ataque.nome}`); return; }
     if (d.tk === 'combate') { L.forEach(entrarNoCombate); $('[data-aba="combate"]').click(); }
     if (d.tk === 'remover') mesa.removerTokens(L.map(x => x.id));
     renderPainelToken();
