@@ -43,6 +43,11 @@ test('personagem criado só neste aparelho continua sendo levado para a conta, o
   assert.deepEqual(r, { personagens: [{ id: 'novo' }], falta: true });
 });
 
+test('personagem da demonstração continua no aparelho e não pede gravação na conta', () => {
+  const r = juntarPersonagens([{ id: 'd', demo: true }], [], {}, 'eu');
+  assert.deepEqual(r, { personagens: [{ id: 'd', demo: true }], falta: false });
+});
+
 test('lista de apagados junta as duas pontas', () => {
   assert.deepEqual(juntarApagados({ a: 1, b: 9 }, { a: 4, c: 2 }), { b: 9, a: 4, c: 2 });
   assert.deepEqual(juntarApagados(undefined, undefined), {});

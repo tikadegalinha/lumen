@@ -54,7 +54,8 @@ export function juntarPersonagens(locais, daNuvem = [], apagados = {}, eu) {
   let falta = lista.size !== daNuvem.length;
   for (const p of locais) {
     if (lista.has(p.id) || apagados[p.id] || (p.dono && p.dono !== eu)) continue;
-    lista.set(p.id, p); falta = true;
+    lista.set(p.id, p);
+    if (!p.demo) falta = true; // os da demonstração ficam só no aparelho
   }
   return { personagens: [...lista.values()].filter(p => !p.dono || p.dono === eu), falta };
 }

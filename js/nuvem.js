@@ -107,7 +107,7 @@ function ouvirConta(u) {
   unsubConta.push(F.onSnapshot(F.doc(db, 'users', u, 'dados', 'principal'), { includeMetadataChanges: true }, (s) => {
     // sem internet, "não existe" pode ser só "ainda não baixei"
     if (!s.exists() && s.metadata.fromCache) return;
-    if (!s.exists()) { contaPronta = true; salvarDados().catch(erro); return; }
+    if (!s.exists()) { if (!contaPronta) avisar('conta-nova'); contaPronta = true; salvarDados().catch(erro); return; }
     if (s.metadata.hasPendingWrites) return;
     contaPronta = true;
     const j = s.data().j;
@@ -131,6 +131,7 @@ function ouvirConta(u) {
       if (Array.isArray(d.pacotesImportados)) estado.pacotesImportados = d.pacotesImportados;
       enviados.dados = j;
       ['personagens', 'mestre', 'cenas', 'pacote'].forEach(mudou);
+      avisar('conta-antiga');
     } finally { aplicandoRemoto = false; }
     if (falta) agendar('dados', salvarDados, 1500);
   }, erro));
@@ -141,7 +142,7 @@ function ouvirConta(u) {
 }
 async function salvarDados() {
   if (!uid() || !contaPronta) return;
-  const meus = estado.personagens.filter(p => !p.dono || p.dono === uid()).map(p => ({ ...p, dono: uid() }));
+  const meus = estado.personagens.filter(p => !p.demo && (!p.dono || p.dono === uid())).map(p => ({ ...p, dono: uid() }));
   const j = JSON.stringify({ personagens: meus, mestre: estado.mestre, cenas: estado.cenas, notas: estado.notas, pacotesImportados: estado.pacotesImportados, apagados: estado.apagados || {} });
   if (j === enviados.dados) return;
   enviados.dados = j;
@@ -220,6 +221,7 @@ async function abrirMesa(id, levarMapaAtual = false) {
   sairDaMesaLocal();
   const s = await F.getDoc(F.doc(db, 'mesas', id));
   if (!s.exists()) throw new Error('Essa mesa não existe mais.');
+  avisar('vai-abrir-mesa');
   NUVEM.mesa = { id, ...s.data() };
   localGuardado = { mesa: estado.mesa, combate: estado.combate, chat: estado.chat };
   const mestre = souMestre();
@@ -511,7 +513,7 @@ export async function levarFicha(p, levar) {
 // Apaga um personagem meu em todos os aparelhos e o tira das mesas. O de outra pessoa, o mestre só tira da mesa.
 export function apagarPersonagem(p) {
   const meu = !p.dono || p.dono === uid();
-  if (meu) estado.apagados = juntarApagados(estado.apagados, { [p.id]: Date.now() });
+  if (meu && !p.demo) estado.apagados = juntarApagados(estado.apagados, { [p.id]: Date.now() });
   estado.personagens = estado.personagens.filter(x => x.id !== p.id);
   estado.mesa.tokens.forEach(t => { if (t.cid === p.id) t.cid = null; });
   mudou('personagens'); mudou('mesa');
