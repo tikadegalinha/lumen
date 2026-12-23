@@ -135,7 +135,8 @@ export function iniciarOnline(D) {
   el.addEventListener('submit', (e) => {
     e.preventDefault();
     if (e.target.id === 'form-login') {
-      const email = $('#on-email').value.trim(), senha = $('#on-senha').value; // lidos já: a tela é refeita antes do login
+      // lê antes: acao() redesenha o formulário e apaga o que foi digitado
+      const email = $('#on-email').value.trim(), senha = $('#on-senha').value;
       acao(() => entrarEmail(email, senha), 'Conectado');
     }
     if (e.target.id === 'form-criar') {
