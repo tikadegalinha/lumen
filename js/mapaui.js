@@ -338,14 +338,14 @@ export function iniciarMapa(D) {
       <div class="linha">${p ? '<button data-tk="ficha">Abrir ficha</button>' : ''}<button data-tk="combate">Pôr no combate</button><button class="perigo" data-tk="remover">Tirar</button></div>`;
   }
 
-  function aplicarVida(t, delta) {
+  function aplicarVida(t, delta, secreta = false) {
     const p = t.cid && personagem(t.cid);
     const v = vidaDoToken(t);
     if (!v) return;
     const novo = Math.max(0, Math.min(v.max, v.atual + delta));
     if (p) { const rec = recursoVida(D.pacoteDe(p)); p.recursos[rec.id] = novo; mudou('personagens'); }
     else { t.pv = novo; mudou('mesa'); }
-    D.postar({ tipo: 'sistema', texto: `${nomeNoChat(t)} ${delta < 0 ? 'levou ' + -delta + ' de dano' : 'recuperou ' + delta} (${novo}/${v.max})${novo === 0 ? ' e caiu!' : ''}` });
+    D.postar({ tipo: 'sistema', texto: `${nomeNoChat(t)} ${delta < 0 ? 'levou ' + -delta + ' de dano' : 'recuperou ' + delta} (${novo}/${v.max})${novo === 0 ? ' e caiu!' : ''}` }, secreta);
   }
   function alternarCond(t, id, forcar) {
     const p = t.cid && personagem(t.cid), alvo = p || t;
@@ -451,7 +451,7 @@ export function iniciarMapa(D) {
     } else resultado = acertou ? 'Acertou.' : falha ? 'Falha crítica.' : `Errou${defesa !== null ? ` (defesa ${defesa})` : ''}.`;
     D.postar({ tipo: 'rolagem', autor: nomeNoChat(a), rotulo: `${atk.nome} em ${nomeNoChat(alvo)}${cob !== 'nenhuma' ? ' · cobertura ' + ({ meia: 'meia', tres_quartos: 'três quartos' })[cob] : ''}`,
       expressao: atk.ataque, total: ra.total, detalhes: [...detalhes, resultado], marca: critico ? 'critico' : acertou ? '' : 'falha' });
-    if (danoFinal !== null && vidaDoToken(alvo)) aplicarVida(alvo, -danoFinal);
+    if (danoFinal !== null && vidaDoToken(alvo)) aplicarVida(alvo, -danoFinal, D.modoSecreto()); // a vida muda para todos; o texto segue a rolagem
     mudou('personagens'); mudou('mesa');
   }
 
@@ -495,7 +495,9 @@ export function iniciarMapa(D) {
       </section>`;
     const vez = $('#vez');
     vez.hidden = !(cb.ativo && atual);
-    if (cb.ativo && atual) vez.innerHTML = `Rodada ${cb.rodada} · Vez de <b>${esc(atual.nome)}</b> <button data-c="proximo">Próximo ▶</button>`;
+    const minha = !!atual && !!D.jogador?.() && D.minhaVez(atual);
+    vez.classList.toggle('minha', minha);
+    if (cb.ativo && atual) vez.innerHTML = `Rodada ${cb.rodada} · ${minha ? 'Sua vez:' : 'Vez de'} <b>${esc(atual.nome)}</b> <button data-c="proximo">Próximo ▶</button>`;
   }
   async function acaoCombate(e) {
     const b = e.target.closest('button'); if (!b) return;

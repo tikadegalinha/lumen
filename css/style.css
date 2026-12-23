@@ -414,3 +414,12 @@ body.jogador [data-modo="desenho"], body.jogador [data-modo="nevoa"], body.jogad
 #btn-atalhos { color: var(--luz-2); }
 .erro-atalho { margin: 0; color: var(--erro); font-size: 13px; }
 .bloco .rot select { width: 100%; min-width: 0; }
+
+/* ---------- rolagem secreta e aviso de vez ---------- */
+#btn-secreta[aria-pressed="true"] { background: #b48cf2; color: #1a1028; border-color: #b48cf2; font-weight: 600; }
+.nota-secreta { padding: 6px 12px; font-size: 12px; color: #d3bdf8; background: rgba(180, 140, 242, .12); border-top: 1px solid rgba(180, 140, 242, .35); }
+.msg .quem-ve { font-size: 11px; color: #d3bdf8; }
+.vez.minha { background: var(--luz); color: #1a1405; font-weight: 600; }
+.som-aviso { display: flex; flex-wrap: wrap; gap: 6px; }
+.som-aviso [aria-pressed="true"] { border-color: var(--luz); color: var(--luz-2); }
+.vez.minha button { color: var(--texto); }

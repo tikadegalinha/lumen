@@ -12,6 +12,7 @@ on:
       - 'electron/**'
       - 'capacitor.config.json'
       - 'android-recursos/**'
+      - 'scripts/android-permissoes.mjs'
       - 'icones/**'
       - 'package.json'
       - '.github/workflows/apps.yml'
@@ -52,6 +53,8 @@ jobs:
       - run: npx cap add android
       - name: Ícones do Lumen
         run: cp -r android-recursos/res/. android/app/src/main/res/
+      - name: Permissão para vibrar (aviso de vez)
+        run: node scripts/android-permissoes.mjs
       - run: npx cap sync android
       - name: Gerar APK
         working-directory: android

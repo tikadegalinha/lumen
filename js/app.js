@@ -5,11 +5,12 @@ import { validarPacote, novoPersonagem, calcularFicha, secoesDaFicha, valorOpcao
 import { iniciarMapa } from './mapaui.js';
 import { escolherImagem } from './biblioteca.js';
 import { iniciarMestre } from './mestre.js';
-import { iniciarNuvem, NUVEM, aoMudarNuvem, souMestre, podeMexer, postarOnline, sussurrar, enviarSinal, levarFicha, apagarPersonagem, nomePublico, baixarImagem } from './nuvem.js';
+import { iniciarNuvem, NUVEM, aoMudarNuvem, souMestre, podeMexer, postarOnline, sussurrar, postarSecreto, enviarSinal, levarFicha, apagarPersonagem, nomePublico, baixarImagem } from './nuvem.js';
 import { iniciarOnline, mostrarEntrega } from './onlineui.js';
 import { iniciarMenu } from './menu.js';
 import { iniciarComeco } from './comeco.js';
 import { iniciarSom } from './som.js';
+import { iniciarVez, minhaVez } from './vez.js';
 import { atalhosDe, htmlAtalhos, editarAtalhos } from './atalhos.js';
 import { baixarFichaPdf } from './fichapdf.js';
 import { PACOTE_DEMO, entrarDemo, sairDemo } from './demo.js';
@@ -121,7 +122,12 @@ function nomeJogador() { return estado.jogador.trim() || 'Jogador'; }
 const online = () => !!NUVEM.mesa;
 const souJogador = () => online() && !souMestre();
 
-function postar(msg) {
+// Modo secreto: vale para a mesa em que foi ligado, até desligar.
+const modoSecreto = () => online() && estado.secreta === NUVEM.mesa.id;
+
+// "secreta" vazio segue o modo: rolagens vão em segredo quando ele está ligado
+function postar(msg, secreta = msg.tipo === 'rolagem' && modoSecreto()) {
+  if (secreta && online()) { postarSecreto(msg).catch(e => { console.warn('[secreta]', e); avisar('Não consegui mandar a rolagem secreta'); }); return; }
   if (online() && postarOnline(msg)) return;
   estado.chat.push({ id: novoId('m'), hora: Date.now(), ...msg });
   if (estado.chat.length > 300) estado.chat.splice(0, estado.chat.length - 300);
@@ -129,7 +135,7 @@ function postar(msg) {
 }
 
 // Rola uma expressão e manda para o chat. "personagem" dá as variáveis da ficha.
-function rolarNoChat(expressao, rotulo, personagem, extra = {}) {
+function rolarNoChat(expressao, rotulo, personagem, extra = {}, secreta = modoSecreto()) {
   const pac = pacoteDe(personagem);
   const vars = { ...(personagem ? calcularFicha(pac, personagem) : {}), ...extra };
   try {
@@ -143,10 +149,11 @@ function rolarNoChat(expressao, rotulo, personagem, extra = {}) {
     postar({
       tipo: 'rolagem', autor: personagem?.nome || nomeJogador(), rotulo: rotulo || '', expressao,
       total: r.total, detalhes: r.rolagens.map(descrever), marca,
-    });
+    }, secreta);
     return { ...ctx, critico: marca === 'critico' ? 1 : 0 };
   } catch (e) {
-    postar({ tipo: 'erro', autor: nomeJogador(), texto: e instanceof ErroDeRolagem ? `Não consegui rolar "${expressao}": ${e.message}` : String(e) });
+    const texto = e instanceof ErroDeRolagem ? `Não consegui rolar "${expressao}": ${e.message}` : String(e);
+    if (secreta && online()) avisar(texto); else postar({ tipo: 'erro', autor: nomeJogador(), texto });
   }
 }
 
@@ -155,13 +162,26 @@ function varsDoAtaque(c) {
   return { ataque_total: c.total, ataque_maior: c.maior, ataque_menor: c.menor, ataque_d1: c.d1 ?? 0, ataque_d2: c.d2 ?? 0, ataque_natural: c.natural, ataque_critico: c.critico ? 1 : 0 };
 }
 
+function quemVe(m) {
+  if (m.de === m.para) return 'Só você vê';
+  return m.de === NUVEM.user?.uid ? 'Só você e o mestre veem' : `Só você e ${NUVEM.membros.find(x => x.uid === m.de)?.nome || 'quem rolou'} veem`;
+}
+
+function renderSecreta() {
+  const liga = modoSecreto(), b = $('#btn-secreta'), nota = $('#nota-secreta');
+  b.hidden = !online();
+  b.setAttribute('aria-pressed', liga);
+  nota.hidden = !liga;
+  nota.textContent = souMestre() ? '🔒 Rolagens secretas: só você vê' : '🔒 Rolagens secretas: só você e o mestre veem';
+}
+
 function renderChat() {
   const caixa = $('#chat-mensagens');
   const noFim = caixa.scrollHeight - caixa.scrollTop - caixa.clientHeight < 40;
   caixa.innerHTML = estado.chat.map(m => {
     const hora = new Date(m.hora).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
-    if (m.tipo === 'sistema') return `<div class="msg sistema">${esc(m.texto)}</div>`;
-    if (m.privado) {
+    if (m.tipo === 'sistema') return `<div class="msg sistema">${m.privado ? '🔒 ' : ''}${esc(m.texto)}</div>`;
+    if (m.privado && m.tipo !== 'rolagem') {
       const meu = m.de === NUVEM.user?.uid;
       const cab = m.tipo === 'entrega' ? (meu ? `Entrega para ${m.paraNome}` : `Entrega de ${m.autor}`) : (meu ? `Sussurro para ${m.paraNome}` : `Sussurro de ${m.autor}`);
       return `<div class="msg privado"><span class="hora">${hora}</span><div class="autor">${esc(cab)}</div>
@@ -169,8 +189,9 @@ function renderChat() {
     }
     if (m.tipo === 'rolagem') {
       const det = m.detalhes.map(d => esc(d).replace(/~([^~]+)~/g, '<s>$1</s>')).join('<br>');
-      return `<div class="msg rolagem ${m.marca || ''}">
+      return `<div class="msg rolagem ${m.marca || ''} ${m.privado ? 'privado' : ''}">
         <span class="hora">${hora}</span><div class="autor">${esc(m.autor)}</div>
+        ${m.privado ? `<div class="quem-ve">🔒 ${esc(quemVe(m))}</div>` : ''}
         <div class="rotulo">${esc(m.rotulo || m.expressao)}${m.marca === 'critico' ? ' · crítico!' : m.marca === 'falha' ? ' · falha crítica' : ''}</div>
         <div class="total">${esc(m.total)}</div>
         <div class="detalhe">${esc(m.expressao)}${det ? '<br>' + det : ''}</div></div>`;
@@ -219,15 +240,15 @@ $('#chat-form').addEventListener('submit', (e) => {
   const texto = entrada.value.trim();
   if (!texto) return;
   entrada.value = '';
-  const m = texto.match(/^\/(r|roll|rolar)\s+(.+)$/i);
+  const m = texto.match(/^\/(rs|r|roll|rolar)\s+(.+)$/i);
   if (m) {
     // "/r 1d20+5 # Ataque" usa o que vem depois de # como rótulo
     const [expr, rotulo] = m[2].split('#').map(s => s.trim());
-    rolarNoChat(expr, rotulo, personagemFalando());
+    rolarNoChat(expr, rotulo, personagemFalando(), {}, m[1].toLowerCase() === 'rs' || undefined);
   } else if (/^\/(w|s|sussurro)\s/i.test(texto)) {
     sussurroDoChat(texto.replace(/^\/\S+\s+/, ''));
   } else if (/^\/(ajuda|help)$/i.test(texto)) {
-    postar({ tipo: 'sistema', texto: 'Rolagens: /r 1d20+5, /r 4d6kh3, /r 2d6! (explode), /r 6d10>=7 (sucessos), /r d%, /r 4dF, /r 2d[0,1,1,2]. Use # para dar nome: /r 1d20+3 # Ataque. Com um personagem em "falar como", use os campos da ficha: /r 1d20+{mod_forca}. Numa mesa online: /w Nome mensagem manda um sussurro.' });
+    postar({ tipo: 'sistema', texto: 'Rolagens: /r 1d20+5, /r 4d6kh3, /r 2d6! (explode), /r 6d10>=7 (sucessos), /r d%, /r 4dF, /r 2d[0,1,1,2]. Use # para dar nome: /r 1d20+3 # Ataque. Com um personagem em "falar como", use os campos da ficha: /r 1d20+{mod_forca}. Numa mesa online: /w Nome mensagem manda um sussurro, e /rs 1d20+5 rola em segredo (só você e o mestre veem).' });
   } else {
     postar({ tipo: 'texto', autor: personagemFalando()?.nome || nomeJogador(), texto });
   }
@@ -250,7 +271,8 @@ $('#chat-mensagens').addEventListener('click', (e) => {
 });
 
 $('#dados-rapidos').innerHTML = ['d4', 'd6', 'd8', 'd10', 'd12', 'd20', 'd%', '4dF']
-  .map(d => `<button data-dado="${d}">${d}</button>`).join('') + '<button data-dado="limpar" title="Limpar o chat">🧹</button><button id="btn-atalhos" title="Criar e mudar seus atalhos de rolagem">★ Atalhos</button>';
+  .map(d => `<button data-dado="${d}">${d}</button>`).join('') + '<button data-dado="limpar" title="Limpar o chat">🧹</button><button id="btn-atalhos" title="Criar e mudar seus atalhos de rolagem">★ Atalhos</button><button id="btn-secreta" aria-pressed="false" title="Rolar em segredo: só você e o mestre veem" hidden>🔒 Secreta</button>';
+$('#btn-secreta').addEventListener('click', () => { estado.secreta = modoSecreto() ? '' : NUVEM.mesa.id; mudou('secreta'); renderSecreta(); });
 $('#btn-atalhos').addEventListener('click', () => abrirAtalhos(personagemFalando()));
 $('#dados-rapidos').addEventListener('click', (e) => {
   const d = e.target.dataset.dado;
@@ -616,6 +638,7 @@ function aplicarPapel() {
   if (j && ['desenho', 'nevoa'].includes(mesa.st.modo)) $('[data-modo="mover"]').click();
   $('#selo-online').hidden = !online();
   $('#selo-online').textContent = online() ? `● ${NUVEM.mesa.nome}` : '';
+  renderSecreta();
   mesa.desenhar();
 }
 
@@ -665,7 +688,7 @@ const mapa = iniciarMapa({
   pacoteAtivo, pacoteDe, postar, rolarNoChat, abrirFicha, avisar, nomeJogador,
   jogador: souJogador,
   podeMexer: (t) => !online() || podeMexer(t),
-  nomePublico, baixarImagem,
+  nomePublico, baixarImagem, modoSecreto, minhaVez,
   aoSinal: (x, y) => { if (online()) enviarSinal(x, y); },
 });
 const mesa = mapa.mesa;
@@ -684,7 +707,7 @@ aoMudarNuvem((ev) => {
   if (ev === 'conta-nova' && estado.comeco) { estado.comeco.conta = NUVEM.user.uid; mudou('comeco'); return; }
   if (ev === 'conta-antiga') { if (estado.comeco?.conta !== NUVEM.user.uid) comeco.liberarTudo(); return; }
 });
-await iniciarSom({ avisar });
+iniciarVez({ avisar, som: await iniciarSom({ avisar }) });
 iniciarNuvem();
 const comunidade = iniciarComunidade({
   avisar, baixar, embutido: (id) => !!pacotes[id]?._embutido, pacoteAtivo,

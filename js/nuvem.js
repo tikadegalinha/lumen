@@ -18,7 +18,7 @@
 //   mesas/{mid}/segredos/combate     { j }  quem são os escondidos do combate (só o mestre lê)
 //   mesas/{mid}/fichas/{cid}         { uid, jogador, j }
 //   mesas/{mid}/eventos/{id}         mensagens, rolagens e sinais
-//   mesas/{mid}/privado/{id}         sussurros e entregas { de, para, ... }
+//   mesas/{mid}/privado/{id}         sussurros, entregas e rolagens secretas { de, para, ... }
 import { estado, mudou, ouvir } from './store.js';
 import { validarPacote } from './pack.js';
 import { lerImagem, gravarImagem, apagarImagem, imagensDasCenas, separarImagens, lixoVencido } from './imagens.js';
@@ -335,7 +335,7 @@ async function abrirMesa(id, levarMapaAtual = false) {
   let combate = null, segCombate = {};
   montarCombate = () => {
     if (!combate || !mapaPronto()) return;
-    aplicandoRemoto = true; estado.combate = juntarCombate(combate, segCombate); mudou('combate'); aplicandoRemoto = false;
+    aplicandoRemoto = true; estado.combate = juntarCombate(combate, segCombate); avisar('combate'); mudou('combate'); aplicandoRemoto = false;
   };
   unsubMesa.push(F.onSnapshot(m(0, 'estado', 'combate'), (d) => {
     if (d.exists()) { combate = JSON.parse(d.data().j); if (!d.metadata.hasPendingWrites) { enviados.combate = d.data().j; montarCombate(); } }
@@ -608,6 +608,8 @@ export function sussurrar(paraUid, texto, extra = {}) {
 export function entregar(paraUid, titulo, texto, img) {
   return sussurrar(paraUid, texto, { tipo: 'entrega', titulo, img: img || '' });
 }
+// Rolagem secreta: vai para o mestre; a do próprio mestre fica só com ele. Os outros aparelhos nunca recebem.
+export const postarSecreto = (msg) => sussurrar(NUVEM.mesa.mestre, '', msg);
 export function enviarSinal(x, y) { postarOnline({ tipo: 'sinal', x, y, autor: estado.jogador || NUVEM.user?.nome }); }
 
 // mesas/{mid}/estado/som { j }: música, ambiente, volumes e os últimos efeitos (js/som.js)
