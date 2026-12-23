@@ -9,12 +9,9 @@ import { iniciarNuvem, NUVEM, aoMudarNuvem, souMestre, podeMexer, postarOnline, 
 import { iniciarOnline, mostrarEntrega } from './onlineui.js';
 import { iniciarMenu } from './menu.js';
 import { iniciarComeco } from './comeco.js';
-<<<<<<< HEAD
 import { iniciarSom } from './som.js';
-=======
 import { atalhosDe, htmlAtalhos, editarAtalhos } from './atalhos.js';
 import { baixarFichaPdf } from './fichapdf.js';
->>>>>>> origin/claude/project-thread-w7w7nw
 import { PACOTE_DEMO, entrarDemo, sairDemo } from './demo.js';
 import { iniciarComunidade } from './comunidade.js';
 

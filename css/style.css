@@ -366,7 +366,6 @@ body.jogador [data-modo="desenho"], body.jogador [data-modo="nevoa"], body.jogad
   body:has(.tutorial-ficha) .ficha { padding-bottom: calc(45vh + 24px); }
 }
 
-<<<<<<< HEAD
 /* ---------- som da mesa ---------- */
 .btn-som { display: flex; align-items: center; gap: 6px; padding: 4px 10px; white-space: nowrap; }
 .btn-som b { font-weight: 400; }
@@ -405,7 +404,7 @@ body.jogador [data-modo="desenho"], body.jogador [data-modo="nevoa"], body.jogad
 .gal-item .nome { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .gal-item details p { margin: 6px 0; }
 .gal-passos { margin: 10px 0 0; padding-left: 20px; display: grid; gap: 10px; }
-=======
+
 /* Atalhos de rolagem */
 .atalhos-chat { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 12px 2px; border-top: 1px solid var(--borda); max-height: 104px; overflow-y: auto; flex: none; }
 .atalhos-chat + .dados-rapidos { border-top: 0; }
@@ -415,4 +414,3 @@ body.jogador [data-modo="desenho"], body.jogador [data-modo="nevoa"], body.jogad
 #btn-atalhos { color: var(--luz-2); }
 .erro-atalho { margin: 0; color: var(--erro); font-size: 13px; }
 .bloco .rot select { width: 100%; min-width: 0; }
->>>>>>> origin/claude/project-thread-w7w7nw
