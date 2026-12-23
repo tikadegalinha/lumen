@@ -5,6 +5,7 @@ Mesa virtual de RPG que funciona com qualquer sistema. O Lumen não conhece nenh
 ## Onde usar
 
 * **Site:** https://tikadegalinha.github.io/lumen/
+* **Página de apresentação:** https://tikadegalinha.github.io/lumen/apresentacao/ (fica na pasta `apresentacao/`; o endereço do jogo e os convites não mudam)
 * **Windows (.exe) e Android (.apk):** baixe em [Releases > Última versão](https://github.com/tikadegalinha/lumen/releases/tag/ultima-versao). Os dois abrem o site publicado, então se atualizam sozinhos. Sem internet, usam a última versão baixada.
 * **iPhone e iPad:** abra o site no Safari, toque em Compartilhar e depois em **Adicionar à Tela de Início**.
 
