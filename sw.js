@@ -23,6 +23,7 @@ self.addEventListener('activate', (e) => {
 // Rede primeiro (para pegar atualizações), cache quando estiver sem internet.
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
+  if (e.request.headers.has('range') || e.request.destination === 'video') return; // vídeo vem em pedaços, que o cache não aceita
   e.respondWith(
     fetch(e.request)
       .then(r => { const copia = r.clone(); caches.open(VERSAO).then(c => c.put(e.request, copia)); return r; })
