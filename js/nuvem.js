@@ -231,6 +231,18 @@ export async function sairDaMesa(apagarDaLista) {
   avisar('mesa');
 }
 
+// Antes de recarregar a página: termina de enviar o que falta e devolve o mapa deste aparelho ao lugar.
+// Devolve o código da mesa aberta, para voltar a ela.
+export async function pausarMesa() {
+  if (!NUVEM.user) return null;
+  const pausa = (ms) => new Promise(ok => setTimeout(ok, ms));
+  await pausa(1700); // o maior atraso de agendar() é 1500
+  await Promise.race([F.waitForPendingWrites(db).catch(() => {}), pausa(5000)]);
+  const id = NUVEM.mesa?.id || null;
+  sairDaMesaLocal();
+  return id;
+}
+
 export async function esquecerMesa(id) {
   if (NUVEM.mesa?.id === id) sairDaMesaLocal();
   await F.deleteDoc(F.doc(db, 'mesas', id, 'membros', uid())).catch(() => {});

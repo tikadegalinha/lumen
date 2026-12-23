@@ -5,9 +5,10 @@ import { validarPacote, novoPersonagem, calcularFicha, secoesDaFicha, valorOpcao
 import { iniciarMapa } from './mapaui.js';
 import { escolherImagem } from './biblioteca.js';
 import { iniciarMestre } from './mestre.js';
-import { iniciarNuvem, NUVEM, aoMudarNuvem, souMestre, podeMexer, postarOnline, sussurrar, postarSecreto, enviarSinal, levarFicha, apagarPersonagem, nomePublico, baixarImagem } from './nuvem.js';
+import { iniciarNuvem, NUVEM, aoMudarNuvem, souMestre, podeMexer, postarOnline, sussurrar, postarSecreto, enviarSinal, levarFicha, apagarPersonagem, nomePublico, baixarImagem, pausarMesa } from './nuvem.js';
 import { iniciarOnline, mostrarEntrega } from './onlineui.js';
 import { iniciarMenu } from './menu.js';
+import { iniciarAtualizar } from './atualizar.js';
 import { iniciarComeco } from './comeco.js';
 import { iniciarSom } from './som.js';
 import { iniciarVez, minhaVez } from './vez.js';
@@ -729,7 +730,7 @@ const comunidade = iniciarComunidade({
   },
 });
 $('#btn-galeria').addEventListener('click', comunidade.abrirGaleria);
-const menu = iniciarMenu({
+const menu = iniciarMenu({ abrirFicha,
   abrirGaleria: comunidade.abrirGaleria, abrirSugestoes: comunidade.abrirSugestoes,
   pacotes: () => Object.values(pacotes), avisar, irParaAba, abrirDemo, novoMapa: (p) => { fecharDemo(); mapa.novoMapa(p); },
   usarPacote: (id) => { if (estado.pacoteAtivo !== id) { estado.pacoteAtivo = id; mudou('pacote'); } },
@@ -745,6 +746,8 @@ if (!estado.chat.length) postar({ tipo: 'sistema', texto: 'Bem-vindo ao Lumen. D
 const link = new URLSearchParams(location.search);
 if (link.has('demo')) { history.replaceState(null, '', location.pathname); menu.fechar(); abrirDemo(); }
 else if (link.get('mesa') && estado.comeco) { irParaAba('online'); if (!document.body.classList.contains('painel-aberto')) $('#btn-painel').click(); }
+
+iniciarAtualizar({ avisar, antesDeRecarregar: pausarMesa });
 
 // App instalável: registra o service worker quando o site é servido por http(s).
 if ('serviceWorker' in navigator && location.protocol.startsWith('http') && !window.lumenNativo) {

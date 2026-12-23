@@ -26,6 +26,8 @@ Abra o site, escolha o pacote na aba **Pacotes** e crie personagens na aba **Per
 * **Dados 3D:** os dados rolam pela mesa e todos veem o mesmo resultado cair. O botão **Dados 3D**, no chat, liga e desliga só no aparelho de cada um. Quem pede menos movimento no sistema começa com eles desligados.
 * **Atalhos de rolagem:** o botão **★ Atalhos** (no chat ou na ficha) guarda em botões as rolagens que cada jogador mais usa, com dano se quiser. Ficam no personagem e vão com ele para a conta e para a mesa online; os de quem fala sem personagem ficam só no aparelho.
 * **Ficha em PDF:** o botão **PDF** no topo da ficha baixa um arquivo para imprimir ou guardar, em qualquer sistema. O app de Android não salva arquivos: nele, abra o site no Chrome.
+* **Tela inicial:** o Lumen abre nela, com as últimas fichas e os caminhos principais. A opção **Abrir o Lumen nesta tela inicial**, no fim dela, faz o app abrir direto na mesa; o botão **Início** traz a tela de volta.
+* **Atualizar:** o botão **↻ Atualizar** fica sempre no topo e na tela inicial. Ele acende quando sai uma versão nova, e só recarrega quando alguém toca nele. Fichas, mapa e conta ficam, e quem está numa mesa online volta para ela. Vale também para os apps de Windows e Android.
 
 ## Dados aceitos
 

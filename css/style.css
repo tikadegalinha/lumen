@@ -165,7 +165,7 @@ input:focus, select:focus, textarea:focus, button:focus-visible { outline: 2px s
 
 .aviso {
   position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: var(--fundo-3);
-  border: 1px solid var(--luz); padding: 8px 16px; border-radius: var(--raio); z-index: 20;
+  border: 1px solid var(--luz); padding: 8px 16px; border-radius: var(--raio); z-index: 70; /* acima da tela inicial */
 }
 
 @media (max-width: 900px) {
@@ -302,8 +302,9 @@ body.jogador [data-modo="desenho"], body.jogador [data-modo="nevoa"], body.jogad
 @media (max-width: 760px) { .ficha-grade[style] { grid-template-columns: repeat(2, minmax(0,1fr)) !important; } }
 
 /* ---------- menu principal ---------- */
-.btn-menu { font-size: 20px; padding: 4px 10px; margin-right: 6px; }
-.menu-inicial { position: fixed; inset: 0; z-index: 60; background: radial-gradient(ellipse at top, rgba(242,184,75,.12), rgba(10,11,14,.94) 60%); display: grid; place-items: center; padding: 16px; overflow: auto; }
+.btn-menu { display: flex; align-items: center; gap: 6px; padding: 4px 10px; white-space: nowrap; }
+.btn-menu b { font-size: 20px; line-height: 1; font-weight: 400; }
+.menu-inicial { position: fixed; inset: 0; z-index: 60; background: radial-gradient(ellipse at top, rgba(242,184,75,.14), transparent 60%) var(--fundo); display: grid; place-items: center; padding: 16px; overflow: auto; }
 .menu-caixa { width: min(760px, 100%); }
 .menu-marca { font-size: 40px; font-weight: 800; display: flex; align-items: center; gap: 12px; justify-content: center; }
 .menu-marca .marca-luz { width: 28px; height: 28px; }
@@ -314,8 +315,36 @@ body.jogador [data-modo="desenho"], body.jogador [data-modo="nevoa"], body.jogad
 #menu-detalhe { margin-top: 14px; }
 .menu-linha { display: flex; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,.06); }
 .menu-linha span, .menu-linha b { flex: 1; }
-.menu-abrir { display: flex; gap: 8px; align-items: center; justify-content: center; margin-top: 18px; color: var(--texto-2); font-size: 13px; }
-.menu-versao { text-align: center; margin: 8px 0 0; color: var(--texto-2); font-size: 12px; }
+.menu-fichas { margin-bottom: 16px; }
+.menu-fichas h2 { margin: 0 0 8px; font-size: 12px; text-transform: uppercase; letter-spacing: .6px; color: var(--texto-2); }
+.menu-fichas div { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 8px; }
+.menu-fichas button { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 12px; text-align: left; min-width: 0; }
+.menu-fichas span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.menu-fichas img, .menu-fichas i { flex: none; width: 34px; height: 34px; border-radius: 50%; object-fit: cover; object-position: 50% 20%; }
+.menu-fichas i { display: grid; place-items: center; background: #2e2a1f; color: var(--luz-2); font-style: normal; font-weight: 700; }
+.menu-rodape { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 24px; align-items: center; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--borda); }
+.menu-rodape small { display: block; color: var(--texto-2); font-size: 12px; margin-top: 2px; }
+.menu-abrir { display: flex; gap: 10px; align-items: center; cursor: pointer; }
+.menu-abrir input { flex: none; width: 20px; height: 20px; accent-color: var(--luz); }
+.menu-atualizar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.menu-versao { margin: 0; font-weight: 700; }
+.menu-atualizar .btn-atualizar { display: flex; gap: 6px; flex: none; }
+.btn-atualizar.pede { background: var(--luz); color: #1a1405; border-color: var(--luz); font-weight: 600; }
+.btn-atualizar:disabled { opacity: .7; cursor: progress; }
+#menu-baixar { grid-column: 1 / -1; justify-self: center; color: var(--texto-2); font-size: 13px; }
+#menu-baixar:hover { color: var(--luz-2); }
+@media (max-width: 760px) {
+  .menu-inicial { place-items: start center; padding: calc(16px + env(safe-area-inset-top)) 12px calc(16px + env(safe-area-inset-bottom)); }
+  .menu-marca { font-size: 30px; }
+  .menu-sub { margin-bottom: 14px; }
+  .menu-grade { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .menu-grade button { padding: 10px 12px; min-height: 0; align-content: start; }
+  .menu-grade .primario { grid-column: 1 / -1; }
+  .menu-rodape { grid-template-columns: 1fr; }
+  .menu-fichas div { grid-template-columns: 1fr 1fr; }
+  .btn-menu span { display: none; }
+  .topo .btn-atualizar.pede span { display: none; } /* no celular, a cor já avisa */
+}
 .menu-grade .primario small { color: rgba(0,0,0,.65); }
 
 /* ---------- começo: guia da demonstração e abas essenciais ---------- */
