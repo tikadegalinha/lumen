@@ -128,6 +128,25 @@ test.describe('mapa ao vivo', () => {
     await expect(mestre.locator('#ficha [data-recurso="vida"]')).toHaveValue(String(antes - 1));
   });
 
+  test('os atalhos vão com a ficha: o mestre vê e rola, e o apagado some dos dois lados', async ({ abrir }) => {
+    const { mestre, pessoas: [bia] } = await abrirMesa(abrir, 'Bia');
+    await novoPersonagem(bia, 'Aurora');
+    await naLista(bia, 'Aurora').locator('[data-levar]').click();
+    await naLista(bia, 'Aurora').locator('[data-abrir]').click();
+    await bia.locator('#ficha [data-editar-atalhos]').click();
+    await bia.locator('.janela [name="nome"]').fill('Canto');
+    await bia.locator('.janela [name="formula"]').fill('1d1+6');
+    await bia.locator('.janela [type="submit"]').click();
+    await irPara(mestre, 'personagens');
+    await naLista(mestre, 'Aurora').locator('[data-abrir]').click();
+    await mestre.locator('#ficha [data-atalho]', { hasText: 'Canto' }).click();
+    await expect(bia.locator('#chat-mensagens .rolagem .total')).toHaveText('7');
+    await esperarNuvem(bia, 'Canto');
+    await bia.getByRole('button', { name: 'Apagar Canto' }).click();
+    await expect(mestre.locator('#ficha [data-atalho]')).toHaveCount(0);
+    await expect(bia.locator('#ficha [data-atalho]')).toHaveCount(0);
+  });
+
   test('o jogador não mexe no token de outra pessoa', async ({ abrir }) => {
     const { mestre, pessoas: [bia] } = await abrirMesa(abrir, 'Bia');
     await porCriatura(mestre, 'Rato de túnel');

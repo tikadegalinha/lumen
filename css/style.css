@@ -365,3 +365,52 @@ body.jogador [data-modo="desenho"], body.jogador [data-modo="nevoa"], body.jogad
   /* espaço para rolar as últimas seções para cima do guia */
   body:has(.tutorial-ficha) .ficha { padding-bottom: calc(45vh + 24px); }
 }
+
+/* ---------- som da mesa ---------- */
+.btn-som { display: flex; align-items: center; gap: 6px; padding: 4px 10px; white-space: nowrap; }
+.btn-som b { font-weight: 400; }
+.btn-som.ativo { border-color: var(--luz); }
+.btn-som.pede { background: var(--luz); color: #1a1405; border-color: var(--luz); font-weight: 600; }
+.painel-som {
+  position: fixed; top: 56px; right: calc(var(--lateral) + 12px); width: 340px; max-height: calc(100vh - 72px); overflow: auto; z-index: 14;
+  display: grid; gap: 8px; background: var(--fundo-2); border: 1px solid var(--borda); border-radius: 12px; padding: 0 14px 14px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, .5);
+}
+.painel-som .linha-topo { position: sticky; top: 0; background: var(--fundo-2); padding: 10px 0 6px; }
+.painel-som h3, .painel-som h4, .painel-som p { margin: 0; }
+.painel-som h3 { font-size: 15px; }
+.painel-som h4 { margin-top: 6px; font-size: 12px; text-transform: uppercase; letter-spacing: .6px; color: var(--texto-2); }
+.som-meu { display: flex; align-items: end; gap: 10px; }
+.som-vol { flex: 1; display: grid; gap: 2px; font-size: 12px; color: var(--texto-2); }
+.som-vol input { width: 100%; padding: 0; accent-color: var(--luz); }
+.som-grade { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.som-grade button { display: grid; justify-items: center; gap: 2px; padding: 6px 2px; font-size: 11px; }
+.som-grade b { font-size: 18px; font-weight: 400; }
+.som-grade [aria-pressed="true"] { border-color: var(--luz); background: #2e2a1f; color: var(--luz-2); }
+@media (min-width: 761px) { #nome-jogador::placeholder { color: transparent; } } /* no PC o rótulo já está ao lado */
+@media (max-width: 760px) {
+  .topo .campo-inline { font-size: 0; } /* o rótulo vira texto dentro do campo, para o botão de som caber na mesma linha */
+  .topo .campo-inline input { font-size: 14px; }
+  .btn-som:not(.pede) span { display: none; }
+  .painel-som { left: 8px; right: 8px; width: auto; max-height: 62vh; z-index: 18; }
+}
+
+/* ---------- galeria de sistemas e sugestões ---------- */
+.janela a.botao { display: inline-block; background: var(--fundo-3); border: 1px solid var(--borda); border-radius: var(--raio); padding: 6px 12px; color: var(--texto); text-decoration: none; }
+.janela a.botao:hover { border-color: var(--luz); }
+.janela a.botao.primario { background: var(--luz); color: #1a1405; border-color: var(--luz); font-weight: 600; }
+.gal-lista { display: grid; gap: 8px; }
+.gal-item p { margin: 0; overflow-wrap: anywhere; }
+.gal-item .nome { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.gal-item details p { margin: 6px 0; }
+.gal-passos { margin: 10px 0 0; padding-left: 20px; display: grid; gap: 10px; }
+
+/* Atalhos de rolagem */
+.atalhos-chat { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 12px 2px; border-top: 1px solid var(--borda); max-height: 104px; overflow-y: auto; flex: none; }
+.atalhos-chat + .dados-rapidos { border-top: 0; }
+.atalhos-chat[hidden] + .dados-rapidos { border-top: 1px solid var(--borda); }
+[data-atalho] { border-color: rgba(242, 184, 75, .5); color: var(--luz-2); max-width: 100%; overflow-wrap: anywhere; }
+.atalhos-chat [data-atalho] { padding: 5px 10px; font-size: 13px; }
+#btn-atalhos { color: var(--luz-2); }
+.erro-atalho { margin: 0; color: var(--erro); font-size: 13px; }
+.bloco .rot select { width: 100%; min-width: 0; }

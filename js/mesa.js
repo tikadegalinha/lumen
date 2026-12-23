@@ -2,9 +2,9 @@
 // Cenário com imagem ou chão, grade de colunas × linhas, tokens com imagem,
 // régua, áreas, desenho (caneta, paredes, portas, armadilhas), névoa,
 // visão dinâmica com luz, auras, sinais, seleção em grupo e desfazer.
-import { estado, mudou, novoId } from './store.js';
+import { estado, mudou, ouvir, novoId } from './store.js';
 import { distanciaCasas } from './grade.js';
-import { paredesDe, casasVisiveis, casasDaArea } from './visao.js';
+import { paredesDe, luzesDe, casasVisiveis, casasDaArea } from './visao.js';
 
 export const CORES = ['#f2b84b', '#e26d5c', '#5c9ce2', '#5cc28a', '#c27ee2', '#5cd0d0', '#e27eb4', '#e7e9ee', '#2b2b2b'];
 export const CHAOS = {
@@ -67,11 +67,18 @@ export function criarMesa(canvas, op) {
   }
 
   // ---------- visão ----------
+  // a conta fica guardada até algo mudar: mapas importados têm centenas de paredes
+  let visaoPronta = null;
+  ouvir(() => { visaoPronta = null; });
   function visao() {
     const c = C();
     if (!c.vis) return null;
+    if (visaoPronta?.mesa !== c) visaoPronta = { mesa: c, vis: calcularVisao(c) };
+    return visaoPronta.vis;
+  }
+  function calcularVisao(c) {
     const olhos = tokens().filter(t => t.lado === 'heroi' || t.cid);
-    const luzes = tokens().filter(t => t.aura?.luz && t.aura.r > 0).map(t => ({ ...t, r: Number(t.aura.r) }));
+    const luzes = tokens().filter(t => t.aura?.luz && t.aura.r > 0).map(t => ({ ...t, r: Number(t.aura.r) })).concat(luzesDe(c.des));
     return casasVisiveis(c, olhos, paredesDe(c.des), Number(c.visR) || 0, luzes);
   }
   const nevoa = () => (C().nevoa ? (C().nv?.length === C().cols * C().rows ? C().nv : '0'.repeat(C().cols * C().rows)) : null);
@@ -202,12 +209,22 @@ export function criarMesa(canvas, op) {
       ctx.fillText('!', cx, cy + z * 0.04);
       return;
     }
+    if (d.t === 'luz') { // luz que veio com o mapa: só o mestre vê o ponto
+      if (!mestreVendo()) return;
+      ctx.beginPath(); ctx.arc(p[0] * z, p[1] * z, Math.max(3, z * 0.12), 0, Math.PI * 2);
+      ctx.fillStyle = d.cor || '#ffd34d'; ctx.fill(); ctx.strokeStyle = '#000'; ctx.lineWidth = 1.5; ctx.stroke();
+      return;
+    }
     if (p.length < 4) return;
+    // parede importada: a imagem já a mostra, então o jogador não vê a linha e o mestre vê um traço fino
+    const importada = d.t === 'parede' && d.i && C().fundo;
+    if (importada && !mestreVendo()) return;
     ctx.beginPath();
     ctx.moveTo(p[0] * z, p[1] * z);
     for (let i = 2; i < p.length; i += 2) ctx.lineTo(p[i] * z, p[i + 1] * z);
     ctx.lineCap = 'round'; ctx.lineJoin = 'round';
     if (d.t === 'caneta') { ctx.strokeStyle = d.cor || '#e26d5c'; ctx.lineWidth = Math.max(2, z * 0.07); ctx.stroke(); }
+    else if (importada) { ctx.strokeStyle = 'rgba(242,184,75,0.85)'; ctx.lineWidth = Math.max(1.5, z * 0.05); ctx.stroke(); }
     else if (d.t === 'parede') { ctx.strokeStyle = '#1a1a1a'; ctx.lineWidth = Math.max(3, z * 0.14); ctx.stroke(); ctx.strokeStyle = '#8d8a84'; ctx.lineWidth = Math.max(1, z * 0.06); ctx.stroke(); }
     else if (d.t === 'porta') {
       ctx.strokeStyle = '#1a1a1a'; ctx.lineWidth = Math.max(4, z * 0.18); ctx.stroke();
@@ -456,6 +473,7 @@ export function criarMesa(canvas, op) {
         if (D.f === 'abrir' && d.t !== 'porta') return;
         const q = d.p || [];
         if (d.t === 'arm') { const dd = Math.hypot(q[0] + 0.5 - f.x, q[1] + 0.5 - f.y); if (dd < bd) { bd = dd; melhor = i; } return; }
+        if (d.t === 'luz') { const dd = Math.hypot(q[0] - f.x, q[1] - f.y); if (dd < bd) { bd = dd; melhor = i; } return; }
         for (let k = 0; k + 3 < q.length; k += 2) {
           const dd = distSeg(f.x, f.y, q[k], q[k + 1], q[k + 2], q[k + 3]);
           if (dd < bd) { bd = dd; melhor = i; }
@@ -489,7 +507,12 @@ export function criarMesa(canvas, op) {
     if (r.t === 'caneta' && r.p.length === 2) r.p.push(r.p[0] + 0.01, r.p[1]);
     C().des.push(r);
     let pts = C().des.reduce((s, d) => s + (d.p || []).length, 0);
-    while (pts > 12000 && C().des.length) pts -= (C().des.shift().p || []).length;
+    // desenho demais: saem os riscos de caneta mais antigos, nunca paredes, portas ou luzes
+    while (pts > 12000) {
+      const i = C().des.findIndex(d => d.t === 'caneta' && d !== r);
+      if (i < 0) break;
+      pts -= C().des.splice(i, 1)[0].p.length;
+    }
     mudou('mesa');
   }
 

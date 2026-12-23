@@ -357,6 +357,15 @@ async function abrirMesa(id, levarMapaAtual = false) {
   unsubMesa.push(F.onSnapshot(F.query(F.collection(db, 'mesas', id, 'privado'), F.where('para', '==', uid())), pvSnap('a'), erro));
   unsubMesa.push(F.onSnapshot(F.query(F.collection(db, 'mesas', id, 'privado'), F.where('de', '==', uid())), pvSnap('b'), erro));
 
+  // som da mesa: só o mestre escreve. O que vem da memória do aparelho é velho e não toca.
+  let somVelho = true;
+  unsubMesa.push(F.onSnapshot(F.doc(db, 'mesas', id, 'estado', 'som'), { includeMetadataChanges: true }, (d) => {
+    if (d.metadata.fromCache) { somVelho = true; return; }
+    if (d.metadata.hasPendingWrites) return;
+    const antigo = somVelho; somVelho = false;
+    avisar({ som: d.exists() ? JSON.parse(d.data().j) : null, antigo });
+  }, erro));
+
   await enviarFichas(true);
   avisar('mesa');
 }
@@ -553,5 +562,14 @@ export function entregar(paraUid, titulo, texto, img) {
   return sussurrar(paraUid, texto, { tipo: 'entrega', titulo, img: img || '' });
 }
 export function enviarSinal(x, y) { postarOnline({ tipo: 'sinal', x, y, autor: estado.jogador || NUVEM.user?.nome }); }
+
+// mesas/{mid}/estado/som { j }: música, ambiente, volumes e os últimos efeitos (js/som.js)
+export function enviarSom(som) {
+  agendar('som', async () => {
+    const mid = NUVEM.mesa?.id; if (!mid || !souMestre()) return;
+    const em = Date.now();
+    await F.setDoc(F.doc(db, 'mesas', mid, 'estado', 'som'), { j: JSON.stringify({ ...som, em }), em });
+  }, 60);
+}
 
 export function linkConvite() { return `${location.origin}${location.pathname}?mesa=${NUVEM.mesa?.id}`; }

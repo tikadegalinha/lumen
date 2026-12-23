@@ -1,0 +1,41 @@
+name: Enviar um sistema para a galeria
+description: Compartilhe um sistema que você criou para o Lumen
+title: "Sistema: "
+labels: [sistema]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        O arquivo é conferido na hora e a resposta aparece aqui embaixo. Se estiver tudo certo, ele espera a aprovação e depois entra na galeria do Lumen. Para mandar uma versão nova, faça outro envio com o mesmo `id` e a mesma conta.
+  - type: upload
+    id: arquivo
+    attributes:
+      label: Arquivo do sistema
+      description: O arquivo .json que o Lumen baixou, com até 400 KB.
+    validations:
+      required: true
+      accept: ".json"
+  - type: dropdown
+    id: origem
+    attributes:
+      label: De onde vem o conteúdo?
+      options:
+        - Eu criei tudo
+        - Usei material de licença aberta (CC, ORC, OGL) e dei os créditos no arquivo
+        - Tenho autorização de quem criou (explico abaixo)
+    validations:
+      required: true
+  - type: textarea
+    id: observacoes
+    attributes:
+      label: Observações
+      description: Links do material original, autorização ou o que mudou nesta versão. Esta página é pública.
+  - type: checkboxes
+    id: acordo
+    attributes:
+      label: Acordo
+      options:
+        - label: Posso compartilhar este conteúdo, e o Lumen pode distribuí-lo de graça com a licença escrita no arquivo.
+          required: true
+        - label: O arquivo não copia textos de livros comerciais nem traz dados pessoais.
+          required: true

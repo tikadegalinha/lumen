@@ -1,7 +1,7 @@
 // Lumen: liga a interface (abas, chat, fichas, pacotes, compêndio) à mesa.
 import { estado, mudou, ouvir, novoId } from './store.js';
 import { rolar, avaliar, descrever, contextoDados, ErroDeRolagem } from './dice.js';
-import { validarPacote, novoPersonagem, calcularFicha, valorOpcao, nomeOpcao } from './pack.js';
+import { validarPacote, novoPersonagem, calcularFicha, secoesDaFicha, valorOpcao, nomeOpcao } from './pack.js';
 import { iniciarMapa } from './mapaui.js';
 import { escolherImagem } from './biblioteca.js';
 import { iniciarMestre } from './mestre.js';
@@ -9,7 +9,11 @@ import { iniciarNuvem, NUVEM, aoMudarNuvem, souMestre, podeMexer, postarOnline, 
 import { iniciarOnline, mostrarEntrega } from './onlineui.js';
 import { iniciarMenu } from './menu.js';
 import { iniciarComeco } from './comeco.js';
+import { iniciarSom } from './som.js';
+import { atalhosDe, htmlAtalhos, editarAtalhos } from './atalhos.js';
+import { baixarFichaPdf } from './fichapdf.js';
 import { PACOTE_DEMO, entrarDemo, sairDemo } from './demo.js';
+import { iniciarComunidade } from './comunidade.js';
 
 const PACOTES_EMBUTIDOS = ['packs/exemplo-d20.json', 'packs/dnd5e-srd.json', 'packs/fate-core.json', 'packs/cairn.json', 'packs/ironsworn.json', 'packs/forged-dark.json', 'packs/orc-3acoes.json', 'packs/d100-orc.json', 'packs/fabula-ultima.json'];
 const $ = (s, el = document) => el.querySelector(s);
@@ -98,7 +102,7 @@ function mostrarValidacao(r, p) {
 
 $('#btn-exportar-pacote').addEventListener('click', () => {
   const p = { ...pacoteAtivo() };
-  delete p._embutido;
+  delete p._embutido; delete p._galeria;
   baixar(`${p.id}.json`, JSON.stringify(p, null, 2));
 });
 
@@ -178,12 +182,36 @@ function renderChat() {
 }
 
 function renderFalarComo() {
-  const sel = $('#falar-como'), atual = sel.value;
+  const sel = $('#falar-como'), atual = estado.falarComo;
   sel.innerHTML = `<option value="">${esc(nomeJogador())}</option>` +
     estado.personagens.map(p => `<option value="${esc(p.id)}">${esc(p.nome)}</option>`).join('');
   sel.value = estado.personagens.some(p => p.id === atual) ? atual : '';
+  renderAtalhos();
 }
 const personagemFalando = () => estado.personagens.find(p => p.id === $('#falar-como').value);
+function falarComo(id) { estado.falarComo = id; mudou('falar'); renderFalarComo(); }
+$('#falar-como').addEventListener('change', (e) => falarComo(e.target.value));
+
+// ---------- Atalhos de rolagem: os do personagem em "falar como", acima dos dados ----------
+const possoEditar = (p) => !p?.dono || p.dono === NUVEM.user?.uid || souMestre();
+
+function renderAtalhos() {
+  const p = personagemFalando(), lista = atalhosDe(p || estado);
+  $('#atalhos-chat').innerHTML = htmlAtalhos(lista);
+  $('#atalhos-chat').hidden = !lista.length;
+  $('#btn-atalhos').hidden = !possoEditar(p);
+}
+function rolarAtalho(id, p) {
+  const a = atalhosDe(p || estado).find(x => x.id === id);
+  if (!a) return;
+  const c = rolarNoChat(a.formula, a.nome, p);
+  if (a.dano && c) rolarNoChat(a.dano, a.nome + ': dano', p, varsDoAtaque(c));
+}
+function abrirAtalhos(p) {
+  // quem cria atalhos na ficha sem ter escolhido "falar como" passa a falar com ela, para os botões aparecerem no chat
+  editarAtalhos(p?.id, { pacoteDe, aoSalvar: () => { if (p && !personagemFalando()) falarComo(p.id); } });
+}
+$('#atalhos-chat').addEventListener('click', (e) => { if (e.target.dataset.atalho) rolarAtalho(e.target.dataset.atalho, personagemFalando()); });
 
 $('#chat-form').addEventListener('submit', (e) => {
   e.preventDefault();
@@ -222,7 +250,8 @@ $('#chat-mensagens').addEventListener('click', (e) => {
 });
 
 $('#dados-rapidos').innerHTML = ['d4', 'd6', 'd8', 'd10', 'd12', 'd20', 'd%', '4dF']
-  .map(d => `<button data-dado="${d}">${d}</button>`).join('') + '<button data-dado="limpar" title="Limpar o chat">🧹</button>';
+  .map(d => `<button data-dado="${d}">${d}</button>`).join('') + '<button data-dado="limpar" title="Limpar o chat">🧹</button><button id="btn-atalhos" title="Criar e mudar seus atalhos de rolagem">★ Atalhos</button>';
+$('#btn-atalhos').addEventListener('click', () => abrirAtalhos(personagemFalando()));
 $('#dados-rapidos').addEventListener('click', (e) => {
   const d = e.target.dataset.dado;
   if (!d) return;
@@ -368,10 +397,7 @@ function renderFicha() {
     const c = (F.campos || []).find(x => x.id === id); if (!c) return '';
     return c.tipo === 'recurso' ? recurso(c) : calculado(c);
   };
-  const ehRecurso = (id) => (F.campos || []).some(c => c.id === id && c.tipo === 'recurso');
-
   const blocos = {
-    recursos: () => { const rs = (F.campos || []).filter(c => c.tipo === 'recurso' && !usados.has(c.id)); rs.forEach(c => usados.add(c.id)); return rs.length ? `<div class="recursos">${rs.map(recurso).join('')}</div>` : ''; },
     municao: () => F.municoes?.length ? `<div class="ficha-grade">${F.municoes.map(m =>
       `<label class="ficha-campo">${esc(m.nome)}<input type="number" min="0" data-municao="${esc(m.id)}" value="${esc(p.municao?.[m.id] ?? 0)}"></label>`).join('')}</div>` : '',
     ataques: () => F.ataques?.length ? `<div class="rolagens">${F.ataques.map((a, i) =>
@@ -383,35 +409,26 @@ function renderFicha() {
       `<button class="chip ${p.condicoes.includes(c.id) ? 'ligado' : ''}" data-cond="${esc(c.id)}" title="${esc(c.efeito || '')}">${esc(c.nome)}</button>`).join('')}</div>` : '',
     notas: () => `<textarea data-notas>${esc(p.notas)}</textarea>`,
   };
-  const TITULOS = { recursos: 'Recursos', municao: 'Munição', ataques: 'Ataques', rolagens: 'Rolagens', condicoes: 'Condições', notas: 'Anotações' };
 
-  const usados = new Set(), blocosUsados = new Set();
   const secao = (titulo, corpo, cls = '') => corpo ? `<section class="${cls}" data-secao="${esc(titulo || '')}">${titulo ? `<h3>${esc(titulo)}</h3>` : ''}${corpo}</section>` : '';
-  let html = '';
-  for (const sec of F.secoes || []) {
+  const meusAtalhos = atalhosDe(p), editavel = possoEditar(p);
+  let html = meusAtalhos.length || editavel ? `<section class="ficha-atalhos"><h3>Atalhos</h3><div class="rolagens">${htmlAtalhos(meusAtalhos)}
+    ${editavel ? `<button data-editar-atalhos>${meusAtalhos.length ? '✎ Mudar' : '★ Criar atalho de rolagem'}</button>` : ''}</div></section>` : '';
+  for (const sec of secoesDaFicha(pac)) {
     let corpo = '';
-    const itens = (sec.itens || []).filter(id => !usados.has(id));
-    itens.forEach(id => usados.add(id));
-    const recs = itens.filter(ehRecurso), resto = itens.filter(id => !ehRecurso(id));
-    if (resto.length) corpo += `<div class="ficha-grade" ${sec.colunas ? `style="grid-template-columns:repeat(${sec.colunas},minmax(0,1fr))"` : ''}>${resto.map(itemHtml).join('')}</div>`;
-    if (recs.length) corpo += `<div class="recursos">${recs.map(itemHtml).join('')}</div>`;
-    if (sec.bloco && !blocosUsados.has(sec.bloco)) { blocosUsados.add(sec.bloco); corpo += blocos[sec.bloco](); }
+    if (sec.itens.length) corpo += `<div class="ficha-grade" ${sec.colunas ? `style="grid-template-columns:repeat(${sec.colunas},minmax(0,1fr))"` : ''}>${sec.itens.map(itemHtml).join('')}</div>`;
+    if (sec.recursos.length) corpo += `<div class="recursos">${sec.recursos.map(itemHtml).join('')}</div>`;
+    if (sec.bloco) corpo += blocos[sec.bloco]();
     if (sec.texto) corpo += `<p class="ajuda">${esc(sec.texto)}</p>`;
     html += secao(sec.titulo, corpo, sec.destaque ? 'destaque' : '');
   }
-  // o que nenhuma seção pegou vai nos grupos de sempre
-  const grupos = new Map();
-  const noGrupo = (g, h) => { if (!grupos.has(g)) grupos.set(g, []); grupos.get(g).push(h); };
-  for (const a of F.atributos) if (!usados.has(a.id)) noGrupo(a.grupo || 'Ficha', atributo(a));
-  for (const c of F.campos || []) if (!usados.has(c.id) && c.tipo !== 'recurso' && !c.oculto) noGrupo(c.grupo || 'Calculado', calculado(c));
-  html += [...grupos].map(([g, itens]) => secao(g, `<div class="ficha-grade">${itens.join('')}</div>`)).join('');
-  for (const b of ['recursos', 'municao', 'ataques', 'rolagens', 'condicoes', 'notas']) if (!blocosUsados.has(b)) html += secao(TITULOS[b], blocos[b]());
 
   el.hidden = false;
   el.innerHTML = `
     <div class="ficha-topo">
       <button class="retrato" data-retrato title="Escolher retrato">${p.retrato ? `<img src="${esc(p.retrato)}" alt="">` : '🖼'}</button>
       <div class="ficha-titulo"><input id="ficha-nome" value="${esc(p.nome)}" aria-label="Nome do personagem"><small>${esc(pac.nome)}</small></div>
+      <button data-pdf title="Baixar a ficha em PDF, para imprimir ou guardar" aria-label="Baixar a ficha em PDF">PDF</button>
       <button data-tutorial title="Como preencher esta ficha" aria-label="Como preencher esta ficha">?</button>
       <button data-fechar title="Fechar">✕</button>
     </div>
@@ -431,6 +448,9 @@ $('#ficha').addEventListener('click', (e) => {
   const d = e.target.dataset;
   if ('fechar' in d) fecharFicha();
   else if ('tutorial' in d) iniciarTutorial();
+  else if ('pdf' in d) baixarPdf(p, e.target);
+  else if (d.atalho) rolarAtalho(d.atalho, p);
+  else if ('editarAtalhos' in d) abrirAtalhos(p);
   else if (e.target.closest('[data-retrato]')) {
     escolherImagem((src) => {
       p.retrato = src;
@@ -457,6 +477,15 @@ $('#ficha').addEventListener('click', (e) => {
     apagarPersonagem(p);
   }
 });
+
+async function baixarPdf(p, botao) {
+  botao.disabled = true;
+  try {
+    const deOutro = p.dono && p.dono !== NUVEM.user?.uid;
+    if (!await baixarFichaPdf(pacoteDe(p), p, deOutro ? p.jogador : estado.jogador.trim())) avisar('O app de Android não salva arquivos. Abra o Lumen no Chrome para baixar o PDF.');
+  } catch (e) { console.error('PDF da ficha', e); avisar('Não consegui gerar o PDF desta ficha'); }
+  botao.disabled = false;
+}
 
 // Confirmação sem janela do navegador: o primeiro clique pede, o segundo confirma.
 function confirmarDuasVezes(botao) {
@@ -606,6 +635,7 @@ ouvir((ev) => {
   if (ev.tipo === 'chat') renderChat();
   if (ev.tipo === 'pacote') { juntarPacotes(); renderPacotes(); renderCompendio(); renderFicha(); }
   if (ev.tipo === 'personagens') { renderPersonagens(); renderFalarComo(); renderFicha(); painelOnline?.render(); }
+  if (ev.tipo === 'atalhos') renderAtalhos();
   if (ev.tipo === 'jogador') { renderFalarComo(); if (document.activeElement !== $('#nome-jogador')) $('#nome-jogador').value = estado.jogador; }
   mapa.aoMudar(ev.tipo);
   mestre.aoMudar(ev.tipo);
@@ -654,8 +684,19 @@ aoMudarNuvem((ev) => {
   if (ev === 'conta-nova' && estado.comeco) { estado.comeco.conta = NUVEM.user.uid; mudou('comeco'); return; }
   if (ev === 'conta-antiga') { if (estado.comeco?.conta !== NUVEM.user.uid) comeco.liberarTudo(); return; }
 });
+await iniciarSom({ avisar });
 iniciarNuvem();
+const comunidade = iniciarComunidade({
+  avisar, baixar, embutido: (id) => !!pacotes[id]?._embutido, pacoteAtivo,
+  instalar: (p) => {
+    estado.pacotesImportados = estado.pacotesImportados.filter(x => x.id !== p.id).concat(p);
+    if (!online()) estado.pacoteAtivo = p.id; // numa mesa online o sistema é o da mesa
+    mudou('pacote');
+  },
+});
+$('#btn-galeria').addEventListener('click', comunidade.abrirGaleria);
 const menu = iniciarMenu({
+  abrirGaleria: comunidade.abrirGaleria, abrirSugestoes: comunidade.abrirSugestoes,
   pacotes: () => Object.values(pacotes), avisar, irParaAba, abrirDemo, novoMapa: (p) => { fecharDemo(); mapa.novoMapa(p); },
   usarPacote: (id) => { if (estado.pacoteAtivo !== id) { estado.pacoteAtivo = id; mudou('pacote'); } },
 });
