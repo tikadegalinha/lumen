@@ -84,6 +84,20 @@ npm start         # abre um servidor em http://localhost:8080
 npm run app:abrir # abre a versão Windows (Electron) no PC
 ```
 
+### Testes das telas e das mesas online
+
+Abrem o Lumen num navegador de verdade, com várias pessoas na mesma mesa. As mesas usam os emuladores do Firebase no próprio computador (projeto `demo-lumen`), nunca o banco real. Precisam de Node.js 22 e Java 21.
+
+```
+cd tests/navegador
+npm ci
+npm run preparar    # baixa o navegador (só na primeira vez)
+npm test            # tudo
+npm run test:telas  # só as telas, sem emulador nem Java
+```
+
+Os testes marcados com `pendente(` descrevem correções que ainda não entraram. Rode-os com `PENDENTES=1 npm test` e, quando a correção entrar, troque `pendente(` por `test(`.
+
 ## Licença do conteúdo
 
 O Lumen não traz texto de sistemas comerciais. Os pacotes de exemplo usam só conteúdo original ou de licença aberta.

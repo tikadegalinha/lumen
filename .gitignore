@@ -4,3 +4,7 @@ node_modules/
 www/
 dist/
 android/
+tests/navegador/test-results/
+tests/navegador/playwright-report/
+firebase-debug.log
+firestore-debug.log

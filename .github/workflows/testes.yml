@@ -9,3 +9,30 @@ jobs:
         with:
           node-version: 22
       - run: npm test
+
+  # telas e mesas online num navegador de verdade, com o Firebase emulado (nunca o real)
+  navegador:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: tests/navegador
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: tests/navegador/package-lock.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: npm ci --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - run: npm test
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: relatorio-dos-testes
+          path: tests/navegador/playwright-report
