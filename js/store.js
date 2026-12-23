@@ -8,6 +8,8 @@ const inicial = () => ({
   jogador: '',
   pacoteAtivo: 'exemplo-d20',
   pacotesImportados: [],
+  pacotesMesa: {},     // pacotes que vieram do mestre de uma mesa online (só neste aparelho)
+  apagados: {},        // id -> hora dos personagens apagados, para não voltarem por outro aparelho
   personagens: [],
   mesa: { mostrarGrade: true, tamanhoCasa: 70, fundo: null, fundoLargura: 0, fundoAltura: 0, tokens: [] },
   chat: [],

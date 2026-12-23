@@ -4,6 +4,8 @@ import { analisar, avaliar, variaveis, ErroDeRolagem } from './dice.js';
 
 export const VERSAO_FORMATO = 1;
 
+// o pacote pode vir de outra pessoa (mesa online) e estes valores entram direto no desenho da ficha
+const naoNumero = (v) => v !== undefined && v !== null && !(typeof v !== 'object' && Number.isFinite(Number(v)));
 const RE_ID = /^[a-z_][a-z0-9_]*$/;
 const TIPOS_ATRIBUTO = ['numero', 'texto', 'caixa', 'lista', 'area'];
 // variáveis que a fórmula de dano do ataque pode usar, vindas da rolagem de ataque
@@ -40,6 +42,7 @@ export function validarPacote(p) {
     if (!a.nome) err(`atributo "${a.id}": falta "nome"`);
     if (a.tipo && !TIPOS_ATRIBUTO.includes(a.tipo)) err(`atributo "${a.id}": tipo "${a.tipo}" não existe (${TIPOS_ATRIBUTO.join(', ')})`);
     if (a.tipo === 'lista' && !Array.isArray(a.opcoes)) err(`atributo "${a.id}": tipo lista precisa de "opcoes"`);
+    for (const k of ['min', 'max', 'passo', 'linhas']) if (naoNumero(a[k])) err(`atributo "${a.id}": "${k}" precisa ser um número`);
   });
 
   // cada condição do pacote vira cond_<id> (1 se o personagem está com ela)
@@ -87,6 +90,7 @@ export function validarPacote(p) {
       try { for (const v of variaveis(a[k])) if (!ids.has(v) && !(k === 'dano' && VARS_ATAQUE.includes(v))) err(`ataque "${a.nome}": "${v}" não existe na ficha`); }
       catch (e) { err(`ataque "${a.nome}": ${e.message}`); }
     }
+    if (naoNumero(a.alcance)) err(`ataque "${a.nome}": "alcance" precisa ser um número`);
     if (a.municao && !municoes.has(a.municao)) err(`ataque "${a.nome}": munição "${a.municao}" não está em ficha.municoes`);
     for (const r of Object.keys(a.custo || {})) if (!campos.some(c => c.id === r && c.tipo === 'recurso')) err(`ataque "${a.nome}": custo em "${r}", que não é recurso`);
   });
@@ -97,6 +101,7 @@ export function validarPacote(p) {
     if (!Array.isArray(ficha.secoes)) err('"ficha.secoes" precisa ser uma lista');
     else ficha.secoes.forEach((sec, i) => {
       if (!sec || typeof sec !== 'object') { err(`seção ${i + 1}: precisa ser um objeto`); return; }
+      if (naoNumero(sec.colunas)) err(`seção ${i + 1}: "colunas" precisa ser um número`);
       if (sec.bloco && !BLOCOS.includes(sec.bloco)) err(`seção ${i + 1}: bloco "${sec.bloco}" não existe (${BLOCOS.join(', ')})`);
       for (const id of sec.itens || []) if (!atributos.some(a => a.id === id) && !campos.some(c => c.id === id)) err(`seção "${sec.titulo || i + 1}": "${id}" não é atributo nem campo`);
     });
