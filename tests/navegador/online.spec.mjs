@@ -224,3 +224,22 @@ test('o sistema importado pelo mestre chega ao jogador', async ({ abrir }) => {
   await novoPersonagem(bia, 'Aurora');
   await expect(naLista(bia, 'Aurora')).toContainText('Meu Sistema');
 });
+
+test('trocar a imagem do mapa não traz o mapa antigo de volta para o mestre', async ({ abrir }) => {
+  const { mestre, pessoas: [bia] } = await abrirMesa(abrir, 'Bia');
+  // ruído deixa a imagem pesada: ela demora a subir, e era aí que o mapa antigo voltava
+  const foto = await mestre.evaluate(() => {
+    const c = document.createElement('canvas'); c.width = 900; c.height = 600;
+    const x = c.getContext('2d'), d = x.createImageData(900, 600), b = new Uint32Array(d.data.buffer);
+    for (let i = 0; i < b.length; i++) b[i] = 0xff000000 | (Math.random() * 0xffffff);
+    x.putImageData(d, 0, 0);
+    return c.toDataURL('image/jpeg', 0.7).split(',')[1];
+  });
+  await irPara(mestre, 'montar');
+  await mestre.locator('#arquivo-fundo').setInputFiles({ name: 'cripta.jpg', mimeType: 'image/jpeg', buffer: Buffer.from(foto, 'base64') });
+  await expect.poll(async () => (await mapa(bia)).fundoNome).toBe('cripta.jpg');
+  await expect.poll(async () => (await mapa(bia)).fundo?.length).toBeGreaterThan(50000);
+  const m = await mapa(mestre);
+  expect(m.fundoNome).toBe('cripta.jpg');
+  expect(m.fundo).toBe((await mapa(bia)).fundo);
+});

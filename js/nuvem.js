@@ -264,7 +264,7 @@ async function abrirMesa(id, levarMapaAtual = false) {
     if (d.exists()) { cfg = JSON.parse(d.data().j); if (!d.metadata.hasPendingWrites) { enviados.mapa = d.data().j; montarMesa(); } }
     if (d.exists() || mestre) chegou('mapa');
   }, erro));
-  unsubMesa.push(F.onSnapshot(m(0, 'estado', 'fundo'), (d) => { fundo = d.exists() ? d.data().src : ''; if (!d.metadata.hasPendingWrites) enviados.fundo = fundo; montarMesa(); chegou('fundo'); }, erro));
+  unsubMesa.push(F.onSnapshot(m(0, 'estado', 'fundo'), (d) => { fundo = d.exists() ? d.data().src : ''; if (!d.metadata.hasPendingWrites) { enviados.fundo = fundo; montarMesa(); } chegou('fundo'); }, erro));
   const ouvirTokens = (colecao, lista, mandados) => unsubMesa.push(F.onSnapshot(F.collection(db, 'mesas', id, colecao), (q) => {
     // as mudanças deste aparelho também entram na lista, mas não redesenham (o mapa local já está certo)
     let deFora = false;
@@ -374,14 +374,15 @@ async function enviarMapa(forcar = false) {
   const mid = NUVEM.mesa?.id; if (!mid || !mapaPronto()) return;
   const mestre = souMestre(), { tokens, ...cfg } = estado.mesa;
   const ref = (...p) => F.doc(db, 'mesas', mid, ...p);
-  if (mestre) {
-    // imagem enviada (data URL) vai num documento separado
-    const src = cfg.fundo?.startsWith('data:') ? cfg.fundo : '';
-    if (src) cfg.fundo = '@nuvem';
-    if (forcar === true || src !== enviados.fundo) { enviados.fundo = src; await F.setDoc(ref('estado', 'fundo'), { src }); }
-  }
   // O que troca de lugar (escondido <-> visível) sai de um e entra no outro na mesma gravação.
   const ops = [], em = Date.now();
+  if (mestre) {
+    // imagem enviada (data URL) vai num documento separado, mas na mesma gravação:
+    // senão o mapa antigo voltaria enquanto a imagem sobe
+    const src = cfg.fundo?.startsWith('data:') ? cfg.fundo : '';
+    if (src) cfg.fundo = '@nuvem';
+    if (forcar === true || src !== enviados.fundo) { enviados.fundo = src; ops.push([src.length, b => b.set(ref('estado', 'fundo'), { src })]); }
+  }
   if (mestre) {
     const { publicos, segredos } = separarDesenhos(cfg.des);
     if (!semSegredos) {
