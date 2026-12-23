@@ -28,7 +28,7 @@ Aviso de IA: as ilustrações e mapas da biblioteca do Lumen foram feitos com aj
 
 ## Bestiários dos sistemas
 
-- **D&D 5e (SRD 5.2):** 331 criaturas do System Reference Document 5.2 © Wizards of the Coast LLC, licenciado sob a [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/legalcode). Dados obtidos via projeto open5e-api. Nomes e ações das criaturas estão em inglês; rótulos traduzidos pelo Lumen.
+- **D&D 5e (SRD 5.2):** 331 criaturas, 339 magias e os itens do System Reference Document 5.2 ("SRD 5.2"), disponível em https://www.dndbeyond.com/srd, © Wizards of the Coast LLC, licenciado sob a [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/legalcode). Dados obtidos via projeto open5e-api. O material foi modificado: nomes e textos foram traduzidos para o português e resumidos pelo Lumen. É uma tradução própria, não oficial, sem ligação com a Wizards of the Coast nem endosso dela. O nome original em inglês aparece no fim de cada verbete.
 - **Cairn:** 145 monstros de [cairnrpg.com](https://cairnrpg.com), de Yochai Gal e colaboradores, sob [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). O pacote Cairn do Lumen também é CC BY-SA 4.0.
 - **Ironsworn:** 29 inimigos do Ironsworn Rulebook, de Shawn Tomkin ([ironswornrpg.com](https://www.ironswornrpg.com)), sob [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), via o pacote Datasworn. Uso não comercial; estas entradas ficam sob a mesma licença.
 - **Fantasia de três ações (ORC):** 490 criaturas do Pathfinder Monster Core © 2024 Paizo Inc., sob a ORC License, com dados do projeto pf2e para Foundry VTT. Só estatísticas; descrições, lore e criaturas únicas não foram incluídas. Não é oficial nem endossado pela Paizo.
