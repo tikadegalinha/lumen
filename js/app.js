@@ -733,7 +733,9 @@ const comunidade = iniciarComunidade({
 $('#btn-galeria').addEventListener('click', comunidade.abrirGaleria);
 const menu = iniciarMenu({ abrirFicha,
   abrirGaleria: comunidade.abrirGaleria, abrirSugestoes: comunidade.abrirSugestoes,
-  pacotes: () => Object.values(pacotes), avisar, irParaAba, abrirDemo, novoMapa: (p) => { fecharDemo(); mapa.novoMapa(p); },
+  // no celular a aba escolhida só aparece com o painel aberto; em "Mapa novo" o que interessa é o mapa
+  irParaAba: (nome) => { irParaAba(nome); mostrarPainel(nome !== 'montar'); },
+  pacotes: () => Object.values(pacotes), avisar, abrirDemo, novoMapa: (p) => { fecharDemo(); mapa.novoMapa(p); },
   usarPacote: (id) => { if (estado.pacoteAtivo !== id) { estado.pacoteAtivo = id; mudou('pacote'); } },
 });
 renderPacotes();
