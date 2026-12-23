@@ -49,6 +49,20 @@ Veja [`packs/exemplo-d20.json`](packs/exemplo-d20.json). Resumo:
 
 Funções nas fórmulas: `floor`, `ceil`, `round`, `abs`, `min`, `max`, `if(cond, a, b)`.
 
+## Sugestões e erros
+
+O menu principal tem **Sugestões e erros**. O botão abre um formulário já preenchido nas [issues](https://github.com/tikadegalinha/lumen/issues) deste repositório, com a etiqueta `ideia` ou `erro`.
+
+## Galeria de sistemas
+
+Quem criou um pacote envia pelo Lumen (**Galeria de sistemas › Compartilhar o meu sistema**), com uma conta do GitHub. O que está aprovado fica na pasta `galeria/` e aparece para todos.
+
+1. O envio chega como uma issue com a etiqueta `sistema`. O workflow *Galeria* confere o arquivo na hora e responde ali mesmo com nome, licença, links e defeitos.
+2. **Para aprovar**, o dono do repositório põe a etiqueta `publicar` na issue. O sistema entra na galeria em alguns minutos e a issue fecha sozinha.
+3. **Para recusar**, basta fechar a issue. **Para tirar da galeria** algo já publicado, ponha a etiqueta `retirar` na mesma issue.
+
+Só o dono do repositório consegue publicar. Uma versão nova precisa vir da mesma conta, e se o arquivo mudar depois da conferência ele não é publicado. As regras do que entra estão em `js/galeria-regras.js`.
+
 ## Login e mesas online
 
 Sem configuração, o Lumen funciona só no aparelho. Para ligar o login (Google ou e-mail) e as mesas online:
