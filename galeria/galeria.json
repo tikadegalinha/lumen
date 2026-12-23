@@ -1,1 +1,13 @@
-[]
+[
+ {
+  "id": "teste-galeria",
+  "nome": "Teste da galeria",
+  "versao": "1.0.0",
+  "autor": "Lumen",
+  "licenca": "Conteúdo original do Lumen, livre para copiar e modificar (CC0)",
+  "descricao": "Só para testar o envio. Será retirado.",
+  "manual": 1,
+  "envio": 16,
+  "conta": 38436170
+ }
+]
