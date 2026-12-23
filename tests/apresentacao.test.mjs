@@ -24,6 +24,20 @@ test('os números citados batem com os pacotes e com a biblioteca', () => {
 
 test('imagens, fontes e links locais existem', () => {
   const base = new URL('apresentacao/', raiz);
-  const refs = [...html.matchAll(/(?:src|href)="([^"#]+)"/g), ...css.matchAll(/url\(([^)]+)\)/g)].map(m => m[1]).filter(r => !r.startsWith('http'));
+  const refs = [...html.matchAll(/(?:src|href|poster)="([^"#]+)"/g), ...css.matchAll(/url\(([^)]+)\)/g)].map(m => m[1].split('?')[0]).filter(r => !r.startsWith('http'));
   for (const r of refs) assert.ok(existsSync(new URL(r, base)), r);
+});
+
+test('a imagem da prévia do link existe, no app e na apresentação', () => {
+  for (const pagina of [html, readFileSync(new URL('index.html', raiz), 'utf8')]) {
+    const url = pagina.match(/og:image" content="https:\/\/tikadegalinha\.github\.io\/lumen\/([^"]+)"/)?.[1];
+    assert.ok(url && existsSync(new URL(url, raiz)), url);
+  }
+});
+
+test('os botões de baixar apontam para os arquivos que o workflow publica', () => {
+  const publicar = readFileSync(new URL('.github/workflows/apps.yml', raiz), 'utf8').match(/gh release create (.+)/)[1];
+  const arquivos = [...html.matchAll(/releases\/download\/([^/"]+)\/([^"]+)"/g)];
+  assert.equal(arquivos.length, 2);
+  for (const [, tag, nome] of arquivos) assert.ok(publicar.split(' ').includes(tag) && publicar.split(' ').includes(nome), nome);
 });
