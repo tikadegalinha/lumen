@@ -3,7 +3,7 @@
 import { readFileSync } from 'node:fs';
 import {
   test, expect, irPara, falar, novoPersonagem, naLista, porNoMapa, porCriatura, mapa, token, posicao, clicarCasa,
-  criarConta, entrarConta, criarMesa, entrarMesa, abrirMesa, esperarNuvem,
+  criarConta, entrarConta, criarMesa, entrarMesa, abrirMesa, esperarNuvem, noBanco,
 } from './base.mjs';
 
 test.describe('conta', () => {
@@ -242,4 +242,108 @@ test('trocar a imagem do mapa não traz o mapa antigo de volta para o mestre', a
   const m = await mapa(mestre);
   expect(m.fundoNome).toBe('cripta.jpg');
   expect(m.fundo).toBe((await mapa(bia)).fundo);
+});
+
+test.describe('dano entre jogadores e mestre', () => {
+  // tokens lado a lado e dados sempre altos, para o ataque alcançar e acertar
+  const encostar = async (mestre, a, b) => mestre.evaluate(async ([a, b]) => {
+    const { estado, mudou } = await import('/js/store.js');
+    const [x, y] = [a, b].map((n) => estado.mesa.tokens.find((t) => t.nome === n));
+    Object.assign(x, { x: 8, y: 6 }); Object.assign(y, { x: 9, y: 6 });
+    mudou('mesa');
+  }, [a, b]);
+  const dadosAltos = (p) => p.evaluate(() => { const real = crypto.getRandomValues.bind(crypto); crypto.getRandomValues = (a) => (a instanceof Uint32Array ? a.fill(0xfffffff) : real(a)); });
+  const comToken = async (p, nome) => {
+    await novoPersonagem(p, nome);
+    await naLista(p, nome).locator('[data-levar]').click();
+    await expect(naLista(p, nome)).toContainText('Na mesa');
+    await porNoMapa(p, nome);
+  };
+  const atacar = async (p, quem, alvo) => {
+    await clicarCasa(p, await posicao(p, quem));
+    await p.locator('#painel-token [data-tk-atk]').first().click();
+    await p.evaluate(() => document.querySelector('#btn-enquadrar').click());
+    await clicarCasa(p, await posicao(p, alvo));
+  };
+  const pedir = (p, nome, valor) => p.evaluate(async ([nome, valor]) => {
+    const { estado } = await import('/js/store.js');
+    (await import('/js/nuvem.js')).pedirDano(estado.mesa.tokens.find((t) => t.nome === nome), valor);
+  }, [nome, valor]);
+  const pv = async (p, nome) => (await token(p, nome))?.pv;
+
+  test('o ataque do jogador tira a vida do monstro na tela de todos', async ({ abrir }) => {
+    const { mestre, codigo, pessoas: [bia, caio] } = await abrirMesa(abrir, 'Bia', 'Caio');
+    await porCriatura(mestre, 'Guardião de musgo');
+    await comToken(bia, 'Aurora');
+    await expect.poll(() => token(mestre, 'Aurora')).toBeTruthy();
+    await encostar(mestre, 'Aurora', 'Guardião de musgo');
+    await expect.poll(() => posicao(bia, 'Aurora')).toEqual([8, 6]);
+    const cheio = await pv(mestre, 'Guardião de musgo');
+    await dadosAltos(bia);
+    await atacar(bia, 'Aurora', 'Guardião de musgo');
+    await expect(bia.locator('#chat-mensagens')).toContainText('de dano');
+    await expect.poll(() => pv(mestre, 'Guardião de musgo')).toBeLessThan(cheio);
+    const depois = await pv(mestre, 'Guardião de musgo');
+    for (const p of [bia, caio]) await expect.poll(() => pv(p, 'Guardião de musgo')).toBe(depois);
+    for (const p of [mestre, bia, caio]) {
+      await expect(p.locator('.msg.sistema', { hasText: `levou ${cheio - depois} de dano (${depois}/${cheio})` })).toHaveCount(1);
+    }
+    expect((await noBanco(mestre, 'listar', `mesas/${codigo}/danos`)).docs).toEqual([]);
+  });
+
+  test('dois jogadores acertando juntos somam o dano, sem perder o que o mestre está fazendo', async ({ abrir }) => {
+    const { mestre, pessoas: [bia, caio] } = await abrirMesa(abrir, 'Bia', 'Caio');
+    await porCriatura(mestre, 'Guardião de musgo');
+    const cheio = await pv(mestre, 'Guardião de musgo');
+    for (const p of [bia, caio]) await expect.poll(() => pv(p, 'Guardião de musgo')).toBe(cheio);
+    const [x, y] = await posicao(mestre, 'Guardião de musgo');
+    await clicarCasa(mestre, [x, y]);
+    await Promise.all([pedir(bia, 'Guardião de musgo', 2), pedir(caio, 'Guardião de musgo', 3), pedir(bia, 'Guardião de musgo', 1), mestre.keyboard.press('ArrowLeft')]);
+    for (const p of [mestre, bia, caio]) {
+      await expect.poll(() => pv(p, 'Guardião de musgo')).toBe(cheio - 6);
+      await expect.poll(() => posicao(p, 'Guardião de musgo')).toEqual([x - 1, y]);
+    }
+  });
+
+  test('dano no personagem de outro jogador chega à ficha dele', async ({ abrir }) => {
+    const { mestre, pessoas: [bia, caio] } = await abrirMesa(abrir, 'Bia', 'Caio');
+    await comToken(bia, 'Aurora');
+    await expect.poll(() => token(caio, 'Aurora')).toBeTruthy();
+    await expect.poll(() => token(mestre, 'Aurora')).toBeTruthy();
+    const vida = (p) => p.evaluate(async () => (await import('/js/store.js')).estado.personagens.find((x) => x.nome === 'Aurora')?.recursos.vida);
+    const antes = await vida(bia);
+    await expect.poll(() => vida(mestre)).toBe(antes);
+    await pedir(caio, 'Aurora', 2);
+    for (const p of [mestre, bia, caio]) await expect.poll(() => vida(p)).toBe(antes - 2);
+  });
+
+  test('com o mestre fora, o dano espera e entra uma vez quando ele volta', async ({ abrir }) => {
+    const { mestre, codigo, pessoas: [bia] } = await abrirMesa(abrir, 'Bia');
+    await porCriatura(mestre, 'Guardião de musgo');
+    const cheio = await pv(mestre, 'Guardião de musgo');
+    await expect.poll(() => pv(bia, 'Guardião de musgo')).toBe(cheio);
+    await irPara(mestre, 'online');
+    await mestre.locator('[data-on="sair-mesa"]').click();
+    await expect(mestre.locator('#selo-online')).toBeHidden();
+    await pedir(bia, 'Guardião de musgo', 4);
+    await mestre.locator(`[data-abrir-mesa="${codigo}"]`).click();
+    for (const p of [mestre, bia]) await expect.poll(() => pv(p, 'Guardião de musgo')).toBe(cheio - 4);
+    await expect.poll(async () => (await noBanco(mestre, 'listar', `mesas/${codigo}/danos`)).docs).toEqual([]);
+    await expect(bia.locator('.msg.sistema', { hasText: 'levou 4 de dano' })).toHaveCount(1);
+  });
+});
+
+test('o que cada um acabou de fazer não some quando chega uma mudança de outra pessoa', async ({ abrir }) => {
+  const { mestre, pessoas: [bia] } = await abrirMesa(abrir, 'Bia');
+  const por = (p, nome) => p.evaluate(async (nome) => {
+    const { estado, mudou } = await import('/js/store.js');
+    estado.mesa.tokens.push({ id: `t_${nome}`, nome, x: 1, y: 1, tam: 1, lado: 'neutro', condicoes: [], dono: (await import('/js/nuvem.js')).NUVEM.user.uid });
+    mudou('mesa');
+  }, nome);
+  const nomes = [];
+  for (let i = 0; i < 6; i++) { // desencontrados de propósito, para um chegar enquanto o outro ainda não foi mandado
+    nomes.push(`M${i}`, `B${i}`);
+    await por(mestre, `M${i}`); await bia.waitForTimeout(40 * i); await por(bia, `B${i}`); await bia.waitForTimeout(120);
+  }
+  for (const p of [mestre, bia]) await expect.poll(async () => (await mapa(p)).tokens.map((t) => t.nome).sort()).toEqual([...nomes].sort());
 });
