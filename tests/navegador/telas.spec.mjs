@@ -1,6 +1,6 @@
 // Telas do Lumen sem conta e sem internet: menu, abas, chat, ficha, mapa, combate e pacotes.
 import { readFileSync } from 'node:fs';
-import { test, expect, irPara, falar, novoPersonagem, porNoMapa, porCriatura, mapa, token, posicao, clicarCasa } from './base.mjs';
+import { test, expect, irPara, falar, novoPersonagem, naLista, porNoMapa, porCriatura, mapa, token, posicao, clicarCasa } from './base.mjs';
 
 const EXEMPLO = JSON.parse(readFileSync(new URL('../../packs/exemplo-d20.json', import.meta.url)));
 
@@ -230,6 +230,81 @@ test.describe('pacotes de sistema', () => {
     await p.locator('#arquivo-pacote').setInputFiles(arquivo('ruim.json', '{ isto não é json'));
     await expect(p.locator('#resultado-pacote')).toContainText('não é um JSON válido');
     await expect(p.locator('#nome-sistema')).toHaveText(antes);
+  });
+});
+
+test.describe('atalhos de rolagem e PDF', () => {
+  const salvarAtalho = async (p, { nome, formula, dano = '' }) => {
+    for (const [k, v] of Object.entries({ nome, formula, dano })) await p.locator(`.janela [name="${k}"]`).fill(v);
+    await p.locator('.janela [type="submit"]').click();
+  };
+
+  test('atalho criado na ficha rola no chat, acompanha a ficha e fica salvo', async ({ abrir }) => {
+    const p = await abrir({ estado: { pacoteAtivo: EXEMPLO.id } });
+    await novoPersonagem(p, 'Dora');
+    await naLista(p, 'Dora').locator('[data-abrir]').click();
+    await p.locator('#ficha [data-editar-atalhos]').click();
+    await salvarAtalho(p, { nome: 'Soco', formula: '1d1+{nao_existe}' });
+    await expect(p.locator('.erro-atalho')).toContainText('nao_existe');
+    await salvarAtalho(p, { nome: 'Soco', formula: '1d1+{forca}', dano: 'ataque_total * 2' });
+    await expect(p.locator('.janela [data-at-lista]')).toContainText('Soco');
+    await p.locator('.janela [data-fechar-janela]').click();
+    await p.locator('#ficha [data-campo="forca"]').fill('16');
+    await p.locator('#ficha [data-campo="forca"]').press('Tab');
+    await p.locator('#ficha [data-fechar]').click();
+    // o chat passou a falar como a Dora, e continua assim depois de recarregar
+    await expect.poll(() => p.evaluate(() => localStorage.getItem('lumen.v1'))).toContain('"forca":16');
+    await p.reload();
+    await irPara(p, 'chat');
+    await p.locator('#atalhos-chat [data-atalho]', { hasText: 'Soco' }).click();
+    const rol = p.locator('#chat-mensagens .rolagem');
+    await expect(rol).toHaveCount(2);
+    await expect(rol.first().locator('.total')).toHaveText('17');
+    await expect(rol.last().locator('.total')).toHaveText('34');
+    await expect(rol.last().locator('.autor')).toHaveText('Dora');
+  });
+
+  test('sem personagem também há atalhos, e dá para mudar, ordenar e apagar', async ({ abrir }) => {
+    const p = await abrir();
+    await irPara(p, 'chat');
+    await p.locator('#btn-atalhos').click();
+    await salvarAtalho(p, { nome: 'Um', formula: '/r 1d6' });
+    await salvarAtalho(p, { nome: 'Dois', formula: '2d6' });
+    const nomes = p.locator('#atalhos-chat button');
+    await expect(nomes).toHaveText(['Um', 'Dois']);
+    await p.getByRole('button', { name: 'Subir Dois' }).click();
+    await expect(nomes).toHaveText(['Dois', 'Um']);
+    await p.locator('.janela li', { hasText: 'Um' }).locator('[data-at-editar]').click();
+    await salvarAtalho(p, { nome: 'Três', formula: '3d6' });
+    await expect(nomes).toHaveText(['Dois', 'Três']);
+    await p.getByRole('button', { name: 'Apagar Dois' }).click();
+    await expect(nomes).toHaveText(['Três']);
+  });
+
+  test('uma rolagem pronta da ficha vira atalho com dois toques', async ({ abrir }) => {
+    const p = await abrir({ estado: { pacoteAtivo: EXEMPLO.id } });
+    await novoPersonagem(p, 'Dora');
+    await naLista(p, 'Dora').locator('[data-abrir]').click();
+    await p.locator('#ficha [data-editar-atalhos]').click();
+    const pronta = EXEMPLO.ficha.rolagens[0];
+    await p.locator('[data-at-copiar]').selectOption({ label: pronta.nome });
+    await p.locator('.janela [type="submit"]').click();
+    await expect(p.locator('#ficha [data-atalho]')).toHaveText(pronta.nome);
+  });
+
+  test('a ficha baixa em PDF, com retrato e letras de outros alfabetos', async ({ abrir }) => {
+    const p = await abrir({ estado: { pacoteAtivo: EXEMPLO.id, jogador: 'Zoé' } });
+    await novoPersonagem(p, 'Ivan');
+    await p.evaluate(async () => {
+      const { estado, mudou } = await import('/js/store.js');
+      estado.personagens[0].retrato = 'icones/icone-192.png'; estado.personagens[0].notas = 'Иван 🐉'; mudou('personagens');
+    });
+    await naLista(p, 'Ivan').locator('[data-abrir]').click();
+    const [baixado] = await Promise.all([p.waitForEvent('download'), p.locator('#ficha [data-pdf]').click()]);
+    expect(baixado.suggestedFilename()).toBe('Ivan.pdf');
+    const pdf = readFileSync(await baixado.path(), 'latin1');
+    expect(pdf.startsWith('%PDF-1.4')).toBe(true);
+    expect(pdf.match(/\/Subtype \/Image/g).length).toBeGreaterThanOrEqual(2); // o retrato e a anotação
   });
 });
 

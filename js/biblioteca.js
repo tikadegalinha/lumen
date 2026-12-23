@@ -90,6 +90,16 @@ export async function escolherImagem(escolher, { busca = '', enviarPropria = tru
   setTimeout(() => j.el.querySelector('#bib-q')?.focus(), 30);
 }
 
+// Imagem de fundo do mapa. Nas mesas online ela ocupa um documento do Firestore, que aceita até 1 MB.
+export async function imagemDeFundo(arquivo, limite = 900000) {
+  let src = '';
+  for (const [maior, q] of [[2000, 0.8], [2000, 0.65], [1700, 0.65], [1400, 0.6], [1100, 0.55]]) {
+    src = await reduzirImagem(arquivo, maior, 'image/jpeg', q);
+    if (src.length <= limite) break;
+  }
+  return src;
+}
+
 // Reduz uma imagem enviada para caber no armazenamento (e, depois, na nuvem).
 export async function reduzirImagem(arquivo, maior, tipo = 'image/jpeg', qualidade = 0.82) {
   const url = URL.createObjectURL(arquivo);
