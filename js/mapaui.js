@@ -4,6 +4,7 @@ import { criarMesa, normalizarMapa, CORES, CHAOS, FORMAS, DESENHO } from './mesa
 import { escolherMapa, escolherImagem, imagemDeFundo, janela } from './biblioteca.js';
 import { calcularFicha } from './pack.js';
 import { rolar, avaliar, descrever, contextoDados } from './dice.js';
+import { codificar } from './dados3d.js';
 import { cobertura, paredesDe } from './visao.js';
 import { lerImagem, apagarImagem, idDaImagem, separarImagens, porNoLixo, lixoVencido } from './imagens.js';
 import { lerMapaVtt, desenhosDoVtt, MAX_CASAS } from './uvtt.js';
@@ -436,10 +437,11 @@ export function iniciarMapa(D) {
     const falha = !!ev(cb.falha_critica, { ...cx, ataque: ra.total }, 0);
     const acertou = falha ? false : defesa === null ? true : !!ev(cb.acerto || 'ataque >= defesa', { ...cx, ataque: ra.total, defesa, critico: critico ? 1 : 0 }, ra.total >= defesa);
     const detalhes = ra.rolagens.map(descrever);
-    let resultado = '', danoFinal = null;
+    let resultado = '', danoFinal = null, dadosDoDano = [];
     if (acertou && atk.dano) {
       try {
         const rd = rolar(atk.dano, { ...va, ataque_total: ra.total, ataque_maior: cx.maior, ataque_menor: cx.menor, ataque_d1: cx.d1 ?? 0, ataque_d2: cx.d2 ?? 0, ataque_natural: natural, ataque_critico: critico ? 1 : 0 });
+        dadosDoDano = rd.rolagens;
         detalhes.push('dano: ' + rd.rolagens.map(descrever).join(' + ') + ` = ${rd.total}`);
         let dano = rd.total;
         if (critico && cb.dano_critico) dano = ev(cb.dano_critico, { dano }, dano);
@@ -450,7 +452,7 @@ export function iniciarMapa(D) {
       } catch (e) { resultado = 'Acertou, mas o dano não rolou: ' + e.message; }
     } else resultado = acertou ? 'Acertou.' : falha ? 'Falha crítica.' : `Errou${defesa !== null ? ` (defesa ${defesa})` : ''}.`;
     D.postar({ tipo: 'rolagem', autor: nomeNoChat(a), rotulo: `${atk.nome} em ${nomeNoChat(alvo)}${cob !== 'nenhuma' ? ' · cobertura ' + ({ meia: 'meia', tres_quartos: 'três quartos' })[cob] : ''}`,
-      expressao: atk.ataque, total: ra.total, detalhes: [...detalhes, resultado], marca: critico ? 'critico' : acertou ? '' : 'falha' });
+      expressao: atk.ataque, total: ra.total, detalhes: [...detalhes, resultado], marca: critico ? 'critico' : acertou ? '' : 'falha', dados3d: codificar(ra.rolagens, dadosDoDano) });
     if (danoFinal !== null && vidaDoToken(alvo)) aplicarVida(alvo, -danoFinal, D.modoSecreto()); // a vida muda para todos; o texto segue a rolagem
     mudou('personagens'); mudou('mesa');
   }

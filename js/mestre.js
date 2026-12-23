@@ -1,6 +1,7 @@
 // Lumen: ferramentas do mestre — bestiário, encontros, tabelas aleatórias e aventuras.
 import { estado, mudou, novoId } from './store.js';
 import { rolar } from './dice.js';
+import { codificar } from './dados3d.js';
 import { escolherImagem, janela } from './biblioteca.js';
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -133,7 +134,8 @@ export function iniciarMestre(D) {
   function rolarTabela(t) {
     const n = Math.floor(Math.random() * t.itens.length);
     const texto = t.itens[n].replace(/\[([^\]]+)\]/g, (m, expr) => { try { return String(rolar(expr).total); } catch { return m; } });
-    D.postar({ tipo: 'rolagem', autor: 'Mestre', rotulo: t.nome, expressao: `1d${t.itens.length}`, total: n + 1, detalhes: [texto], marca: '' });
+    D.postar({ tipo: 'rolagem', autor: 'Mestre', rotulo: t.nome, expressao: `1d${t.itens.length}`, total: n + 1, detalhes: [texto], marca: '',
+      dados3d: codificar([{ faces: t.itens.map((_, i) => i + 1), dados: [{ v: n + 1, mantido: true }] }]) });
   }
 
   // ---------- aventuras ----------

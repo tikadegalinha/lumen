@@ -423,3 +423,18 @@ body.jogador [data-modo="desenho"], body.jogador [data-modo="nevoa"], body.jogad
 .som-aviso { display: flex; flex-wrap: wrap; gap: 6px; }
 .som-aviso [aria-pressed="true"] { border-color: var(--luz); color: var(--luz-2); }
 .vez.minha button { color: var(--texto); }
+
+/* Dados 3D */
+.dados-3d { position: fixed; z-index: 19; pointer-events: none; overflow: hidden; }
+.dados-3d.por-cima { background: rgba(10, 11, 14, .55); } /* no celular, sobre o chat ou a ficha */
+.dados-3d canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.dados-3d-legenda {
+  position: absolute; left: 50%; transform: translateX(-50%); display: grid; justify-items: center; max-width: calc(100% - 24px);
+  background: rgba(20, 22, 27, .92); border: 1px solid var(--borda); border-radius: 12px; padding: 6px 18px 8px;
+}
+.dados-3d-legenda small { max-width: 100%; color: var(--texto-2); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dados-3d-legenda b { font-size: 30px; line-height: 1.1; color: var(--luz-2); }
+.dados-3d-legenda.critico b { color: var(--ok); }
+.dados-3d-legenda.falha b { color: var(--erro); }
+.msg.rolando { opacity: .75; }
+#btn-dados3d[aria-pressed="true"] { border-color: var(--luz); background: #2e2a1f; color: var(--luz-2); }

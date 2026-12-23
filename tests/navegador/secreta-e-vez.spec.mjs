@@ -6,17 +6,26 @@ const secretas = (p) => p.locator('#chat-mensagens .msg.rolagem.privado');
 // tudo o que o aparelho recebeu da mesa, não só o que está na tela
 const recebeu = (p) => p.evaluate(async () => { const { NUVEM } = await import('/js/nuvem.js'); const { estado } = await import('/js/store.js'); return JSON.stringify([NUVEM.eventos, NUVEM.privado, estado.chat]); });
 
+// legendas dos dados 3D que rolaram na tela
+const anotar3d = (p) => p.evaluate(() => {
+  window.vistos3d = '';
+  new MutationObserver(() => { window.vistos3d += document.querySelector('#dados-3d').textContent; }).observe(document.querySelector('#dados-3d'), { childList: true, subtree: true, characterData: true });
+});
+const vistos3d = (p) => p.evaluate(() => window.vistos3d);
+
 test('rolagem secreta: a do jogador chega só ao mestre, a do mestre a ninguém', async ({ abrir }) => {
   const { mestre, codigo, pessoas: [bia, caio] } = await abrirMesa(abrir, 'Bia', 'Caio');
+  for (const p of [mestre, bia, caio]) await anotar3d(p);
   await irPara(bia, 'chat');
   await bia.locator('#btn-secreta').click();
   await expect(bia.locator('#nota-secreta')).toContainText('só você e o mestre');
-  await falar(bia, '/r 1d1+40 # Furtividade');
-  await expect(secretas(bia)).toContainText('41');
+  await falar(bia, '/r 1d6+40 # Furtividade');
+  await expect(secretas(bia)).toContainText('Furtividade');
   await expect(secretas(mestre)).toContainText('Só você e Bia veem');
-  await expect(secretas(mestre).locator('.total')).toHaveText('41');
+  await expect(secretas(mestre).locator('.total')).toHaveText(await secretas(bia).locator('.total').innerText());
+  for (const p of [mestre, bia]) expect(await vistos3d(p)).toContain('Furtividade');
 
-  await falar(mestre, '/rs 1d1+70 # Percepção');
+  await falar(mestre, '/rs 1d8+70 # Percepção');
   await expect(secretas(mestre).last()).toContainText('Só você vê');
   await irPara(mestre, 'chat');
   await mestre.locator('#btn-secreta').click();
@@ -27,6 +36,10 @@ test('rolagem secreta: a do jogador chega só ao mestre, a do mestre a ninguém'
   await falar(mestre, '/r 1d1+90 # Aberta'); // marca que tudo já chegou aos outros
   for (const p of [bia, caio]) await expect(chat(p)).toContainText('91');
 
+  expect(await vistos3d(mestre)).toContain('Percepção');
+  expect(await vistos3d(caio)).toContain('Aberta'); // os dados abertos rolam na tela dele; os secretos, não
+  for (const x of ['Furtividade', 'Percepção']) expect(await vistos3d(caio)).not.toContain(x);
+  expect(await vistos3d(bia)).not.toContain('Percepção');
   const doCaio = await recebeu(caio), daBia = await recebeu(bia);
   for (const x of ['Furtividade', 'Percepção']) expect(doCaio).not.toContain(x);
   expect(daBia).not.toContain('Percepção');
