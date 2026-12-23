@@ -1,0 +1,15 @@
+{
+  "name": "lumen-testes-navegador",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "preparar": "playwright install chromium",
+    "test": "firebase emulators:exec --config ../../firebase.testes.json --project demo-lumen --only auth,firestore \"playwright test\"",
+    "test:telas": "playwright test telas"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "firebase": "10.12.2",
+    "firebase-tools": "15.40.0"
+  }
+}
