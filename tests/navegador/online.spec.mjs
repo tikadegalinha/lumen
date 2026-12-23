@@ -2,7 +2,7 @@
 // Cada pessoa tem o próprio navegador, como numa mesa real.
 import { readFileSync } from 'node:fs';
 import {
-  test, pendente, expect, irPara, falar, novoPersonagem, naLista, porNoMapa, porCriatura, mapa, token, posicao, clicarCasa,
+  test, expect, irPara, falar, novoPersonagem, naLista, porNoMapa, porCriatura, mapa, token, posicao, clicarCasa,
   criarConta, entrarConta, criarMesa, entrarMesa, abrirMesa, esperarNuvem,
 } from './base.mjs';
 
@@ -29,7 +29,7 @@ test.describe('conta', () => {
     await expect(naLista(celular, 'Viajante')).toHaveCount(1);
   });
 
-  pendente('personagem apagado num aparelho não volta pelo outro', async ({ abrir }) => {
+  test('personagem apagado num aparelho não volta pelo outro', async ({ abrir }) => {
     const pc = await abrir({ online: true });
     const email = await criarConta(pc, 'Davi');
     await novoPersonagem(pc, 'Fantasma');
@@ -207,7 +207,7 @@ test('combate: o jogador vê de quem é a vez', async ({ abrir }) => {
   await expect(bia.locator('#vez')).toBeHidden();
 });
 
-pendente('o sistema importado pelo mestre chega ao jogador', async ({ abrir }) => {
+test('o sistema importado pelo mestre chega ao jogador', async ({ abrir }) => {
   const exemplo = JSON.parse(readFileSync(new URL('../../packs/exemplo-d20.json', import.meta.url)));
   const mestre = await abrir({ online: true });
   await criarConta(mestre, 'Mestra');

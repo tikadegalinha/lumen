@@ -1,7 +1,7 @@
 // Proteção das mesas: tenta ler e gravar direto no banco, sem passar pelas telas, com as regras de firestore.rules.
 // Os documentos atacados são os que o próprio app gravou, então os testes não dependem do formato deles.
 import {
-  test, pendente, expect, irPara, falar, novoPersonagem, naLista, porCriatura, posicao,
+  test, expect, irPara, falar, novoPersonagem, naLista, porCriatura, posicao,
   criarConta, abrirMesa, noBanco, uid,
 } from './base.mjs';
 
@@ -93,7 +93,7 @@ test('o jogador não apaga o token do mestre', async ({ abrir }) => {
   expect(await noBanco(bia, 'apagar', `${tokens}/${t.id}`)).toEqual(NEGADO);
 });
 
-pendente('o jogador não regrava o token do mestre', async ({ abrir }) => {
+test('o jogador não regrava o token do mestre', async ({ abrir }) => {
   const { mestre, codigo, pessoas: [bia] } = await abrirMesa(abrir, 'Bia');
   await porCriatura(mestre, 'Rato de túnel');
   await expect.poll(() => posicao(bia, 'Rato de túnel')).toBeTruthy();
@@ -103,7 +103,7 @@ pendente('o jogador não regrava o token do mestre', async ({ abrir }) => {
   expect(await noBanco(bia, 'gravar', `${tokens}/${id}`, { ...dados, dono: await uid(bia) }), 'virar dono').toEqual(NEGADO);
 });
 
-pendente('os dados de um token escondido não chegam ao jogador', async ({ abrir }) => {
+test('os dados de um token escondido não chegam ao jogador', async ({ abrir }) => {
   const { mestre, codigo, pessoas: [bia] } = await abrirMesa(abrir, 'Bia');
   await porCriatura(mestre, 'Guardião de musgo');
   await expect.poll(() => posicao(bia, 'Guardião de musgo')).toBeTruthy();
