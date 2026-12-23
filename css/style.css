@@ -316,6 +316,32 @@ body.jogador [data-modo="desenho"], body.jogador [data-modo="nevoa"], body.jogad
 .menu-abrir { display: flex; gap: 8px; align-items: center; justify-content: center; margin-top: 18px; color: var(--texto-2); font-size: 13px; }
 .menu-grade .primario small { color: rgba(0,0,0,.65); }
 
+/* ---------- começo: guia da demonstração e abas essenciais ---------- */
+#btn-mais-abas { color: var(--luz-2); }
+.selo-demo { display: flex; align-items: center; gap: 6px; color: var(--luz-2); font-size: 13px; white-space: nowrap; }
+.selo-demo button { padding: 2px 10px; border-radius: 999px; color: var(--texto); }
+.guia {
+  position: absolute; left: 12px; bottom: 48px; z-index: 12; width: 330px; max-width: calc(100% - 24px);
+  background: var(--fundo-2); border: 2px solid var(--luz); border-radius: 12px; box-shadow: 0 12px 40px rgba(0, 0, 0, .5);
+  padding: 12px 14px; line-height: 1.45;
+}
+.guia p { margin: 6px 0 10px; }
+.guia-acoes { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+.guia-alvo { outline: 2px solid var(--luz); outline-offset: -2px; }
+.btn-painel.guia-alvo { outline: 3px solid var(--texto); outline-offset: 2px; }
+@media (max-width: 760px) {
+  .selo-demo { order: 4; }
+  .iniciativa li.vez { order: 0; } /* a regra de .vez, do topo, jogava quem está na vez para o fim da lista */
+  body.mirando #painel-token { display: none; } /* senão o painel cobre o alvo */
+  /* o guia fica em cima e o painel de abas sobe menos, para os dois caberem */
+  .guia { left: 8px; right: 8px; top: 8px; bottom: auto; width: auto; max-width: none; z-index: 17; padding: 8px 12px; }
+  body:has(#ficha:not([hidden])) .guia { top: auto; bottom: 8px; } /* não cobre o topo da ficha */
+  body:has(#tutorial-ficha) .guia { display: none; }
+  .guia p { margin: 4px 0 8px; font-size: 13px; }
+  body.guiando .lateral { height: 56vh; }
+  body.guiando.painel-aberto .btn-painel { bottom: calc(56vh + 8px); }
+}
+
 /* Tutorial da ficha */
 .ficha section { scroll-margin-top: 12px; }
 .ficha section.tut-alvo { outline: 2px solid var(--luz); outline-offset: 6px; border-radius: 8px; }
