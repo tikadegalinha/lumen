@@ -19,6 +19,7 @@ Abra o site, escolha o pacote na aba **Pacotes** e crie personagens na aba **Per
 
 * **Mesa:** arraste tokens, arraste o vazio para andar, roda do mouse para zoom. Atalhos: `V` mover, `R` régua, `T` token, `Delete` remove o token selecionado, `Esc` fecha a ficha.
 * **Chat:** `/r 1d20+5`, `/r 4d6kh3`, `/r 2d6!`, `/r 6d10>=7`, `/r d%`, `/r 4dF`, `/r 2d[0,1,1,2]`. Use `#` para dar nome: `/r 1d20+3 # Ataque`. Escolhendo um personagem em "falar como", dá para usar os campos da ficha: `/r 1d20+{mod_forca}`.
+* **Som:** o botão 🔊 do topo abre músicas, ambientes e efeitos. Numa mesa online, todos ouvem o que o mestre toca, e cada pessoa ajusta ou silencia o volume só para si. Os sons ficam em `sons/`; `node scripts/gerar-sons.mjs` (com o ffmpeg instalado) gera tudo de novo.
 
 ## Dados aceitos
 

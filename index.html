@@ -25,6 +25,7 @@
     <span id="selo-online" class="selo-online" hidden></span>
     <div id="vez" class="vez" hidden></div>
     <div id="selo-demo" class="selo-demo" hidden>Demonstração <button data-guia="abrir">Guia</button><button data-guia="sair">Sair</button></div>
+    <button id="btn-som" class="btn-som" aria-expanded="false" aria-controls="painel-som" title="Música, ambiente e efeitos"><b aria-hidden="true">🔊</b><span>Som</span></button>
     <div class="topo-acoes">
       <label class="campo-inline">Seu nome
         <input id="nome-jogador" maxlength="30" autocomplete="off">
@@ -115,6 +116,7 @@
   </main>
 
   <div id="ficha" class="ficha" hidden role="dialog" aria-modal="false" aria-labelledby="ficha-nome"></div>
+  <div id="painel-som" class="painel-som" role="region" aria-label="Som da mesa" hidden></div>
   <div id="aviso" class="aviso" role="status" hidden></div>
 
   <div id="menu-inicial" class="menu-inicial" hidden role="dialog" aria-modal="true" aria-label="Menu principal">

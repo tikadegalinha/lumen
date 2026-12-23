@@ -9,6 +9,7 @@ import { iniciarNuvem, NUVEM, aoMudarNuvem, souMestre, podeMexer, postarOnline, 
 import { iniciarOnline, mostrarEntrega } from './onlineui.js';
 import { iniciarMenu } from './menu.js';
 import { iniciarComeco } from './comeco.js';
+import { iniciarSom } from './som.js';
 import { PACOTE_DEMO, entrarDemo, sairDemo } from './demo.js';
 
 const PACOTES_EMBUTIDOS = ['packs/exemplo-d20.json', 'packs/dnd5e-srd.json', 'packs/fate-core.json', 'packs/cairn.json', 'packs/ironsworn.json', 'packs/forged-dark.json', 'packs/orc-3acoes.json', 'packs/d100-orc.json', 'packs/fabula-ultima.json'];
@@ -645,6 +646,7 @@ aoMudarNuvem((ev) => {
   if (ev === 'conta-nova' && estado.comeco) { estado.comeco.conta = NUVEM.user.uid; mudou('comeco'); return; }
   if (ev === 'conta-antiga') { if (estado.comeco?.conta !== NUVEM.user.uid) comeco.liberarTudo(); return; }
 });
+await iniciarSom({ avisar });
 iniciarNuvem();
 const menu = iniciarMenu({
   pacotes: () => Object.values(pacotes), avisar, irParaAba, abrirDemo, novoMapa: (p) => { fecharDemo(); mapa.novoMapa(p); },
