@@ -67,10 +67,10 @@ Sem configuração, o Lumen funciona só no aparelho. Para ligar o login (Google
 
 1. No [Firebase Console](https://console.firebase.google.com), crie um projeto (o plano gratuito Spark basta).
 2. Em **Authentication › Sign-in method**, ative **Google** e **E-mail/senha**. Em **Settings › Authorized domains**, adicione `tikadegalinha.github.io`.
-3. Em **Firestore Database**, crie o banco. Em **Regras**, cole o conteúdo de `firestore.rules` e publique.
+3. Em **Firestore Database**, crie o banco. Em **Regras**, cole o conteúdo de `firestore.rules` e publique. Faça isso de novo sempre que esse arquivo mudar: o site não publica as regras sozinho.
 4. Em **Configurações do projeto › Seus apps**, crie um app da Web e copie o objeto `firebaseConfig` para `js/firebase-config.js`, no lugar de `null`.
 
-Na aba **Online**, cada pessoa entra com a conta. O mestre cria a mesa e manda o código de 6 letras ou o link de convite. Na mesa ficam ao vivo o mapa, os tokens, o combate, o chat, as rolagens e os sinais. Jogadores mexem só nos próprios tokens, não veem as ferramentas de mestre nem os tokens escondidos, e levam a ficha para a mesa com o botão **Levar**. `/w Nome mensagem` manda um sussurro, e o mestre pode **Entregar** um texto com imagem só para um jogador. Fora de uma mesa, fichas, bestiário, cenas e notas ficam salvos na conta.
+Na aba **Online**, cada pessoa entra com a conta. O mestre cria a mesa e manda o código de 6 letras ou o link de convite. Na mesa ficam ao vivo o mapa, os tokens, o combate, o chat, as rolagens e os sinais. Jogadores mexem só nos próprios tokens, não veem as ferramentas de mestre nem os tokens escondidos (os dados deles e das armadilhas escondidas só chegam ao mestre), usam o sistema que o mestre escolheu, mesmo que seja um pacote importado, e levam a ficha para a mesa com o botão **Levar**. `/w Nome mensagem` manda um sussurro, e o mestre pode **Entregar** um texto com imagem só para um jogador. Fora de uma mesa, fichas, bestiário, cenas e notas ficam salvos na conta.
 
 No app de Android, entrar com Google pode não abrir (o Google bloqueia login dentro de apps embutidos); use e-mail e senha.
 

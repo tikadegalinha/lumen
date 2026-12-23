@@ -5,7 +5,7 @@ import { validarPacote, novoPersonagem, calcularFicha, valorOpcao, nomeOpcao } f
 import { iniciarMapa } from './mapaui.js';
 import { escolherImagem } from './biblioteca.js';
 import { iniciarMestre } from './mestre.js';
-import { iniciarNuvem, NUVEM, aoMudarNuvem, souMestre, podeMexer, postarOnline, sussurrar, enviarSinal, levarFicha } from './nuvem.js';
+import { iniciarNuvem, NUVEM, aoMudarNuvem, souMestre, podeMexer, postarOnline, sussurrar, enviarSinal, levarFicha, apagarPersonagem, nomePublico } from './nuvem.js';
 import { iniciarOnline, mostrarEntrega } from './onlineui.js';
 import { iniciarMenu } from './menu.js';
 import { iniciarComeco } from './comeco.js';
@@ -18,6 +18,7 @@ const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 let pacotes = {};       // id -> pacote
+const embutidos = {};
 let fichaAberta = null; // id do personagem
 let painelOnline = null;
 let comeco = null;      // abas de quem é novo e guia da demonstração
@@ -29,12 +30,21 @@ async function carregarPacotes() {
     try {
       const p = await (await fetch(url)).json();
       p._embutido = true;
-      pacotes[p.id] = p;
+      embutidos[p.id] = p;
     } catch (e) { console.error('Falha ao carregar', url, e); }
   }
-  for (const p of estado.pacotesImportados) pacotes[p.id] = p;
+  juntarPacotes();
   if (!pacotes[estado.pacoteAtivo]) estado.pacoteAtivo = Object.keys(pacotes)[0];
 }
+
+// Na mesa online vale o pacote do mestre; os que vieram de mesas ficam para abrir a ficha fora dela.
+function juntarPacotes() {
+  pacotes = { ...estado.pacotesMesa };
+  for (const p of estado.pacotesImportados) pacotes[p.id] = p;
+  if (NUVEM.pacote) pacotes[NUVEM.pacote.id] = NUVEM.pacote;
+  Object.assign(pacotes, embutidos);
+}
+const importado = (id) => estado.pacotesImportados.some(p => p.id === id);
 
 const pacoteAtivo = () => pacotes[estado.pacoteAtivo];
 const pacoteDe = (personagem) => pacotes[personagem?.pacote] || pacoteAtivo();
@@ -46,7 +56,7 @@ function renderPacotes() {
       <span class="nome">${esc(p.nome)} <small>v${esc(p.versao)}</small>
         <span class="sub">${esc(p.autor || '')}${p.licenca ? ' · ' + esc(p.licenca) : ''}</span></span>
       ${p.id === estado.pacoteAtivo ? '<small>em uso</small>' : `<button data-usar="${esc(p.id)}">Usar</button>`}
-      ${p._embutido ? '' : `<button class="perigo" data-remover-pacote="${esc(p.id)}" title="Remover pacote">✕</button>`}
+      ${!importado(p.id) ? '' : `<button class="perigo" data-remover-pacote="${esc(p.id)}" title="Remover pacote">✕</button>`}
     </li>`).join('');
 }
 
@@ -56,8 +66,8 @@ $('#lista-pacotes').addEventListener('click', (e) => {
   if (remover) {
     if (estado.personagens.some(p => p.pacote === remover)) { avisar('Há personagens usando esse pacote'); return; }
     estado.pacotesImportados = estado.pacotesImportados.filter(p => p.id !== remover);
-    delete pacotes[remover];
-    if (estado.pacoteAtivo === remover) estado.pacoteAtivo = Object.keys(pacotes)[0];
+    juntarPacotes();
+    if (!pacotes[remover] && estado.pacoteAtivo === remover) estado.pacoteAtivo = Object.keys(pacotes)[0];
     mudou('pacote');
   }
 });
@@ -76,7 +86,6 @@ $('#arquivo-pacote').addEventListener('change', async (e) => {
   if (pacotes[p.id]?._embutido) { mostrarValidacao({ ok: false, erros: [`O id "${p.id}" já é de um pacote embutido. Troque o id.`], avisos: [] }); return; }
   delete p._embutido;
   estado.pacotesImportados = estado.pacotesImportados.filter(x => x.id !== p.id).concat(p);
-  pacotes[p.id] = p;
   estado.pacoteAtivo = p.id;
   mudou('pacote');
 });
@@ -328,6 +337,7 @@ function renderFicha() {
   const pac = pacoteDe(p);
   if (!pac) { el.hidden = false; el.innerHTML = `<p>O pacote "${esc(p.pacote)}" não está instalado.</p><button data-fechar>Fechar</button>`; return; }
   const v = calcularFicha(pac, p);
+  const deOutro = p.dono && NUVEM.user && p.dono !== NUVEM.user.uid;
   const foco = document.activeElement?.dataset?.campo;
   const F = pac.ficha;
 
@@ -408,7 +418,7 @@ function renderFicha() {
     </div>
     ${html}
     ${pac.aviso_ficha ? `<p class="ajuda aviso-licenca">${esc(pac.aviso_ficha)}</p>` : ''}
-    <div class="linha-acoes"><button class="perigo" data-apagar>Apagar personagem</button></div>`;
+    ${deOutro && !souMestre() ? '' : `<div class="linha-acoes"><button class="perigo" data-apagar>${deOutro ? 'Tirar da mesa' : 'Apagar personagem'}</button></div>`}`;
   if (foco) { const f = el.querySelector(`[data-campo="${foco}"]`); f?.focus(); }
   if (tutorial) marcarTutorial();
   comeco?.fez('ficha');
@@ -444,10 +454,8 @@ $('#ficha').addEventListener('click', (e) => {
     mudou('personagens');
   } else if ('apagar' in d) {
     if (!confirmarDuasVezes(e.target)) return;
-    estado.personagens = estado.personagens.filter(x => x.id !== p.id);
-    estado.mesa.tokens.forEach(t => { if (t.cid === p.id) t.cid = null; });
     fecharFicha();
-    mudou('personagens');
+    apagarPersonagem(p);
   }
 });
 
@@ -597,7 +605,7 @@ $('#nome-jogador').addEventListener('change', (e) => { estado.jogador = e.target
 ouvir((ev) => {
   if (ev.tipo === 'erro-salvar') { avisar('O navegador ficou sem espaço. Tente uma imagem de fundo menor.'); return; }
   if (ev.tipo === 'chat') renderChat();
-  if (ev.tipo === 'pacote') { renderPacotes(); renderCompendio(); renderFicha(); }
+  if (ev.tipo === 'pacote') { juntarPacotes(); renderPacotes(); renderCompendio(); renderFicha(); }
   if (ev.tipo === 'personagens') { renderPersonagens(); renderFalarComo(); renderFicha(); painelOnline?.render(); }
   if (ev.tipo === 'jogador') { renderFalarComo(); if (document.activeElement !== $('#nome-jogador')) $('#nome-jogador').value = estado.jogador; }
   mapa.aoMudar(ev.tipo);
@@ -628,6 +636,7 @@ const mapa = iniciarMapa({
   pacoteAtivo, pacoteDe, postar, rolarNoChat, abrirFicha, avisar, nomeJogador,
   jogador: souJogador,
   podeMexer: (t) => !online() || podeMexer(t),
+  nomePublico,
   aoSinal: (x, y) => { if (online()) enviarSinal(x, y); },
 });
 const mesa = mapa.mesa;
@@ -651,7 +660,6 @@ const comunidade = iniciarComunidade({
   avisar, baixar, embutido: (id) => !!pacotes[id]?._embutido, pacoteAtivo,
   instalar: (p) => {
     estado.pacotesImportados = estado.pacotesImportados.filter(x => x.id !== p.id).concat(p);
-    pacotes[p.id] = p;
     if (!online()) estado.pacoteAtivo = p.id; // numa mesa online o sistema é o da mesa
     mudou('pacote');
   },
