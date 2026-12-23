@@ -22,7 +22,7 @@ const guardarLivro = (l) => tx('readwrite', st => st.put(l));
 const apagarLivro = (id) => tx('readwrite', st => st.delete(id));
 
 export function iniciarMenu(D) {
-  // D: { pacotes(), usarPacote(id), irParaAba(nome), novoMapa(pronto), abrirDemo(), avisar }
+  // D: { pacotes(), usarPacote(id), irParaAba(nome), novoMapa(pronto), abrirDemo(), abrirGaleria(), abrirSugestoes(), avisar }
   const el = $('#menu-inicial'), det = $('#menu-detalhe');
   if (estado.menuAoAbrir === undefined) estado.menuAoAbrir = true;
   $('#menu-ao-abrir').checked = estado.menuAoAbrir;
@@ -55,6 +55,8 @@ export function iniciarMenu(D) {
     if (d.manual) { D.usarPacote(d.manual); D.irParaAba('compendio'); fechar(); }
     if (m === 'fichas') { D.irParaAba('personagens'); fechar(); }
     if (m === 'online') { D.irParaAba('online'); fechar(); }
+    if (m === 'galeria') { fechar(); D.abrirGaleria(); }
+    if (m === 'sugestoes') { fechar(); D.abrirSugestoes(); }
     if (m === 'livros') renderLivros();
     if (d.livroAbrir) {
       const l = (await listarLivros()).find(x => x.id === d.livroAbrir);

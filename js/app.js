@@ -10,6 +10,7 @@ import { iniciarOnline, mostrarEntrega } from './onlineui.js';
 import { iniciarMenu } from './menu.js';
 import { iniciarComeco } from './comeco.js';
 import { PACOTE_DEMO, entrarDemo, sairDemo } from './demo.js';
+import { iniciarComunidade } from './comunidade.js';
 
 const PACOTES_EMBUTIDOS = ['packs/exemplo-d20.json', 'packs/dnd5e-srd.json', 'packs/fate-core.json', 'packs/cairn.json', 'packs/ironsworn.json', 'packs/forged-dark.json', 'packs/orc-3acoes.json', 'packs/d100-orc.json', 'packs/fabula-ultima.json'];
 const $ = (s, el = document) => el.querySelector(s);
@@ -89,7 +90,7 @@ function mostrarValidacao(r, p) {
 
 $('#btn-exportar-pacote').addEventListener('click', () => {
   const p = { ...pacoteAtivo() };
-  delete p._embutido;
+  delete p._embutido; delete p._galeria;
   baixar(`${p.id}.json`, JSON.stringify(p, null, 2));
 });
 
@@ -646,7 +647,18 @@ aoMudarNuvem((ev) => {
   if (ev === 'conta-antiga') { if (estado.comeco?.conta !== NUVEM.user.uid) comeco.liberarTudo(); return; }
 });
 iniciarNuvem();
+const comunidade = iniciarComunidade({
+  avisar, baixar, embutido: (id) => !!pacotes[id]?._embutido, pacoteAtivo,
+  instalar: (p) => {
+    estado.pacotesImportados = estado.pacotesImportados.filter(x => x.id !== p.id).concat(p);
+    pacotes[p.id] = p;
+    if (!online()) estado.pacoteAtivo = p.id; // numa mesa online o sistema é o da mesa
+    mudou('pacote');
+  },
+});
+$('#btn-galeria').addEventListener('click', comunidade.abrirGaleria);
 const menu = iniciarMenu({
+  abrirGaleria: comunidade.abrirGaleria, abrirSugestoes: comunidade.abrirSugestoes,
   pacotes: () => Object.values(pacotes), avisar, irParaAba, abrirDemo, novoMapa: (p) => { fecharDemo(); mapa.novoMapa(p); },
   usarPacote: (id) => { if (estado.pacoteAtivo !== id) { estado.pacoteAtivo = id; mudou('pacote'); } },
 });
